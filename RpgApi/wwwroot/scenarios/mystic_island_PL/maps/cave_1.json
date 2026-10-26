@@ -4,21 +4,21 @@
   "tileset": "cave",
   "terrain": [
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,0,1,1,1,0,0,0],
+    [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0],
+    [0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,1,1,0,0,1,1,1,0,1,1,1,0,0,0],
     [0,0,1,1,1,1,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,0,0,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,1,0,0,0],
     [0,0,0,1,1,1,1,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,1,0,1,1,1,0,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0],
     [0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,0,1,1,1,0,0,1,1,0,0,0,0],
     [0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,0,0,1,1,1,1,1,0,0,0,0,0,1,0,1,0,0,0,1,1,0,1,0,0,0,0,0,0,0],
     [0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,2,2,1,1,1,0,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,0,0],
     [0,0,1,1,1,1,1,1,1,2,0,0,0,0,0,0,0,1,1,1,1,0,2,0,2,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,1,0,0,0,0],
-    [0,0,1,1,0,0,0,1,2,2,2,0,0,0,1,0,0,1,1,1,0,2,2,2,2,0,0,1,1,2,2,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,0,0,0],
+    [0,0,1,1,0,0,0,1,2,2,2,0,0,0,1,0,0,1,1,1,0,2,2,2,2,0,0,1,1,2,2,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,0,0],
     [0,0,1,0,0,0,0,1,1,2,2,0,0,0,1,1,1,1,1,0,0,0,2,2,2,0,0,1,2,2,2,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,0,0,0],
     [0,0,0,0,0,0,1,1,1,1,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,2,1,0,0,0,1,1,0,0,0,1,1,1,1,1,0,0,1,1,1,0,0,0,0,0,1,1,1,1,0,0],
     [0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,1,2,1,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0],
-    [0,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,1,1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,1,1,0,2,2,0,0,0,1,1,1,0,0],
+    [0,0,0,0,0,1,1,1,0,0,1,1,1,0,0,0,1,1,1,1,0,0,0,1,1,0,1,1,1,1,1,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1,1,1,0,2,2,0,0,0,1,1,0,0,0],
     [0,0,0,1,1,1,1,1,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,0,0,0,0,1,0,0,0,1,1,2,2,2,2,2,2,2,0,1,1,1,0,0],
-    [0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,1,1,1,0,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2,1,1,1,1,0,0],
+    [0,0,1,1,1,1,1,0,0,0,1,1,1,1,1,0,1,1,1,0,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2,1,1,1,1,1,0],
     [0,0,1,1,1,1,0,0,0,1,1,0,1,1,0,0,1,1,0,0,0,0,1,1,1,1,1,0,0,1,1,1,1,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,2,2,2,2,1,1,1,0,0,0],
     [0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,0,0,0,0,0,0,0,1,1,1,0,1,1,1,1,1,1,1,1,0,0,0,0],
     [0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],
@@ -49,9 +49,11 @@
   "decorations": [
     {"assetId":"sand_1","x":31,"y":1,"dx":-3,"dy":3,"flipX":false,"scale":1},
     {"assetId":"sand_11","x":32,"y":1,"dx":0,"dy":0,"flipX":true,"scale":1},
+    {"assetId":"rocks_38","x":46,"y":1,"dx":5,"dy":8,"flipX":true,"scale":1},
     {"assetId":"grass_2","x":12,"y":2,"dx":1,"dy":-5,"flipX":false,"scale":1},
     {"assetId":"grass_10","x":40,"y":2,"dx":5,"dy":-6,"flipX":false,"scale":1},
     {"assetId":"grass_10","x":42,"y":2,"dx":-3,"dy":4,"flipX":false,"scale":1},
+    {"assetId":"rocks_14","x":47,"y":2,"dx":-4,"dy":-7,"flipX":true,"scale":1},
     {"assetId":"dead_trees_17","x":50,"y":2,"dx":2,"dy":8,"flipX":false,"scale":1},
     {"assetId":"dead_trees_16","x":51,"y":2,"dx":-1,"dy":0,"flipX":false,"scale":1},
     {"assetId":"dead_trees_17","x":52,"y":2,"dx":-3,"dy":6,"flipX":true,"scale":1},
@@ -294,7 +296,11 @@
         {"type":"spawn_item","item_id":"Iron Ore","x":54,"y":2},
         {"type":"spawn_item","item_id":"Griffin Feather","x":50,"y":3},
         {"type":"spawn_monster","monster":"Skeleton Soldier","x":54,"y":4},
-        {"type":"spawn_monster","monster":"Big Bat","x":51,"y":7}
+        {"type":"spawn_monster","monster":"Big Bat","x":51,"y":7},
+        {"type":"spawn_monster","monster":"Red Dragon","x":46,"y":2,"id":"RedDragon"},
+        {"type":"spawn_item","item_id":"Griffin Feather","x":50,"y":1},
+        {"type":"spawn_item","item_id":"Griffin Feather","x":50,"y":2},
+        {"type":"spawn_item","item_id":"Griffin Feather","x":51,"y":2}
       ]
     },
     {
@@ -379,6 +385,41 @@
       "tile": "Exit",
       "actions": [
         {"type":"show_dialog","text":"Nareszcie wyjście!"}
+      ]
+    },
+    {
+      "id": "red_dragon_meeting",
+      "on": "tile_approach",
+      "tile": {"x":46,"y":2},
+      "condition": "!flag(griffin_feather_completed)",
+      "actions": [
+        {"type": "show_choice", "condition": "!flag(griffin_feather_quest) && !has_item('Griffin Feather', 5)", "speaker": "Czerwony smok", "text": "Witaj wędrowcze. Czego tutaj szukasz?","choices":[
+          {"label": "Opowiedz mi swoją historię!","actions":[
+            {"type":"show_dialog","speaker":"Czerwony smok","text":"Kiedyś moje skrzydła nie były ciężką błoną, lecz koroną z czystego światła i wiatru, utkaną z pięciu potężnych Piór Koronnych. To one pozwalały nam, Smokom Niebios, żeglować pośród chmur bez pętającego nas ciężaru ziemi."},
+            {"type":"show_dialog","speaker":"Czerwony smok","text":"Wszystko zmieniło się tej tragicznej nocy, gdy zdradziecki czarnoksiężnik wyrwał mi je z ciała i rozrzucił po krańcach świata. Od tamtej pory jestem uwięziony na twardej skale, a powolna, okrutna klątwa powoli toczy moje ciało."},
+            {"type":"show_dialog","speaker":"Czerwony smok","text":"Moje łuski z każdym wschodem słońca twardnieją, zamieniając się w ciężki, martwy kamień, który ciągnie mnie w dół. Bez moich piór zniknę, stając się jedynie bezimiennym pomnikiem własnego upadku."},
+            {"type": "show_choice", "condition": "!flag(griffin_feather_quest)", "speaker": "Czerwony smok", "text": "Czy możesz mi jakoś pomóc?","choices":[
+              {"label": "A co miałbym zrobić?","actions":[
+                {"type":"show_dialog","speaker":"Czerwony smok","text":"Potrzebuję jeszcze 4 pióra. Mam dla ciebie jedno, żebyś wiedział, czego szukać!","give":{"Griffin Feather":1}},
+                {"type":"set_flag","name":"griffin_feather_quest"}
+                ]},
+              {"label": "Chyba nie...","actions":[
+                {"type":"show_dialog","speaker":"Czerwony smok","text":"Rozumiem. Wróć, gdy zmienisz zdanie."}
+                ]}
+              ]},
+            {"type":"show_dialog","condition":"flag(griffin_feather_quest) && !flag(griffin_feather_completed) && !has_item('Griffin Feather', 5)","speaker":"Czerwony smok","text":"Błagam, odnajdź moje utracone pióra. Tylko one mogą przywrócić mi wolność!","show":{"Griffin Feather":5}}
+            ]},
+          {"label": "Eeee... Muszę już iść!"}
+          ]},
+        {"type": "condition", "condition": "flag(griffin_feather_quest) && has_item('Griffin Feather', 5)","actions":[
+          {"type":"show_dialog","speaker":"Czerwony smok","text":"Doskonała robota! Zebrałeś wszystkie pióra królewskiego gryfa."},
+          {"type":"remove_item","item_id":"Griffin Feather","qty":5},
+          {"type":"show_dialog","speaker":"Czerwony smok","text":"Dziękuję za pomoc! Teraz mogę wrócić do mojej straży. Przyjmij tę nagrodę.","give":{"Gold":15}},
+          {"type":"remove_monster","id":"RedDragon"},
+          {"type":"set_flag","name":"griffin_feather_completed"}
+          ]
+        },
+        {"type":"block_move"}
       ]
     }
   ]

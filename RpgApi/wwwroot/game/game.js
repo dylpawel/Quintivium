@@ -4398,9 +4398,11 @@ function showMessage(text, duration = 3000, items = null) {
 }
 
 // ─── Choice hook ─────────────────────────────────────────────────────────────
-function showChoice(text, choices) {
+function showChoice(text, speaker, choices) {
     return new Promise(resolve => {
         const box  = document.getElementById('choice-box')
+        const speakerEl = document.getElementById('choice-speaker')
+        speakerEl.textContent = speaker ?? ''
         const btns = document.getElementById('choice-buttons')
         document.getElementById('choice-text').textContent = text
         btns.innerHTML = ''
@@ -5017,6 +5019,18 @@ async function init() {
         },
         spawnMonster: (type, opts) => spawnMonster(type, opts),
         spawnNpc:     (sprite, x, y, opts) => spawnNpc(sprite, x, y, opts),
+
+        // Remove a monster by its authorId (set via spawn_monster "id" field)
+        removeMonster: (authorId) => {
+            if (!authorId) { console.warn('[ECA] remove_monster: missing id'); return }
+            const idx = monsters.findIndex(m => m.authorId === authorId)
+            if (idx >= 0) {
+                const removed = monsters.splice(idx, 1)[0]
+                console.log(`[ECA] Removed monster ${removed.type} (authorId: ${authorId})`)
+            } else {
+                console.warn(`[ECA] remove_monster: no monster with authorId "${authorId}"`)
+            }
+        },
 
         // Place (or replace) a decoration on the current map. Mirrors the editor's
         // placeDecoration so the object matches what deserializeMap/render expect.

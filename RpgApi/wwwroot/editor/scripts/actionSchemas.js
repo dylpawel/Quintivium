@@ -96,7 +96,8 @@ export const ACTION_SCHEMAS = {
       { name: 'text', type: 'textarea', required: true, placeholder: 'Dialog text...', description: 'Message to display' },
       { name: 'speaker', type: 'text', placeholder: 'Speaker name', description: 'Optional speaker name shown above the text' },
       { name: 'give', type: 'keyValue', valueType: 'itemQty', label: 'Give items (granted + shown)', description: 'Items granted to player AND shown as icons with quantity badges' },
-      { name: 'show', type: 'keyValue', valueType: 'itemQty', label: 'Show items (shown only)', description: 'Items shown as icons with quantity badges but NOT granted' }
+      { name: 'show', type: 'keyValue', valueType: 'itemQty', label: 'Show items (shown only)', description: 'Items shown as icons with quantity badges but NOT granted' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   show_choice: {
@@ -106,7 +107,9 @@ export const ACTION_SCHEMAS = {
     description: 'Shows a prompt with a list of buttons. Runs chosen option\'s actions.',
     fields: [
       { name: 'text', type: 'textarea', required: true, placeholder: 'Prompt text...', description: 'Prompt displayed above the choices' },
-      { name: 'choices', type: 'json', required: true, placeholder: '[{"label": "Option 1", "condition": "flag(quest_started)", "actions": [...]}]', description: 'Array of choice objects with label, optional condition, and actions' }
+      { name: 'speaker', type: 'text', placeholder: 'NPC Name', description: 'Optional speaker name shown above the prompt' },
+      { name: 'choices', type: 'json', required: true, placeholder: '[{"label": "Option 1", "condition": "flag(quest_started)", "actions": [...]}]', description: 'Array of choice objects with label, optional condition, and actions' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   show_message: {
@@ -118,7 +121,8 @@ export const ACTION_SCHEMAS = {
       { name: 'text', type: 'textarea', required: true, placeholder: 'Message text...', description: 'Message to display' },
       { name: 'duration', type: 'number', default: 3000, min: 500, description: 'Display time in milliseconds' },
       { name: 'item', type: 'itemSelect', description: 'Single item to show as sprite alongside text' },
-      { name: 'items', type: 'json', placeholder: '["item1", "item2"]', description: 'Array of item IDs to show as sprites' }
+      { name: 'items', type: 'json', placeholder: '["item1", "item2"]', description: 'Array of item IDs to show as sprites' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
 
@@ -147,13 +151,28 @@ export const ACTION_SCHEMAS = {
     ]
   },
 
+  // Flow Control
+  condition: {
+    type: 'condition',
+    label: 'Condition (If/Else)',
+    category: 'Flow Control',
+    description: 'Runs actions if condition is true, elseActions if false. condition is a boolean expression. Both actions and elseActions are arrays of action objects (write as JSON).',
+    fields: [
+      { name: 'condition', type: 'text', required: true, placeholder: 'flag("quest") && has_item("key")', description: 'Boolean expression to evaluate' },
+      { name: 'actions', type: 'json', placeholder: '[{"type":"show_dialog","text":"Hello"}]', description: 'Actions to run when condition is true (JSON array)' },
+      { name: 'elseActions', type: 'json', placeholder: '[{"type":"show_dialog","text":"Goodbye"}]', description: 'Optional actions to run when condition is false (JSON array)' }
+    ]
+  },
+
   // Movement
   block_move: {
     type: 'block_move',
     label: 'Block Move',
     category: 'Movement',
     description: 'Cancels the movement that triggered this script. Only meaningful in tile_approach scripts.',
-    fields: []
+    fields: [
+      { name: 'condition', type: 'text', placeholder: 'flag("quest_done")', description: 'Optional condition expression (e.g., flag("quest"), has_item("key"))' }
+    ]
   },
 
   // Flags & Variables
@@ -164,7 +183,8 @@ export const ACTION_SCHEMAS = {
     description: 'Sets a boolean flag (or clears it with value: false)',
     fields: [
       { name: 'name', type: 'text', required: true, placeholder: 'flag_name', description: 'Flag name' },
-      { name: 'value', type: 'checkbox', default: true, description: 'Set to false to clear the flag' }
+      { name: 'value', type: 'checkbox', default: true, description: 'Set to false to clear the flag' },
+      { name: 'condition', type: 'text', placeholder: 'flag("quest_done")', description: 'Optional condition expression (e.g., flag("quest"), has_item("key"))' }
     ]
   },
   clear_flag: {
@@ -173,7 +193,8 @@ export const ACTION_SCHEMAS = {
     category: 'Flags & Variables',
     description: 'Removes a flag entirely (equivalent to never being set)',
     fields: [
-      { name: 'name', type: 'text', required: true, placeholder: 'flag_name', description: 'Flag name to remove' }
+      { name: 'name', type: 'text', required: true, placeholder: 'flag_name', description: 'Flag name to remove' },
+      { name: 'condition', type: 'text', placeholder: 'flag("quest_done")', description: 'Optional condition expression (e.g., flag("quest"), has_item("key"))' }
     ]
   },
   set_variable: {
@@ -183,7 +204,8 @@ export const ACTION_SCHEMAS = {
     description: 'Sets a numeric (or string) variable to an exact value',
     fields: [
       { name: 'name', type: 'text', required: true, placeholder: 'variable_name', description: 'Variable name' },
-      { name: 'value', type: 'number', required: true, default: 0, description: 'Value to set' }
+      { name: 'value', type: 'number', required: true, default: 0, description: 'Value to set' },
+      { name: 'condition', type: 'text', placeholder: 'flag("quest_done")', description: 'Optional condition expression (e.g., flag("quest"), has_item("key"))' }
     ]
   },
   add_variable: {
@@ -193,7 +215,8 @@ export const ACTION_SCHEMAS = {
     description: 'Adds a delta to a numeric variable (starts at 0 if not set)',
     fields: [
       { name: 'name', type: 'text', required: true, placeholder: 'variable_name', description: 'Variable name' },
-      { name: 'delta', type: 'number', required: true, default: 1, description: 'Amount to add (can be negative)' }
+      { name: 'delta', type: 'number', required: true, default: 1, description: 'Amount to add (can be negative)' },
+      { name: 'condition', type: 'text', placeholder: 'flag("quest_done")', description: 'Optional condition expression (e.g., flag("quest"), has_item("key"))' }
     ]
   },
 
@@ -215,7 +238,8 @@ export const ACTION_SCHEMAS = {
     description: 'Removes items from the player\'s inventory (minimum 0)',
     fields: [
       { name: 'item_id', type: 'itemSelect', required: true, description: 'Item identifier' },
-      { name: 'qty', type: 'number', default: 1, min: 1, description: 'Quantity to remove' }
+      { name: 'qty', type: 'number', default: 1, min: 1, description: 'Quantity to remove' },
+      { name: 'condition', type: 'text', placeholder: 'flag("quest_done")', description: 'Optional condition expression (e.g., flag("quest"), has_item("key"))' }
     ]
   },
 
@@ -227,7 +251,8 @@ export const ACTION_SCHEMAS = {
     description: 'Fires a custom event immediately, running all matching scripts',
     fields: [
       { name: 'event', type: 'text', required: true, placeholder: 'my_custom_event', description: 'Custom event name to fire' },
-      { name: 'data', type: 'json', placeholder: '{ "key": "value" }', description: 'Optional extra fields merged into event context' }
+      { name: 'data', type: 'json', placeholder: '{ "key": "value" }', description: 'Optional extra fields merged into event context' },
+      { name: 'condition', type: 'text', placeholder: 'flag("quest_done")', description: 'Optional condition expression (e.g., flag("quest"), has_item("key"))' }
     ]
   },
   change_map: {
@@ -255,6 +280,16 @@ export const ACTION_SCHEMAS = {
       { name: 'pool', type: 'text', placeholder: '2 or "1..3" or "1,3"', label: 'Pool', description: 'Question pool spec for battles with this monster' }
     ]
   },
+  remove_monster: {
+    type: 'remove_monster',
+    label: 'Remove Monster',
+    category: 'World',
+    description: 'Removes a monster by its unique ID (set via spawn_monster "id" field)',
+    fields: [
+      { name: 'id', type: 'text', required: true, placeholder: 'unique_id', label: 'ID', description: 'Author ID of the monster to remove (matches spawn_monster "id")' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
+    ]
+  },
   spawn_npc: {
     type: 'spawn_npc',
     label: 'Spawn NPC',
@@ -265,7 +300,8 @@ export const ACTION_SCHEMAS = {
       { name: 'x', type: 'number', required: true, min: 0, description: 'Spawn tile X' },
       { name: 'y', type: 'number', required: true, min: 0, description: 'Spawn tile Y' },
       { name: 'id', type: 'text', required: true, placeholder: 'unique_npc_id', description: 'Unique NPC identifier for npc_interact scoping' },
-      { name: 'flip_x', type: 'checkbox', default: false, description: 'Mirror sprite horizontally' }
+      { name: 'flip_x', type: 'checkbox', default: false, description: 'Mirror sprite horizontally' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   pick_random: {
@@ -274,7 +310,8 @@ export const ACTION_SCHEMAS = {
     category: 'World',
     description: 'Runs the actions of one randomly chosen entry from a pool',
     fields: [
-      { name: 'choices', type: 'json', required: true, placeholder: '[{"actions": [...]}, {"actions": [...]}]', description: 'Array of objects, each with an actions list. One picked at random with equal probability.' }
+      { name: 'choices', type: 'json', required: true, placeholder: '[{"actions": [...]}, {"actions": [...]}]', description: 'Array of objects, each with an actions list. One picked at random with equal probability.' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   remove_decoration: {
@@ -284,7 +321,8 @@ export const ACTION_SCHEMAS = {
     description: 'Removes the decoration at the given tile from the current map. Persists in-session.',
     fields: [
       { name: 'x', type: 'number', required: true, min: 0, description: 'Tile X coordinate' },
-      { name: 'y', type: 'number', required: true, min: 0, description: 'Tile Y coordinate' }
+      { name: 'y', type: 'number', required: true, min: 0, description: 'Tile Y coordinate' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   spawn_decoration: {
@@ -295,7 +333,8 @@ export const ACTION_SCHEMAS = {
     fields: [
       { name: 'asset_id', type: 'text', required: true, placeholder: 'asset_id', description: 'Asset identifier (from assets/definitions.json)' },
       { name: 'x', type: 'number', required: true, min: 0, description: 'Tile X coordinate' },
-      { name: 'y', type: 'number', required: true, min: 0, description: 'Tile Y coordinate' }
+      { name: 'y', type: 'number', required: true, min: 0, description: 'Tile Y coordinate' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   spawn_item: {
@@ -306,7 +345,8 @@ export const ACTION_SCHEMAS = {
     fields: [
       { name: 'item_id', type: 'itemSelect', required: true, label: 'Item', description: 'Item identifier (from assets/items.json)' },
       { name: 'position', type: 'positionPicker', label: 'Position', description: 'Spawn position - pick tile or enter mark/coordinates' },
-      { name: 'qty', type: 'number', default: 1, min: 1, label: 'Quantity', description: 'Quantity to spawn' }
+      { name: 'qty', type: 'number', default: 1, min: 1, label: 'Quantity', description: 'Quantity to spawn' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   change_tile: {
@@ -319,7 +359,8 @@ export const ACTION_SCHEMAS = {
       { name: 'tile', type: 'tilePicker', description: 'Target tile — click "Pick Tile" button or enter mark name/coords' },
       { name: 'mark', type: 'markSelect', description: 'Named tile on current map (used if tile not set)' },
       { name: 'x', type: 'number', min: 0, description: 'Explicit target X (used if tile/mark not set)' },
-      { name: 'y', type: 'number', min: 0, description: 'Explicit target Y (used if tile/mark not set)' }
+      { name: 'y', type: 'number', min: 0, description: 'Explicit target Y (used if tile/mark not set)' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
 
@@ -330,7 +371,8 @@ export const ACTION_SCHEMAS = {
     category: 'Combat',
     description: 'Starts a battle against a monster type. Script stops if player loses/flees.',
     fields: [
-      { name: 'enemy_id', type: 'monsterSelect', required: true, description: 'Enemy type name' }
+      { name: 'enemy_id', type: 'monsterSelect', required: true, description: 'Enemy type name' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
 
@@ -341,7 +383,8 @@ export const ACTION_SCHEMAS = {
     category: 'Scenario',
     description: 'Ends the current scenario, optionally transitioning to another',
     fields: [
-      { name: 'next', type: 'text', placeholder: 'scenario_2', description: 'Optional ID of next scenario to load' }
+      { name: 'next', type: 'text', placeholder: 'scenario_2', description: 'Optional ID of next scenario to load' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   set_question_pool: {
@@ -350,7 +393,8 @@ export const ACTION_SCHEMAS = {
     category: 'Scenario',
     description: 'Sets global question pool spec for battles. Overrides default (pool 1).',
     fields: [
-      { name: 'pool', type: 'text', required: true, placeholder: '2 or "1..3" or "1,3"', description: 'Question pool specification' }
+      { name: 'pool', type: 'text', required: true, placeholder: '2 or "1..3" or "1,3"', description: 'Question pool specification' },
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
     ]
   },
   clear_question_pool: {
@@ -358,7 +402,9 @@ export const ACTION_SCHEMAS = {
     label: 'Clear Question Pool',
     category: 'Scenario',
     description: 'Clears global question pool spec, reverting to default (pool 1 only)',
-    fields: []
+    fields: [
+      { name: 'condition', type: 'text', placeholder: 'flag(quest_done) && has_item("Key")', description: 'Optional condition expression. Action runs only if true.' }
+    ]
   }
 };
 

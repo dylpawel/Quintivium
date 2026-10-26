@@ -237,6 +237,15 @@
       z-index: 100;
     }
     #choice-box.hidden { display: none; }
+    #choice-speaker {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7eb8f7;
+      margin-bottom: 6px;
+    }
+    #choice-speaker:empty { display: none; }
 
     /* ── Level-up overlay ─────────────────────────────────────────────────────────────── */
     #levelup-box {
@@ -1281,6 +1290,7 @@
   </div>
 
   <div id="choice-box" class="hidden">
+    <div id="choice-speaker"></div>
     <div id="choice-text"></div>
     <div id="choice-buttons"></div>
   </div>

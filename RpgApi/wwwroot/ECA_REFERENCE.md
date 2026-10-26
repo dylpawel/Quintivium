@@ -272,14 +272,15 @@ Shows a prompt with a list of buttons. Runs the chosen option's `actions`.
 ```json
 {
   "type": "show_choice",
-  "text": "What do you seek?",
+  "speaker": "Guard",
+  "text": "Halt! State your business.",
   "choices": [
-    { "label": "Nothing. Farewell." },
+    { "label": "I'm just passing through." },
     {
-      "label": "Show me your power!",
-      "condition": "stat(mage_skeletons >= 1)",
+      "label": "I seek an audience with the lord.",
+      "condition": "flag(has_letter)",
       "actions": [
-        { "type": "fire_event", "event": "mage_power_requested" }
+        { "type": "fire_event", "event": "audience_granted" }
       ]
     }
   ]
@@ -289,6 +290,7 @@ Shows a prompt with a list of buttons. Runs the chosen option's `actions`.
 | Field | Description |
 |---|---|
 | `text` | Prompt displayed above the choices. |
+| `speaker` | Optional speaker name shown above the prompt. |
 | `choices` | Array of choice objects (see below). |
 
 **Choice object fields:**
@@ -370,6 +372,36 @@ A map may author a default in `scenario.json`:
 **Light sources.** While a darkness overlay is active, light sources punch through it: fires placed as map effects (`fire`, `fire_2`, `fire_big`) and a player-held `torch` (granted via `give_item`) each add a soft, additive radial glow. Overlapping lights preserve their hue (red + yellow → orange), since the glow field is accumulated in an offscreen buffer with capped per-light intensity. No ECA wiring is needed for these — they are detected automatically by the renderer.
 
 See `map_scripts.json` → `farmer_weather` for a working example that lets the player toggle night/sunset/day via `set_lighting`.
+
+---
+
+## Flow Control
+
+### `condition`
+
+Runs one set of actions if a condition is true, another if false. Useful for grouping actions under a single condition check and avoiding repetition.
+
+```json
+{
+  "type": "condition",
+  "condition": "flag(\"quest\") && has_item(\"key\")",
+  "actions": [
+    { "type": "show_dialog", "text": "You have the key!" },
+    { "type": "give_item", "item_id": "reward", "qty": 1 }
+  ],
+  "elseActions": [
+    { "type": "show_dialog", "text": "You need the key first." }
+  ]
+}
+```
+
+| Field | Description |
+|---|---|
+| `condition` | Boolean expression (see [Condition functions](#condition-functions)). |
+| `actions` | Array of action objects to run when condition is true. |
+| `elseActions` | Optional. Array of action objects to run when condition is false. |
+
+The condition is evaluated once per execution. Both `actions` and `elseActions` run in the same event context, so nested actions can access the same variables/flags.
 
 ---
 
@@ -512,6 +544,19 @@ Spawns a monster on the current map.
 | `x`, `y` | Optional exact spawn tile. Random walkable tile used if omitted. |
 | `radius` | If set, spawns within this radius of `(x, y)`. |
 | `pool` | Optional question pool spec for battles with this monster. Overrides global pool. Formats: `2` (single), `"1,3"` (list), `"1..3"` (range). |
+
+---
+
+#### `remove_monster`
+Removes a previously spawned monster by its author ID.
+
+```json
+{ "type": "remove_monster", "id": "boss_dragon" }
+```
+
+| Field | Description |
+|---|---|
+| `id` | Required. The author ID set via `spawn_monster` action's `id` field. |
 
 ---
 

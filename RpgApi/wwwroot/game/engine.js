@@ -745,6 +745,17 @@ export async function loadScenario(id, basePath = '/scenarios') {
         weather:    {},   // per-map overrides reset on fresh scenario load
     }
 
+    // Populate starting items from scenario.json "items" object: { "torch": 1, "Gold": 100 }
+    const items = _scenario.items
+    if (items && typeof items === 'object' && !Array.isArray(items)) {
+        for (const [itemId, qty] of Object.entries(items)) {
+            const n = Number(qty)
+            if (itemId && !isNaN(n) && n > 0) {
+                _state.inventory[itemId] = (_state.inventory[itemId] ?? 0) + n
+            }
+        }
+    }
+
     console.log(`[ECA] Loaded scenario: "${_scenario.title ?? id}" (${_scripts.length} scripts)`)
     return _scenario
 }
@@ -987,6 +998,10 @@ export async function fireEvent(name, eventCtx = {}) {
 async function _runActions(actions, eventCtx) {
     let blocked = false
     for (const action of actions) {
+        // Per-action condition: skip if condition evaluates to false
+        if (action.condition && !evaluateCondition(action.condition, _state, eventCtx)) {
+            continue
+        }
         const result = await _runAction(action, eventCtx)
         if (result?.blocked) blocked = true
     }
@@ -1031,7 +1046,7 @@ async function _runAction(action, eventCtx) {
                     !c.condition || evaluateCondition(c.condition, _state, eventCtx)
                 )
                 if (!visible.length) break
-                const idx = await _hooks.showChoice(action.text, visible)
+                const idx = await _hooks.showChoice(action.text, action.speaker ?? null, visible)
                 const chosen = visible[idx]
                 if (chosen?.actions?.length) {
                     const r = await _runActions(chosen.actions, eventCtx)
@@ -1052,6 +1067,22 @@ async function _runAction(action, eventCtx) {
             else
                 console.log(`[ECA] Message: ${action.text}`)
             break
+
+        // ── Flow Control ─────────────────────────────────────────────────────
+        case 'condition': {
+            const expr = action.condition
+            if (!expr) {
+                console.warn('[ECA] condition action missing "condition" expression')
+                break
+            }
+            const result = evaluateCondition(expr, _state, eventCtx)
+            const branch = result ? (action.actions ?? []) : (action.elseActions ?? [])
+            if (branch.length) {
+                const r = await _runActions(branch, eventCtx)
+                if (r.blocked) return { blocked: true }
+            }
+            break
+        }
 
         // ── Movement ────────────────────────────────────────────────────────
         case 'block_move':
@@ -1181,6 +1212,13 @@ async function _runAction(action, eventCtx) {
         case 'remove_decoration':
             if (_hooks.removeDecoration) _hooks.removeDecoration(action.x, action.y)
             else console.log(`[ECA] remove_decoration @ (${action.x}, ${action.y}) — hook not registered`)
+            break
+
+        case 'remove_monster':
+            if (_hooks.removeMonster)
+                await _hooks.removeMonster(action.id)
+            else
+                console.log(`[ECA] remove_monster: ${action.id} — hook not registered`)
             break
 
         // Replace one tile's terrain. Target precedence: "tile":"Mark" → named mark,

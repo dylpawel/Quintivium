@@ -1403,7 +1403,9 @@ function updateEditorRegion() {
     el.querySelector('.state-rw').value = selectedRegion.w;
     el.querySelector('.state-rh').value = selectedRegion.h;
     const existingTrav = getTraversableStringFromEl(el.querySelector('.state-trav-wrap'));
-    buildTraversableGrid(el.querySelector('.state-trav-wrap'), existingTrav, selectedRegion.w, selectedRegion.h);
+    const asset = state.assets[selectedAssetIdx];
+    const tilesetId = asset?.tileset_id || currentTilesetId;
+    buildTraversableGrid(el.querySelector('.state-trav-wrap'), existingTrav, selectedRegion.w, selectedRegion.h, tilesetId, selectedRegion.x, selectedRegion.y);
   }
   // auto-suggest asset id when dragging without explicit state pick
   if (editingStateIdx === null) {
@@ -2277,25 +2279,97 @@ function parseTraversable(str, w, h) {
   return grid;
 }
 
-function buildTraversableGrid(container, travStr, w, h) {
+function buildTraversableGrid(container, travStr, w, h, tilesetId, regionX, regionY) {
   if (!container) return;
   const grid = parseTraversable(travStr, w, h);
   const wrapper = document.createElement('div');
   wrapper.className = 'traversable-grid';
   wrapper.style.gridTemplateColumns = `repeat(${w}, 28px)`;
+
+  // Get tileset and image for sprite extraction
+  const ts = state.tilesets.find(t => t.id === tilesetId);
+  const img = ts ? getImageForTileset(ts) : null;
+  const tw = ts?.size[0] || 32;
+  const th = ts?.size[1] || 32;
+
+  // Pre-extract sprite pieces if image available
+  let spritePieces = null;
+  if (img && w > 0 && h > 0) {
+    spritePieces = [];
+    const pieceW = tw, pieceH = th;
+    const sx = regionX * tw;
+    const sy = regionY * th;
+    for (let r = 0; r < h; r++) {
+      const row = [];
+      for (let c = 0; c < w; c++) {
+        const piece = document.createElement('canvas');
+        piece.width = pieceW;
+        piece.height = pieceH;
+        const pctx = piece.getContext('2d');
+        pctx.imageSmoothingEnabled = false;
+        pctx.drawImage(img, sx + c * pieceW, sy + r * pieceH, pieceW, pieceH, 0, 0, pieceW, pieceH);
+        row.push(piece);
+      }
+      spritePieces.push(row);
+    }
+  }
+
   for (let r = 0; r < h; r++) {
     for (let c = 0; c < w; c++) {
       const val = grid[r][c];
       const cell = document.createElement('div');
       cell.dataset.val = val;
       cell.className = `trav-cell trav-${val}`;
-      cell.textContent = val;
+      cell.style.position = 'relative';
+      cell.style.display = 'flex';
+      cell.style.alignItems = 'center';
+      cell.style.justifyContent = 'center';
+
+      // Add sprite piece as background if available
+      if (spritePieces && spritePieces[r] && spritePieces[r][c]) {
+        const pieceCanvas = spritePieces[r][c];
+        // Scale to fit cell (28px) maintaining aspect
+        const scale = 28 / Math.max(pieceCanvas.width, pieceCanvas.height);
+        const dw = Math.round(pieceCanvas.width * scale);
+        const dh = Math.round(pieceCanvas.height * scale);
+        const pieceImg = document.createElement('img');
+        pieceImg.src = pieceCanvas.toDataURL();
+        pieceImg.style.width = `${dw}px`;
+        pieceImg.style.height = `${dh}px`;
+        pieceImg.style.imageRendering = 'pixelated';
+        pieceImg.style.opacity = '0.7';
+        pieceImg.style.pointerEvents = 'none';
+        pieceImg.style.position = 'absolute';
+        pieceImg.style.inset = '0';
+        pieceImg.style.margin = 'auto';
+        cell.appendChild(pieceImg);
+      }
+
+      // Overlay label (B/A/_)
+      const label = document.createElement('span');
+      label.textContent = val;
+      label.style.position = 'relative';
+      label.style.zIndex = '1';
+      label.style.fontFamily = "'JetBrains Mono', monospace";
+      label.style.fontSize = '11px';
+      label.style.fontWeight = '700';
+      label.style.pointerEvents = 'none';
+      // Color based on value
+      if (val === 'B') label.style.color = '#f75f5f';
+      else if (val === 'A') label.style.color = '#3ecf74';
+      else label.style.color = '#555d72';
+      label.style.textShadow = '0 0 3px #0e0f11, 0 0 3px #0e0f11, 0 0 3px #0e0f11';
+      cell.appendChild(label);
+
       cell.addEventListener('click', () => {
         const cycle = { '_': 'B', 'B': 'A', 'A': '_' };
         const next = cycle[cell.dataset.val] || 'B';
         cell.dataset.val = next;
-        cell.textContent = next;
+        label.textContent = next;
         cell.className = `trav-cell trav-${next}`;
+        if (next === 'B') label.style.color = '#f75f5f';
+        else if (next === 'A') label.style.color = '#3ecf74';
+        else label.style.color = '#555d72';
       });
       wrapper.appendChild(cell);
     }
@@ -2392,7 +2466,10 @@ function renderStatesList() {
     const el = listEl.querySelector(`.state-item[data-state-idx="${i}"]`);
     if (!el) return;
     const reg = normalizeRegion(s.region);
-    buildTraversableGrid(el.querySelector('.state-trav-wrap'), s.traversable || null, reg.w, reg.h);
+    // Get tileset from the asset being edited (fallback to current tileset)
+    const asset = state.assets[selectedAssetIdx];
+    const tilesetId = asset?.tileset_id || currentTilesetId;
+    buildTraversableGrid(el.querySelector('.state-trav-wrap'), s.traversable || null, reg.w, reg.h, tilesetId, reg.x, reg.y);
   });
 }
 
@@ -2446,10 +2523,14 @@ function onStateRegionEdit(idx) {
   document.querySelectorAll('.state-item').forEach((el, i) => el.classList.toggle('state-active', i === idx));
   const el = document.querySelector(`.state-item[data-state-idx="${idx}"]`);
   if (el) {
+    const x = parseInt(el.querySelector('.state-rx').value) || 0;
+    const y = parseInt(el.querySelector('.state-ry').value) || 0;
     const w = Math.max(1, parseInt(el.querySelector('.state-rw').value) || 1);
     const h = Math.max(1, parseInt(el.querySelector('.state-rh').value) || 1);
     const existingTrav = getTraversableStringFromEl(el.querySelector('.state-trav-wrap'));
-    buildTraversableGrid(el.querySelector('.state-trav-wrap'), existingTrav, w, h);
+    const asset = state.assets[selectedAssetIdx];
+    const tilesetId = asset?.tileset_id || currentTilesetId;
+    buildTraversableGrid(el.querySelector('.state-trav-wrap'), existingTrav, w, h, tilesetId, x, y);
   }
   renderTilesetViewer();
 }

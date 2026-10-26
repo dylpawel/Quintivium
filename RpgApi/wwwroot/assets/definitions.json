@@ -3467,6 +3467,68 @@
       "spriteShadow": [2, 0.35]
     },
     {
+      "id": "lava_rock_1",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [0, 11, 2, 2],
+          "traversable": "BB|BB"
+        }
+      ],
+      "defaultState": "default",
+      "surface": ["ground"],
+      "jitter": 10,
+      "pivot": [0.32, 0.69],
+      "spriteShadow": [5, 0.35]
+    },
+    {
+      "id": "lava_rock_2",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [2, 11, 2, 2],
+          "traversable": "BB|BB"
+        }
+      ],
+      "defaultState": "default",
+      "surface": ["ground"],
+      "pivot": [0.51, 0.49],
+      "spriteShadow": [3, 0.35]
+    },
+    {
+      "id": "lava_rock_3",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [4, 11, 2, 2],
+          "traversable": "BB|BB"
+        }
+      ],
+      "defaultState": "default",
+      "surface": ["ground"],
+      "jitter": 10,
+      "pivot": [0.52, 0.77],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_4",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [0, 13, 3, 3],
+          "traversable": "___|_B_|___"
+        }
+      ],
+      "defaultState": "default",
+      "surface": ["ground"],
+      "pivot": [0.48, 0.56],
+      "spriteShadow": [7, 0.35]
+    },
+    {
       "id": "downed_trees_1",
       "tileset_id": "downed_trees",
       "states": [

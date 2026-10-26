@@ -387,13 +387,19 @@ function formatScript(script) {
   }
   for (const line of fieldLines) lines.push(`${line},`)
 
-  // actions - each on one line
+  // actions - each on one line (or multi-line for nested structures)
   if (clean.actions.length === 0) {
     lines.push('  "actions": []')
   } else {
     lines.push('  "actions": [')
     for (let j = 0; j < clean.actions.length; j++) {
-      lines.push(`    ${formatAction(clean.actions[j])}${j < clean.actions.length - 1 ? ',' : ''}`)
+      const actionLines = formatAction(clean.actions[j])
+      // Apply base indentation of 4 spaces for actions in script's actions array
+      const indentedLines = indentLines(actionLines, 4)
+      for (let k = 0; k < indentedLines.length; k++) {
+        const suffix = (k === indentedLines.length - 1 && j < clean.actions.length - 1) ? ',' : ''
+        lines.push(indentedLines[k] + suffix)
+      }
     }
     lines.push('  ]')
   }
@@ -403,12 +409,163 @@ function formatScript(script) {
 }
 
 /**
- * Format a single action as compact JSON on one line
+ * Format a single action with proper indentation for nested structures.
+ * Returns lines array at relative indentation (0 = action's opening brace).
+ * The caller (formatScript) will apply the base indentation (4 spaces for actions in script).
  */
 function formatAction(action) {
-  // Clean up action for output (omit defaults)
   const cleaned = cleanActionForJSON(action)
-  return JSON.stringify(cleaned)
+  return formatActionRecursive(cleaned)
+}
+
+/**
+ * Recursive formatter for actions with nested structures.
+ * Returns array of lines at RELATIVE indentation (0 = this action's opening brace level).
+ * Style: action/choice compact on one line with nested array openings,
+ * array elements each on own line indented +2.
+ */
+function formatActionRecursive(action) {
+  // Handle show_choice with choices array
+  if (action.type === 'show_choice' && action.choices) {
+    const lines = []
+    // Collect simple fields (exclude choices)
+    const simpleFields = []
+    for (const [key, value] of Object.entries(action)) {
+      if (key === 'choices') continue
+      if (value === undefined) continue
+      simpleFields.push(`"${key}": ${JSON.stringify(value)}`)
+    }
+    // Compact action object on one line with choices array opening
+    lines.push(`{${simpleFields.join(', ')},"choices":[`)
+    // Each choice on its own line (indented +2)
+    for (let i = 0; i < action.choices.length; i++) {
+      const choice = action.choices[i]
+      const choiceLines = formatChoiceLines(choice)
+      // Indent each choice line by 2 spaces
+      for (const line of choiceLines) {
+        lines.push(`  ${line}`)
+      }
+      // Add comma after each choice except last (on the last line of the choice)
+      if (i < action.choices.length - 1) {
+        lines[lines.length - 1] = lines[lines.length - 1] + ','
+      }
+    }
+    lines.push(`  ]}`)
+    return lines
+  }
+
+  // Handle condition with actions/elseActions
+  if (action.type === 'condition' && (action.actions || action.elseActions)) {
+    const lines = []
+    // Collect simple fields (exclude actions/elseActions)
+    const simpleFields = []
+    for (const [key, value] of Object.entries(action)) {
+      if (key === 'actions' || key === 'elseActions') continue
+      if (value === undefined) continue
+      simpleFields.push(`"${key}": ${JSON.stringify(value)}`)
+    }
+    // Compact condition object on one line with actions array opening
+    if (action.actions) {
+      lines.push(`{${simpleFields.join(', ')},"actions":[`)
+      // Each nested action on its own line
+      for (let i = 0; i < action.actions.length; i++) {
+        const nestedLines = formatActionRecursive(action.actions[i])
+        for (const line of nestedLines) {
+          lines.push(`  ${line}`)
+        }
+        if (i < action.actions.length - 1) {
+          lines[lines.length - 1] = lines[lines.length - 1] + ','
+        }
+      }
+      lines.push(`  ]`)
+    }
+    if (action.elseActions) {
+      if (action.actions) {
+        lines.push(`  "elseActions":[`)
+      } else {
+        lines.push(`{${simpleFields.join(', ')},"elseActions":[`)
+      }
+      for (let i = 0; i < action.elseActions.length; i++) {
+        const nestedLines = formatActionRecursive(action.elseActions[i])
+        for (const line of nestedLines) {
+          lines.push(`  ${line}`)
+        }
+        if (i < action.elseActions.length - 1) {
+          lines[lines.length - 1] = lines[lines.length - 1] + ','
+        }
+      }
+      lines.push(`  ]`)
+    }
+    lines.push(`}`)
+    return lines
+  }
+
+  // Handle pick_random with choices
+  if (action.type === 'pick_random' && action.choices) {
+    const lines = []
+    const simpleFields = []
+    for (const [key, value] of Object.entries(action)) {
+      if (key === 'choices') continue
+      if (value === undefined) continue
+      simpleFields.push(`"${key}": ${JSON.stringify(value)}`)
+    }
+    lines.push(`{${simpleFields.join(', ')},"choices":[`)
+    for (let i = 0; i < action.choices.length; i++) {
+      const choice = action.choices[i]
+      const choiceLines = formatChoiceLines(choice)
+      for (const line of choiceLines) {
+        lines.push(`  ${line}`)
+      }
+      if (i < action.choices.length - 1) {
+        lines[lines.length - 1] = lines[lines.length - 1] + ','
+      }
+    }
+    lines.push(`  ]}`)
+    return lines
+  }
+
+  // Default: simple action on one line
+  return [JSON.stringify(action)]
+}
+
+/**
+ * Format a choice object - returns lines:
+ * 1. Compact choice line with label and "actions":[ opening (if has actions)
+ * 2. Each nested action on its own line (indented relative to choice)
+ * 3. Closing brackets
+ */
+function formatChoiceLines(choice) {
+  const lines = []
+  const simpleFields = []
+  for (const [key, value] of Object.entries(choice)) {
+    if (key === 'actions') continue
+    if (value === undefined) continue
+    simpleFields.push(`"${key}": ${JSON.stringify(value)}`)
+  }
+  if (choice.actions && choice.actions.length > 0) {
+    lines.push(`{${simpleFields.join(', ')},"actions":[`)
+    for (let i = 0; i < choice.actions.length; i++) {
+      const nestedLines = formatActionRecursive(choice.actions[i])
+      for (const line of nestedLines) {
+        lines.push(`  ${line}`)
+      }
+      if (i < choice.actions.length - 1) {
+        lines[lines.length - 1] = lines[lines.length - 1] + ','
+      }
+    }
+    lines.push(`  ]}`)
+  } else {
+    lines.push(`{${simpleFields.join(', ')}}`)
+  }
+  return lines
+}
+
+/**
+ * Apply base indentation to lines array
+ */
+function indentLines(lines, baseIndent) {
+  const prefix = ' '.repeat(baseIndent)
+  return lines.map(line => prefix + line)
 }
 
 /**
