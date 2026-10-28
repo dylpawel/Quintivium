@@ -2,7 +2,7 @@
   "title": "Mistyczna Wyspa",
   "description": "Podróż po tajemniczej wyspie.",
   "start_map": "cave_1",
-  "start_position": { "x": 47, "y": 1 },
+  "start_position": "Start",
   "hero": "Tom",
   "questionPools": 1,
   "questionCategories": {
@@ -29,8 +29,7 @@
     "hp": 100
   },
   "items":  {
-    "torch": 1,
-    "Gold": 100
+    "Gold": 1
   },
   "flags": {}
 }

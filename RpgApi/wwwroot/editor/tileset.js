@@ -11,36 +11,44 @@ export async function loadTileset(path) {
 
   const base = path.substring(0, path.lastIndexOf('/') + 1)
 
-  const terrains = await Promise.all(def.terrains.map(async t => {
-    const img = t.sprite ? await loadImage(base + t.sprite) : createEmptyTile(def.tileSize)
-    const topImg = t.topSprite ? await loadImage(base + t.topSprite) : null
-    return {
-      ...t,
-      base:     t.base     ?? false,
-      variants: t.variants ?? 1,
-      img,
-      topImg
-    }
-  }))
+  // Everything is independent, so fetch/decode it all concurrently.
+  const img  = p => (p ? loadImage(base + p) : null)
+  const mask = (p, build) => (p ? build(base + p) : null)
 
-  // load cliff sprites
-  const cliffImg = def.cliff ? await loadImage(base + def.cliff) : null
-  const cliffMaskCanvas = def.cliffMask ? await buildAlphaMask(base + def.cliffMask) : null
-
-  // load elevation sprites
-  const elevationImg       = def.elevation       ? await loadImage(base + def.elevation)       : null
-  const elevationBottomImg = def.elevationBottom ? await loadImage(base + def.elevationBottom) : null
-  const elevationMaskCanvas       = def.elevationMask   ? await buildAlphaMask(base + def.elevationMask)        : null
-  const elevationShadowMaskCanvas = def.elevationMask   ? await buildInverseAlphaMask(base + def.elevationMask) : null
-  const elevationShadowImg        = def.elevationShadow       ? await loadImage(base + def.elevationShadow)       : null
-  const elevationBottomShadowImg  = def.elevationBottomShadow ? await loadImage(base + def.elevationBottomShadow) : null
-  const rampImg       = def.ramp       ? await loadImage(base + def.ramp)       : null
-  const rampShadowImg = def.rampShadow ? await loadImage(base + def.rampShadow) : null
-
-  const fences = await Promise.all((def.fences ?? []).map(async f => {
-    const img = await loadImage(base + f.sprite)
-    return { ...f, img }
-  }))
+  const [
+    terrains,
+    cliffImg, cliffMaskCanvas,
+    elevationImg, elevationBottomImg,
+    elevationMaskCanvas, elevationShadowMaskCanvas,
+    elevationShadowImg, elevationBottomShadowImg,
+    rampImg, rampShadowImg,
+    fences
+  ] = await Promise.all([
+    Promise.all(def.terrains.map(async t => {
+      const [tImg, topImg] = await Promise.all([
+        t.sprite ? loadImage(base + t.sprite) : createEmptyTile(def.tileSize),
+        img(t.topSprite)
+      ])
+      return {
+        ...t,
+        base:     t.base     ?? false,
+        variants: t.variants ?? 1,
+        img:      tImg,
+        topImg
+      }
+    })),
+    img(def.cliff),
+    mask(def.cliffMask, buildAlphaMask),
+    img(def.elevation),
+    img(def.elevationBottom),
+    mask(def.elevationMask, buildAlphaMask),
+    mask(def.elevationMask, buildInverseAlphaMask),
+    img(def.elevationShadow),
+    img(def.elevationBottomShadow),
+    img(def.ramp),
+    img(def.rampShadow),
+    Promise.all((def.fences ?? []).map(async f => ({ ...f, img: await loadImage(base + f.sprite) })))
+  ])
 
   return {
     ...def,

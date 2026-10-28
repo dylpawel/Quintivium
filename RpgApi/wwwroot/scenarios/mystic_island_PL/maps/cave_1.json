@@ -297,10 +297,7 @@
         {"type":"spawn_item","item_id":"Griffin Feather","x":50,"y":3},
         {"type":"spawn_monster","monster":"Skeleton Soldier","x":54,"y":4},
         {"type":"spawn_monster","monster":"Big Bat","x":51,"y":7},
-        {"type":"spawn_monster","monster":"Red Dragon","x":46,"y":2,"id":"RedDragon"},
-        {"type":"spawn_item","item_id":"Griffin Feather","x":50,"y":1},
-        {"type":"spawn_item","item_id":"Griffin Feather","x":50,"y":2},
-        {"type":"spawn_item","item_id":"Griffin Feather","x":51,"y":2}
+        {"type":"spawn_monster","monster":"Red Dragon","x":46,"y":2,"id":"RedDragon"}
       ]
     },
     {
@@ -393,7 +390,7 @@
       "tile": {"x":46,"y":2},
       "condition": "!flag(griffin_feather_completed)",
       "actions": [
-        {"type": "show_choice", "condition": "!flag(griffin_feather_quest) && !has_item('Griffin Feather', 5)", "speaker": "Czerwony smok", "text": "Witaj wędrowcze. Czego tutaj szukasz?","choices":[
+        {"type": "show_choice", "condition": "!flag(griffin_feather_quest) || !has_item('Griffin Feather', 5)", "speaker": "Czerwony smok", "text": "Witaj wędrowcze. Czego tutaj szukasz?","choices":[
           {"label": "Opowiedz mi swoją historię!","actions":[
             {"type":"show_dialog","speaker":"Czerwony smok","text":"Kiedyś moje skrzydła nie były ciężką błoną, lecz koroną z czystego światła i wiatru, utkaną z pięciu potężnych Piór Koronnych. To one pozwalały nam, Smokom Niebios, żeglować pośród chmur bez pętającego nas ciężaru ziemi."},
             {"type":"show_dialog","speaker":"Czerwony smok","text":"Wszystko zmieniło się tej tragicznej nocy, gdy zdradziecki czarnoksiężnik wyrwał mi je z ciała i rozrzucił po krańcach świata. Od tamtej pory jestem uwięziony na twardej skale, a powolna, okrutna klątwa powoli toczy moje ciało."},

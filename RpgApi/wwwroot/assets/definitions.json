@@ -3473,7 +3473,7 @@
         {
           "id": "default",
           "region": [0, 11, 2, 2],
-          "traversable": "BB|BB"
+          "traversable": "B_|__"
         }
       ],
       "defaultState": "default",
@@ -3489,7 +3489,7 @@
         {
           "id": "default",
           "region": [2, 11, 2, 2],
-          "traversable": "BB|BB"
+          "traversable": "B_|__"
         }
       ],
       "defaultState": "default",
@@ -3504,7 +3504,7 @@
         {
           "id": "default",
           "region": [4, 11, 2, 2],
-          "traversable": "BB|BB"
+          "traversable": "B_|__"
         }
       ],
       "defaultState": "default",
@@ -3520,7 +3520,7 @@
         {
           "id": "default",
           "region": [0, 13, 3, 3],
-          "traversable": "___|_B_|___"
+          "traversable": "___|BBB|BBB"
         }
       ],
       "defaultState": "default",

@@ -2,7 +2,7 @@ import { loadTilesetRegistry, loadTileset } from './tileset.js'
 import { createMap, setCell, getCell, getRaw, floodFill, serializeMap, serializeMapFormatted, deserializeMap, placeDecoration, removeDecoration, getDecorations, getHeight, setHeight, getRawHeight, getRamp, setRamp, setHFence, removeHFence, setVFence, removeVFence, addScript, removeScript, getScript, updateScript, getScriptsForMap, getAllScripts, createEmptyScript } from './map.js'
 import { loadAssets } from './assets.js'
 import { loadImage } from './imaging.js'
-import { tileHash, getVariantIndex, buildTileCanvas } from './tilemath.js'
+import { tileHash, getVariantIndex, buildTileInto, TileAtlas } from './tilemath.js'
 import { createTilePickerTool } from './scripts/tilePicker.js'
 import { createMapScriptManager } from './scripts/mapScriptManager.js'
 import { createScriptEventEditor } from './scripts/scriptEventEditor.js'
@@ -25,7 +25,20 @@ let overlayCanvas = null, overlayCtx = null, overlayDirty = true
 let _lastScrollX = -1
 let _lastScrollY = -1
 let _lastZoom    = -1
-function invalidateStaticCache() { baseDirty = true; overlayDirty = true }
+// Pending partial redraw of the base layer: dual-grid node rectangle (inclusive), or null.
+// Ignored while baseDirty is set, because a full rebuild covers it.
+let _baseRect = null
+function invalidateStaticCache() { baseDirty = true; overlayDirty = true; _baseRect = null }
+/** Terrain-only edit: redraw just dual-grid nodes x0..x1 / y0..y1 (inclusive) in the base layer. */
+function invalidateBaseNodes(x0, y0, x1, y1) {
+    overlayDirty = true
+    if (baseDirty) return
+    if (!_baseRect) _baseRect = { x0, y0, x1, y1 }
+    else {
+        _baseRect.x0 = Math.min(_baseRect.x0, x0); _baseRect.y0 = Math.min(_baseRect.y0, y0)
+        _baseRect.x1 = Math.max(_baseRect.x1, x1); _baseRect.y1 = Math.max(_baseRect.y1, y1)
+    }
+}
 
 // reusable offscreen canvas — kept for potential future use
 const offCanvas = document.createElement('canvas')
@@ -519,9 +532,7 @@ async function switchTileset(path) {
     tileset = await loadTileset(path)
     tileset.path = path
     tileset.priorityIndex = new Map(tileset.priority.map((id, i) => [id, i]))
-    plainTileCache.clear()
-    maskedTileCache.clear()
-    rampShadowTileCache.clear()
+    tileAtlas.clear()
     fenceShadowMaskCache.clear()
     fenceShadowTileCache.clear()
     if (waterAnimTimer) { clearTimeout(waterAnimTimer); waterAnimTimer = null }
@@ -1083,14 +1094,7 @@ function drawSpawnMarkers() {
                 ctx.arc(cx, cy, spawn.radius * TILE, 0, Math.PI * 2)
                 ctx.stroke()
             }
-            // ID label
-            if (spawn.id) {
-                ctx.fillStyle = 'rgba(0,0,0,0.7)'
-                ctx.font = '10px sans-serif'
-                ctx.textAlign = 'center'
-                ctx.fillText(spawn.id, cx, cy - 20)
-            }
-        } else if (type === 'item') {
+                    } else if (type === 'item') {
             // Draw item icon at 16x16 (half tile) to match game rendering
             const itemData = spawnItems.find(i => i.id === spawn.item_id)
             const destSize = TILE / 2  // 16px (half tile, matches game)
@@ -2195,15 +2199,25 @@ function applyTool({ x, y }) {
         return
     }
 
+    let dirtyNodes = null   // set for terrain paint/erase → only these dual-grid nodes need redrawing
     if (layer === 'terrain') {
         const affected = []
 
         if (tool === 'paint' || tool === 'erase') {
             const terrainId = tool === 'paint' ? activeTerrain : tileset.baseTerrain.id
+            let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
             forEachBrushCell(x, y, (bx, by) => {
+                if (getCell(map, bx, by) === terrainId) return   // null (out of map) never equals a terrain id
                 setCell(map, bx, by, terrainId)
                 affected.push([bx, by])
+                if (bx < x0) x0 = bx; if (bx > x1) x1 = bx
+                if (by < y0) y0 = by; if (by > y1) y1 = by
             })
+            // Nothing changed (e.g. cursor still over the same cell while dragging): no rebuild needed.
+            if (affected.length === 0) { scheduleRender(); return }
+            // Cell (cx,cy) is raw (cx+1,cy+1); dual node (rx,ry) reads raw rx..rx+1 / ry..ry+1,
+            // so the nodes touched by cells x0..x1 are rx in [x0, x1+1].
+            dirtyNodes = { x0, y0, x1: x1 + 1, y1: y1 + 1 }
         } else if (tool === 'fill') {
             const oldId = getCell(map, x, y)
             floodFill(map, x, y, activeTerrain)
@@ -2221,7 +2235,12 @@ function applyTool({ x, y }) {
             forEachBrushCell(x, y, (bx, by) => removeDecoration(map, bx, by))
         }
     }
-    invalidateSortedItems()
+    if (dirtyNodes && preview) {
+        sortedItemsDirty = true
+        invalidateBaseNodes(dirtyNodes.x0, dirtyNodes.y0, dirtyNodes.x1, dirtyNodes.y1)
+    } else {
+        invalidateSortedItems()
+    }
     scheduleRender()
 }
 
@@ -3035,18 +3054,23 @@ async function renderPreviewItems(ctx, startX, startY, endX, endY) {
     }
 }
 
+let _underlayPattern = null
 function drawMapUnderlay() {
     if (!map) return
 
     // Subtle underlay helps define map area when tile art is very dark.
-    const step = TILE
-    for (let y = 0; y < map.height; y++) {
-        for (let x = 0; x < map.width; x++) {
-            if (((x + y) & 1) === 0) continue
-            ctx.fillStyle = 'rgba(255,255,255,0.02)'
-            ctx.fillRect(x * step, y * step, step, step)
-        }
+    // A 2×2-tile checker pattern replaces one fillRect per cell with a single fill.
+    if (!_underlayPattern) {
+        const pc = document.createElement('canvas')
+        pc.width = pc.height = TILE * 2
+        const pctx = pc.getContext('2d')
+        pctx.fillStyle = 'rgba(255,255,255,0.02)'
+        pctx.fillRect(TILE, 0, TILE, TILE)
+        pctx.fillRect(0, TILE, TILE, TILE)
+        _underlayPattern = ctx.createPattern(pc, 'repeat')
     }
+    ctx.fillStyle = _underlayPattern
+    ctx.fillRect(0, 0, map.width * TILE, map.height * TILE)
 }
 
 function renderFenceShadows() {
@@ -3138,6 +3162,31 @@ function scheduleRender() {
     }
 }
 
+/**
+ * Paint the base terrain layer. Full rebuild when `part` is omitted; otherwise only the
+ * dual-grid node rectangle `part.range`, clipped to its world rect (`part.wx/wy/ww/wh`).
+ */
+function paintBaseLayer(scrollX, scrollY, part) {
+    baseCtx.imageSmoothingEnabled = false
+    if (!part) baseCtx.clearRect(0, 0, canvas.width, canvas.height)
+    baseCtx.save()
+    baseCtx.translate(-scrollX, -scrollY)
+    baseCtx.scale(zoom, zoom)
+    if (part) {
+        baseCtx.beginPath()
+        baseCtx.rect(part.wx, part.wy, part.ww, part.wh)
+        baseCtx.clip()
+        baseCtx.clearRect(part.wx, part.wy, part.ww, part.wh)
+    }
+    const _mc1 = ctx
+    ctx = baseCtx
+    drawMapUnderlay()
+    if (preview) renderDualGridLow(part?.range)
+    else         renderRaw()
+    ctx = _mc1
+    baseCtx.restore()
+}
+
 function render() {
     const w = container.clientWidth
     const h = container.clientHeight
@@ -3168,19 +3217,32 @@ function render() {
             baseCanvas.height = canvas.height
             baseCtx = baseCanvas.getContext('2d', { alpha: false })
         }
-        baseCtx.imageSmoothingEnabled = false
-        baseCtx.clearRect(0, 0, canvas.width, canvas.height)
-        baseCtx.save()
-        baseCtx.translate(-scrollX, -scrollY)
-        baseCtx.scale(zoom, zoom)
-        const _mc1 = ctx
-        ctx = baseCtx
-        drawMapUnderlay()
-        if (preview) renderDualGridLow()
-        else         renderRaw()
-        ctx = _mc1
-        baseCtx.restore()
+        paintBaseLayer(scrollX, scrollY)
         baseDirty = false
+        _baseRect = null
+    } else if (_baseRect && map) {
+        // Partial redraw: only the dual-grid nodes touched by a terrain edit. Node tiles
+        // butt exactly (no overlap), so clearing + redrawing their rectangle is equivalent
+        // to a full rebuild. All rectangle edges land on whole device pixels at the
+        // supported zooms (16·zoom is an integer), so the clip adds no blended seams.
+        const r = _baseRect
+        _baseRect = null
+        const vis = getVisibleRange()
+        const range = {
+            rxStart: Math.max(r.x0, 0, vis.startX),
+            ryStart: Math.max(r.y0, 0, vis.startY),
+            rxEnd:   Math.min(r.x1 + 1, map.width  + 1, vis.endX + 1),
+            ryEnd:   Math.min(r.y1 + 1, map.height + 1, vis.endY + 1)
+        }
+        if (range.rxStart < range.rxEnd && range.ryStart < range.ryEnd) {
+            paintBaseLayer(scrollX, scrollY, {
+                range,
+                wx: (range.rxStart - 1) * TILE + TILE / 2,
+                wy: (range.ryStart - 1) * TILE + TILE / 2,
+                ww: (range.rxEnd - range.rxStart) * TILE,
+                wh: (range.ryEnd - range.ryStart) * TILE
+            })
+        }
     }
 
     // Layer 2: overlay (water, elevation, grid, fence shadows, border)
@@ -3264,14 +3326,14 @@ function render() {
 function drawCacheStatsOverlay() {
     const BYTES_PER_PX = 4
     const tileBytes = TILE * TILE * BYTES_PER_PX
-    const plainCount  = plainTileCache.size
-    const maskedCount = maskedTileCache.size
-    const rampCount   = rampShadowTileCache.size
+    const plainCount  = tileAtlas.count(TILE_PLAIN)
+    const maskedCount = tileAtlas.count(TILE_MASKED)
+    const rampCount   = tileAtlas.count(TILE_RAMP)
     const fenceCount  = fenceShadowTileCache.size
     const waterMasks  = waterFrameMap ? waterFrameMap.size : 0
     const waterFrames = waterMasks * WAVE_NFRAMES
 
-    const terrainBytes = (plainCount + maskedCount + rampCount) * tileBytes
+    const terrainBytes = tileAtlas.canvas.width * tileAtlas.canvas.height * BYTES_PER_PX
     const fenceBytes   = fenceCount * (3 * TILE) * (3 * TILE) * BYTES_PER_PX
     const waterBytes   = waterFrames * tileBytes
     const totalKB      = (terrainBytes + fenceBytes + waterBytes) / 1024
@@ -3502,13 +3564,11 @@ function renderTraversable() {
             if (!asset) continue
             const state = getDecorationState(d, asset)
             if (!state.traversable) continue
-
-            const [px, py] = asset.pivot
+            const [pivX, pivY] = asset.pivot
             const [,, tw, th] = state.region
+            const startCellX = d.x - Math.floor(pivX * tw)
+            const startCellY = d.y - Math.floor(pivY * th)
             const rows = state.traversable.split('|')
-            const startCellX = d.x - Math.floor(px * tw)
-            const startCellY = d.y - Math.floor(py * th)
-
             for (let row = 0; row < rows.length; row++) {
                 for (let col = 0; col < rows[row].length; col++) {
                     const cx = startCellX + col
@@ -3517,7 +3577,6 @@ function renderTraversable() {
                     const mark = rows[row][col]
                     if (mark === 'B') blocked[cy][cx] = true
                     else if (mark === 'A') blocked[cy][cx] = false
-                    // '-' (inherit) and unknown symbols do not override existing value.
                 }
             }
         }
@@ -3822,9 +3881,8 @@ function renderElevation() {
                         if (shadowPiece && rampShadowImg) {
                             const vi = getVariantIndex(tileset, rx, ry)
                             const rkey = (tl | (tr << 6) | (bl << 12) | (br << 18) | (vi << 24) | (shadowPiece << 28)) >>> 0
-                            let rc = rampShadowTileCache.get(rkey)
-                            if (!rc) { rc = buildRampShadowTileCanvas(tl, tr, bl, br, shadowPiece, rx, ry); rampShadowTileCache.set(rkey, rc) }
-                            ctx.drawImage(rc, px, py)
+                            const re = tileAtlas.get(TILE_RAMP, rkey, (c, ox, oy) => paintRampShadowTile(c, ox, oy, tl, tr, bl, br, shadowPiece, rx, ry))
+                            tileAtlas.draw(ctx, re, px, py)
                         } else {
                             drawDualGridCellTo(ctx, px, py, tl, tr, bl, br, rx, ry)
                         }
@@ -3859,9 +3917,8 @@ function renderElevation() {
 
                     const vi = getVariantIndex(tileset, rx, ry)
                     const mkey = (tl | (tr << 6) | (bl << 12) | (br << 18) | (vi << 24) | (mask << 28)) >>> 0
-                    let mcached = maskedTileCache.get(mkey)
-                    if (!mcached) { mcached = buildMaskedTileCanvas(p2tl, p2tr, p2bl, p2br, mask, rx, ry, maskCanvas); maskedTileCache.set(mkey, mcached) }
-                    ctx.drawImage(mcached, px, py)
+                    const me = tileAtlas.get(TILE_MASKED, mkey, (c, ox, oy) => paintMaskedTile(c, ox, oy, p2tl, p2tr, p2bl, p2br, mask, rx, ry, maskCanvas))
+                    tileAtlas.draw(ctx, me, px, py)
                 }
             }
         }
@@ -4317,39 +4374,33 @@ function renderWaterLayer() {
     }
 }
 
-const plainTileCache       = new Map()
-const maskedTileCache      = new Map()
-const rampShadowTileCache  = new Map()
+const tileAtlas = new TileAtlas(64, 16, 64)   // 2048 px wide; starts 2048×512 (4 MB), grows to 2048×2048 (16 MB, 4096 slots) on demand
+const TILE_PLAIN = 0, TILE_MASKED = 1, TILE_RAMP = 2   // key namespaces within tileAtlas
 window.tileCacheStats = () => {
-    const pc = plainTileCache.size, mc = maskedTileCache.size
-    const bytes = (pc + mc) * TILE * TILE * 4
-    console.log(`tileCache: ${pc} plain + ${mc} masked = ${pc + mc} entries, ~${(bytes / 1024).toFixed(1)} KB`)
+    const pc = tileAtlas.count(TILE_PLAIN), mc = tileAtlas.count(TILE_MASKED), rc = tileAtlas.count(TILE_RAMP)
+    console.log(`tileAtlas: ${pc} plain + ${mc} masked + ${rc} ramp = ${tileAtlas.used}/${tileAtlas.capacity} slots`)
 }
 
-// buildTileCanvas / tileHash / getVariantIndex live in ./tilemath.js (shared
+// buildTileInto / tileHash / getVariantIndex live in ./tilemath.js (shared
 // with the game so the dual-grid algorithm can't drift between editor & game).
 
 // shadowPiece bits: 1 = col-0 (ramp directly above, left edge), 2 = col-1 (ramp above-left, right edge)
 // Each piece draws the 32×32 (TILE×TILE) crop of the 64×64 ramp shadow sprite that falls on this node.
-function buildRampShadowTileCanvas(tl, tr, bl, br, shadowPiece, rx, ry) {
-    const c = buildTileCanvas(tileset, tl, tr, bl, br, rx, ry)
+function paintRampShadowTile(cctx, ox, oy, tl, tr, bl, br, shadowPiece, rx, ry) {
+    buildTileInto(cctx, ox, oy, tileset, tl, tr, bl, br, rx, ry)
     const rsi = tileset.rampShadowImg
-    if (!rsi) return c
-    const cctx = c.getContext('2d')
+    if (!rsi) return
     cctx.globalAlpha = 0.35
     if (shadowPiece & 1)  // col 0: shadow cast by left-edge ramp above
-        cctx.drawImage(rsi, 0,           0, TILE, TILE, 0, 0, TILE, TILE)
+        cctx.drawImage(rsi, 0,           0, TILE, TILE, ox, oy, TILE, TILE)
     if (shadowPiece & 2)  // col 1: shadow cast by right-edge ramp above-left
-        cctx.drawImage(rsi, SHADOW_SIZE, 0, TILE, TILE, 0, 0, TILE, TILE)
-    return c
+        cctx.drawImage(rsi, SHADOW_SIZE, 0, TILE, TILE, ox, oy, TILE, TILE)
 }
 
-function buildMaskedTileCanvas(tl, tr, bl, br, elevMask, rx, ry, maskCanvas) {
-    const c = buildTileCanvas(tileset, tl, tr, bl, br, rx, ry)
-    const cctx = c.getContext('2d')
+function paintMaskedTile(cctx, ox, oy, tl, tr, bl, br, elevMask, rx, ry, maskCanvas) {
+    buildTileInto(cctx, ox, oy, tileset, tl, tr, bl, br, rx, ry)
     cctx.globalCompositeOperation = 'destination-in'
-    cctx.drawImage(maskCanvas, elevMask * TILE, 0, TILE, TILE, 0, 0, TILE, TILE)
-    return c
+    cctx.drawImage(maskCanvas, elevMask * TILE, 0, TILE, TILE, ox, oy, TILE, TILE)
 }
 
 function fillBase() {
@@ -4365,19 +4416,18 @@ function fillBase() {
 function drawDualGridCellTo(targetCtx, dpx, dpy, tl, tr, bl, br, rx, ry) {
     const vi = getVariantIndex(tileset, rx, ry)
     const key = tl | (tr << 6) | (bl << 12) | (br << 18) | (vi << 24)
-    let cached = plainTileCache.get(key)
-    if (!cached) { cached = buildTileCanvas(tileset, tl, tr, bl, br, rx, ry); plainTileCache.set(key, cached) }
-    targetCtx.drawImage(cached, dpx, dpy)
+    const e = tileAtlas.get(TILE_PLAIN, key, (c, ox, oy) => buildTileInto(c, ox, oy, tileset, tl, tr, bl, br, rx, ry))
+    tileAtlas.draw(targetCtx, e, dpx, dpy)
 }
 
 
 
-function renderDualGridLow() {
+function renderDualGridLow(range) {
     const { startX, startY, endX, endY } = getVisibleRange()
-    const rxStart = Math.max(0, startX)
-    const ryStart = Math.max(0, startY)
-    const rxEnd = Math.min(map.width + 1, endX + 1)
-    const ryEnd = Math.min(map.height + 1, endY + 1)
+    const rxStart = range?.rxStart ?? Math.max(0, startX)
+    const ryStart = range?.ryStart ?? Math.max(0, startY)
+    const rxEnd = range?.rxEnd ?? Math.min(map.width + 1, endX + 1)
+    const ryEnd = range?.ryEnd ?? Math.min(map.height + 1, endY + 1)
     const maskCanvas = tileset.elevationMaskCanvas
     const flatWaterId  = tileset.waterTerrain?.waterFlat ? tileset.waterTerrain.id : -1
     const baseId       = typeof tileset.waterTerrain?.waterFlat === 'number'

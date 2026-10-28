@@ -2,7 +2,7 @@ import { loadTileset, loadTilesetRegistry } from '../editor/tileset.js'
 import { loadAssets } from '../editor/assets.js'
 import { deserializeMap, getRaw, placeDecoration, removeDecoration as removeMapDecoration, setCell, serializeMap } from '../editor/map.js'
 import { loadImage } from '../editor/imaging.js'
-import { tileHash, getVariantIndex, buildTileCanvas } from '../editor/tilemath.js'
+import { tileHash, getVariantIndex, buildTileInto, TileAtlas } from '../editor/tilemath.js'
 import * as engine from './engine.js'
 import renderMathInElement from 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.mjs'
 
@@ -358,7 +358,7 @@ function syncStatsFromEngine() {
 }
 
 // ─── Caches ───────────────────────────────────────────────────────────────────
-const tileCache        = new Map()   // terrain tile canvases
+const tileAtlas        = new TileAtlas(32, 16, 32)   // starts 1024×512 (512 slots, 2 MB), grows to 1024×1024 on demand
 const windCache        = new Map()   // wind sprite-sheets
 const _windSrcImgCache = new Map()   // asset:state → source RGBA (Uint8ClampedArray) — GPU readback done ONCE per asset, reused by every wind bucket's bake
 const _objectFoamCache = new Map()   // foam particle lists for decorations on water
@@ -477,7 +477,7 @@ let waterFrameMap     = null
 // the shared animation tick: floor(now / ANIM_TICK_MS) % WAVE_NFRAMES
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
-// Shared tile helpers (loadImage, tileHash, getVariantIndex, buildTileCanvas): ../editor/tilemath.js + imaging.js
+// Shared tile helpers (loadImage, tileHash, getVariantIndex, buildTileInto, TileAtlas): ../editor/tilemath.js + imaging.js
 
 // ─── Terrain rendering ────────────────────────────────────────────────────────
 // Static terrain cache — viewport-relative so it stays a fixed size for any map.
@@ -541,9 +541,8 @@ function buildTerrainCache() {
             const bl = nw(terr(rx, ry+1)), br = nw(terr(rx+1, ry+1))
             const vi  = getVariantIndex(tileset, rx, ry)
             const key = tl | (tr << 6) | (bl << 12) | (br << 18) | (vi << 24)
-            let tile = tileCache.get(key)
-            if (!tile) { tile = buildTileCanvas(tileset, tl, tr, bl, br, rx, ry); tileCache.set(key, tile) }
-            tc.drawImage(tile, (rx - rxStart) * TILE, (ry - ryStart) * TILE)
+            const tile = tileAtlas.get(0, key, (c, ox, oy) => buildTileInto(c, ox, oy, tileset, tl, tr, bl, br, rx, ry))
+            tileAtlas.draw(tc, tile, (rx - rxStart) * TILE, (ry - ryStart) * TILE)
         }
     }
 }
@@ -2502,9 +2501,9 @@ function buildBlockedMap() {
             if (!state.traversable) continue
             const [pivX, pivY] = asset.pivot
             const [,, tw, th]  = state.region
-            const rows = state.traversable.split('|')
             const startCellX = d.x - Math.floor(pivX * tw)
             const startCellY = d.y - Math.floor(pivY * th)
+            const rows = state.traversable.split('|')
             for (let row = 0; row < rows.length; row++) {
                 for (let col = 0; col < rows[row].length; col++) {
                     const cx = startCellX + col
@@ -2716,7 +2715,7 @@ function _drawPerfOverlay() {
     // ── Memory benchmark rows: [label, bytes, count-or-null] ──────────────────
     // Each is the backing-store estimate of the named cache. `windCache` is the
     // decorations-bent-by-wind cost (one sheet per (asset, wind-bucket)); the three
-    // shadow/silhouette caches are the shadows cost; `tileCache`/`_terrainCanvas`
+    // shadow/silhouette caches are the shadows cost; `tileAtlas`/`_terrainCanvas`
     // are the tiles cost. Built fresh every frame — cheap (a few Map walks) and
     // always reflects the live cache state (e.g. after a map swap clears caches).
     const memRows = []
@@ -2735,7 +2734,7 @@ function _drawPerfOverlay() {
     track('wind silhouette cache',  _wsil.bytes, _wsil.count)
     const _rShadows = _memSumWrappedCanvases(_rayTracedShadowCache)
     track('ray-traced shadows',     _rShadows.bytes, _rShadows.count)
-    const _tiles = _memSumCanvases(tileCache)
+    const _tiles = { bytes: _memBytesOfCanvas(tileAtlas.canvas), count: tileAtlas.count(0) }
     track('terrain tile cache',     _tiles.bytes, _tiles.count)
     const _mSil = _memSumCanvases(_monsterSilhouetteCache)
     track('monster silhouettes',     _mSil.bytes, _mSil.count)
@@ -4589,7 +4588,7 @@ async function loadAndEnterMap(mapId, startX, startY, mark) {
             _waterAtlas   = cached.waterAtlas
             waterFrameMap = cached.waterFrameMap
             _currentTilesetId = tilesetId
-            tileCache.clear()
+            tileAtlas.clear()
         }
     } else {
         // First visit — fetch JSON and build map
@@ -4611,7 +4610,7 @@ async function loadAndEnterMap(mapId, startX, startY, mark) {
                 _tilesetCache.set(tilesetId, { tileset, waterAtlas: _waterAtlas, waterFrameMap })
             }
             _currentTilesetId = tilesetId
-            tileCache.clear()
+            tileAtlas.clear()
         }
         map = deserializeMap(mapData, tileset)
         map._tilesetId = tilesetId
@@ -5083,7 +5082,7 @@ async function init() {
         // `terrain` may be a numeric id or a terrain name string; names resolve against
         // the current tileset. Performed in-engine so terrain-id resolution stays on
         // the game side (the engine doesn't own the tileset). Three caches depend on
-        // terrain — tileCache (baked 2×2-corner canvases), _terrainCanvas (composited
+        // terrain — tileAtlas (baked 2×2-corner tiles), _terrainCanvas (composited
         // viewport layer), and the blocked grid + water masks — all rebuilt here.
         changeTile: (x, y, terrainRaw) => {
             if (!map || x == null || y == null) return
@@ -5092,7 +5091,7 @@ async function init() {
             setCell(map, x, y, terrainId)
             // Forced rebuild — the player hasn't moved, so the scroll-margin rebuild
             // in renderTerrain wouldn't trigger on its own.
-            tileCache.clear()
+            tileAtlas.clear()
             _terrainCanvas = null
             buildBlockedMap()  // blocked grid + _waterMask/_waterPhase
             console.log(`[ECA] change_tile @ (${x}, ${y}) → ${terrainRaw} (id ${terrainId})`)
