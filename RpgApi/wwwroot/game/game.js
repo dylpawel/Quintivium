@@ -4,6 +4,16 @@ import { deserializeMap, getRaw, placeDecoration, removeDecoration as removeMapD
 import { loadImage } from '../editor/imaging.js'
 import { tileHash, getVariantIndex, buildTileInto, TileAtlas } from '../editor/tilemath.js'
 import * as engine from './engine.js'
+// Shadow functions from window.ShadowModule (loaded via classic script before this module)
+const {
+  SKEW_SHADOW_SKEW,
+  SKEW_SHADOW_SCALE,
+  getShadowAnchor,
+  getShadowGeometry,
+  applySkewTransform,
+  applySkewFlip,
+  computeRayTracedShadow
+} = window.ShadowModule
 import renderMathInElement from 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.mjs'
 
 const _katexOpts = {
@@ -1208,8 +1218,7 @@ function loadHeroSprite(name) {
 }
 
 // ─── Shadow rendering ────────────────────────────────────────────────────────
-const SKEW_SHADOW_SKEW  = 0.7
-const SKEW_SHADOW_SCALE = 0.5
+// Constants imported from ../editor/shadow.js
 
 const _silhouetteCache      = new Map()
 const _rayTracedShadowCache = new Map()
@@ -1374,12 +1383,16 @@ function _getDecoShadowGeom(asset, stateId) {
     const ts    = asset.tileset
     const state = asset.states.find(st => st.id === (stateId ?? asset.defaultState)) ?? asset.states[0]
     const [,, tw, th] = state.region
+    // Use shared module for shadow geometry (shadowRoot with pivot fallback)
+    const { pivX, pivY, sdrX, sdrY } = getShadowGeometry(asset)
     g = {
         state,
         dstW: tw * ts.size[0],
         dstH: th * ts.size[1],
-        pivX: asset.pivot[0],
-        pivY: asset.pivot[1],
+        pivX,
+        pivY,
+        sdrX,
+        sdrY,
     }
     _decoShadowGeom.set(key, g)
     return g
@@ -1390,10 +1403,11 @@ function drawDecorationShadow(d, asset, tctx) {
     const s = asset.shadow
     if (!s) return
     const g = _getDecoShadowGeom(asset, d.stateId)
-    const { dstW, dstH, pivX, pivY } = g
+    const { dstW, dstH, pivX, pivY, sdrX, sdrY } = g
     const worldX = d.x * TILE + TILE / 2 + (d.dx || 0)
     const worldY = d.y * TILE + TILE / 2 + (d.dy || 0)
     const pYdstH = Math.round(pivY * dstH)
+    const sdrYdstH = Math.round(sdrY * dstH)
 
     tctx.save()
 
@@ -1418,16 +1432,13 @@ function drawDecorationShadow(d, asset, tctx) {
             if (d.flipX) tctx.scale(-1, 1)
             tctx.drawImage(sil, Math.round(-pivX * dstW), Math.round(-pivY * dstH))
         } else {
-            const dstX = worldX - Math.round(pivX * dstW)
-            const dstY = worldY - pYdstH
+            // skew shadow uses shadowRoot (sdrX, sdrY) as anchor
+            const dstX = worldX - Math.round(sdrX * dstW)
+            const dstY = worldY - sdrYdstH
             tctx.translate(dstX, dstY)
-            tctx.transform(1, 0, -SKEW_SHADOW_SKEW, -SKEW_SHADOW_SCALE,
-                pYdstH * SKEW_SHADOW_SKEW,
-                pYdstH * (1 + SKEW_SHADOW_SCALE))
+            applySkewTransform(tctx, sdrY, dstH)
             if (d.flipX) {
-                tctx.translate(pivX * dstW, 0)
-                tctx.scale(-1, 1)
-                tctx.translate(-pivX * dstW, 0)
+                applySkewFlip(tctx, sdrX, dstW)
             }
             tctx.drawImage(sil, 0, 0)
         }
@@ -2089,9 +2100,7 @@ function drawEntityShadow(entity, tctx) {
         const worldY = entity.tileY * TILE + TILE / 2
         tctx.save()
         tctx.translate(worldX - fX, worldY - fY)
-        tctx.transform(1, 0, -SKEW_SHADOW_SKEW, -SKEW_SHADOW_SCALE,
-            pivY * fH * SKEW_SHADOW_SKEW,
-            pivY * fH * (1 + SKEW_SHADOW_SCALE))
+        applySkewTransform(tctx, pivY, fH)
         if (flipX) {
             tctx.translate(fX, 0)
             tctx.scale(-1, 1)
@@ -2110,9 +2119,7 @@ function drawEntityShadow(entity, tctx) {
     const worldY = entity.tileY * TILE + TILE / 2
     tctx.save()
     tctx.translate(worldX - footX, worldY - footY)
-    tctx.transform(1, 0, -SKEW_SHADOW_SKEW, -SKEW_SHADOW_SCALE,
-        pivY * frameH * SKEW_SHADOW_SKEW,
-        pivY * frameH * (1 + SKEW_SHADOW_SCALE))
+    applySkewTransform(tctx, pivY, frameH)
     tctx.drawImage(sil, 0, 0)
     tctx.restore()
 }
@@ -2482,6 +2489,69 @@ async function spawnMonster(type, opts = {}) {
 }
 
 
+/**
+ * Calculate traversability grid bounds from pivot + dimensions.
+ * Pivot is at (0,0) in tile coordinates (center of pivot tile).
+ * Traversability tiles are centered on integer coords: tile (tx,ty) covers [tx-0.5, tx+0.5) × [ty-0.5, ty+0.5).
+ * Returns grid dimensions and pivot position within grid.
+ * Includes tiles with ≥35% coverage by the sprite rectangle.
+ * Always includes the pivot tile (0,0).
+ */
+function calculateTraversabilityGrid(pivotXn, pivotYn, w, h) {
+  // Sprite rectangle in tile units, pivot at (0,0)
+  const left   = -pivotXn * w;
+  const right  = (1 - pivotXn) * w;
+  const top    = -pivotYn * h;
+  const bottom = (1 - pivotYn) * h;
+
+  // Find all tiles with ≥35% coverage
+  // Tiles are centered on integers: tile (tx,ty) covers [tx-0.5, tx+0.5) × [ty-0.5, ty+0.5)
+  // Tile overlaps if: tx - 0.5 < right AND tx + 0.5 > left
+  // → tx < right + 0.5 AND tx > left - 0.5
+  const minTx = Math.floor(left - 0.5) + 1;  // ceil(left - 0.5)
+  const maxTx = Math.ceil(right + 0.5) - 1;  // floor(right + 0.5)
+  const minTy = Math.floor(top - 0.5) + 1;   // ceil(top - 0.5)
+  const maxTy = Math.ceil(bottom + 0.5) - 1; // floor(bottom + 0.5)
+
+  const covered = new Set();
+  for (let ty = minTy; ty <= maxTy; ty++) {
+    for (let tx = minTx; tx <= maxTx; tx++) {
+      // Tile bounds in pivot-centered coords
+      const tileLeft   = tx - 0.5;
+      const tileRight  = tx + 0.5;
+      const tileTop    = ty - 0.5;
+      const tileBottom = ty + 0.5;
+
+      const overlapX = Math.max(0, Math.min(right, tileRight) - Math.max(left, tileLeft));
+      const overlapY = Math.max(0, Math.min(bottom, tileBottom) - Math.max(top, tileTop));
+      if (overlapX * overlapY >= 0.35) {
+        covered.add(`${tx},${ty}`);
+      }
+    }
+  }
+
+  // ALWAYS include pivot tile (0,0) — source of truth
+  covered.add('0,0');
+
+  // Bounding rect of covered tiles
+  let gMinTx = Infinity, gMaxTx = -Infinity;
+  let gMinTy = Infinity, gMaxTy = -Infinity;
+  for (const key of covered) {
+    const [tx, ty] = key.split(',').map(Number);
+    gMinTx = Math.min(gMinTx, tx);
+    gMaxTx = Math.max(gMaxTx, tx);
+    gMinTy = Math.min(gMinTy, ty);
+    gMaxTy = Math.max(gMaxTy, ty);
+  }
+
+  const gridW = gMaxTx - gMinTx + 1;
+  const gridH = gMaxTy - gMinTy + 1;
+  const pivotGridX = 0 - gMinTx;  // pivot tile's column in grid
+  const pivotGridY = 0 - gMinTy;  // pivot tile's row in grid
+
+  return { gridW, gridH, pivotGridX, pivotGridY, gMinTx, gMinTy, covered };
+}
+
 // ─── Blocked map builder ─────────────────────────────────────────────────────
 function buildBlockedMap() {
     blocked = Array.from({ length: map.height }, (_, y) =>
@@ -2490,7 +2560,7 @@ function buildBlockedMap() {
             return !tileset.terrains.find(t => t.id === tid)?.tags?.includes('ground')
         })
     )
-    // Apply decoration traversable masks (same logic as editor renderTraversable)
+    // Apply decoration traversable masks (new logic matching editor)
     for (let dy = 0; dy < map.height; dy++) {
         for (let dx = 0; dx < map.width; dx++) {
             const d = map._decorations[dy][dx]
@@ -2501,15 +2571,24 @@ function buildBlockedMap() {
             if (!state.traversable) continue
             const [pivX, pivY] = asset.pivot
             const [,, tw, th]  = state.region
-            const startCellX = d.x - Math.floor(pivX * tw)
-            const startCellY = d.y - Math.floor(pivY * th)
+            // Calculate traversability grid from pivot + dimensions
+            const { gridW, gridH, pivotGridX, pivotGridY, gMinTx, gMinTy } =
+                calculateTraversabilityGrid(pivX, pivY, tw, th)
             const rows = state.traversable.split('|')
-            for (let row = 0; row < rows.length; row++) {
-                for (let col = 0; col < rows[row].length; col++) {
-                    const cx = startCellX + col
-                    const cy = startCellY + row
-                    if (cx < 0 || cy < 0 || cy >= map.width || cy >= map.height) continue
-                    const mark = rows[row][col]
+            // Traversable grid row 0 = top (gMinTy), col 0 = left (gMinTx)
+            // Pivot tile is at grid[pivotGridY][pivotGridX] (tile 0,0 in pivot coords)
+            // Grid cell (col, row) = tile (gMinTx + col, gMinTy + row) in pivot coords
+            // Decoration at (d.x, d.y) = pivot tile (0,0)
+            // So grid cell (col, row) maps to world: (d.x + gMinTx + col, d.y + gMinTy + row)
+            const worldBaseX = d.x + gMinTx
+            const worldBaseY = d.y + gMinTy
+            for (let row = 0; row < rows.length && row < gridH; row++) {
+                const rowStr = rows[row] || ''
+                for (let col = 0; col < rowStr.length && col < gridW; col++) {
+                    const cx = worldBaseX + col
+                    const cy = worldBaseY + row
+                    if (cx < 0 || cy < 0 || cx >= map.width || cy >= map.height) continue
+                    const mark = rowStr[col]
                     if (mark === 'B') blocked[cy][cx] = true
                     else if (mark === 'A') blocked[cy][cx] = false
                 }

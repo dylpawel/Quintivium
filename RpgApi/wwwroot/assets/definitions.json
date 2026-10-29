@@ -127,7 +127,8 @@
         }
       ],
       "defaultState": "default",
-      "jitter": 10
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_2",
@@ -139,7 +140,8 @@
         }
       ],
       "defaultState": "default",
-      "jitter": 10
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_10",
@@ -151,7 +153,8 @@
         }
       ],
       "defaultState": "default",
-      "jitter": 10
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_4",
@@ -162,7 +165,9 @@
           "region": [1, 2]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_5",
@@ -173,7 +178,9 @@
           "region": [2, 2]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_6",
@@ -184,7 +191,9 @@
           "region": [3, 0]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_7",
@@ -195,7 +204,9 @@
           "region": [2, 1]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_8",
@@ -206,7 +217,9 @@
           "region": [5, 0]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_9",
@@ -217,7 +230,9 @@
           "region": [3, 1]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_3",
@@ -239,7 +254,9 @@
           "region": [5, 1]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_13",
@@ -250,7 +267,9 @@
           "region": [3, 3]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "sand_12",
@@ -262,6 +281,8 @@
         }
       ],
       "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -273,7 +294,9 @@
           "region": [0, 3]
         }
       ],
-      "defaultState": "default"
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "grass_1",
@@ -1874,7 +1897,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.87],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 2, 2]
     },
     {
       "id": "willow_trees_2",
@@ -1889,7 +1913,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.86],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 3, 1.5]
     },
     {
       "id": "willow_trees_3",
@@ -1904,7 +1929,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.86],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 2, 2]
     },
     {
       "id": "willow_trees_4",
@@ -1919,7 +1945,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.86],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 3, 1.5]
     },
     {
       "id": "willow_trees_5",
@@ -1934,7 +1961,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.87],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 2, 2]
     },
     {
       "id": "willow_trees_6",
@@ -1949,7 +1977,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.87],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 2, 2]
     },
     {
       "id": "willow_trees_7",
@@ -1964,7 +1993,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.68],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 3, 1.5]
     },
     {
       "id": "willow_trees_8",
@@ -1979,7 +2009,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.87],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 2, 2]
     },
     {
       "id": "willow_trees_9",
@@ -1994,7 +2025,8 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.87],
-      "skewShadow": 0.35
+      "skewShadow": 0.35,
+      "wind": [9, 2, 2]
     },
     {
       "id": "palm_trees_1",
@@ -2995,7 +3027,7 @@
       ],
       "defaultState": "default",
       "jitter": 10,
-      "pivot": [0.52, 0.45],
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3277,11 +3309,13 @@
       "states": [
         {
           "id": "default",
-          "region": [3, 4]
+          "region": [3, 4],
+          "traversable": "A"
         }
       ],
       "defaultState": "default",
       "jitter": 10,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3473,13 +3507,13 @@
         {
           "id": "default",
           "region": [0, 11, 2, 2],
-          "traversable": "B_|__"
+          "traversable": "___|_B_"
         }
       ],
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.32, 0.69],
+      "pivot": [0.5, 0.6],
       "spriteShadow": [5, 0.35]
     },
     {
@@ -3489,12 +3523,12 @@
         {
           "id": "default",
           "region": [2, 11, 2, 2],
-          "traversable": "B_|__"
+          "traversable": "___|_B_"
         }
       ],
       "defaultState": "default",
       "surface": ["ground"],
-      "pivot": [0.51, 0.49],
+      "pivot": [0.5, 0.6],
       "spriteShadow": [3, 0.35]
     },
     {
@@ -3504,13 +3538,13 @@
         {
           "id": "default",
           "region": [4, 11, 2, 2],
-          "traversable": "B_|__"
+          "traversable": "___|_B_"
         }
       ],
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.52, 0.77],
+      "pivot": [0.5, 0.6],
       "skewShadow": 0.35
     },
     {
@@ -3520,13 +3554,208 @@
         {
           "id": "default",
           "region": [0, 13, 3, 3],
-          "traversable": "___|BBB|BBB"
+          "traversable": "___|BBB|___"
         }
       ],
       "defaultState": "default",
       "surface": ["ground"],
-      "pivot": [0.48, 0.56],
+      "pivot": [0.5, 0.6],
       "spriteShadow": [7, 0.35]
+    },
+    {
+      "id": "lava_rock_5",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [3, 13, 1, 2],
+          "traversable": "_|B"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 2,
+      "pivot": [0.5, 0.75],
+      "shadowRoot": [0.49, 0.79],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_6",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [5, 13, 1, 2],
+          "traversable": "_|B"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 2,
+      "pivot": [0.5, 0.65],
+      "shadowRoot": [0.45, 0.76],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_7",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [4, 13]
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.75],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_8",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [4, 14]
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.9],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_9",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [3, 15],
+          "traversable": "B"
+        }
+      ],
+      "defaultState": "default",
+      "surface": ["ground"],
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
+    },
+    {
+      "id": "lava_rock_10",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [4, 15],
+          "traversable": "B"
+        }
+      ],
+      "defaultState": "default",
+      "surface": ["ground"],
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
+    },
+    {
+      "id": "lava_rock_11",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [5, 15]
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.5]
+    },
+    {
+      "id": "lava_rock_12",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [0, 16, 2, 1],
+          "traversable": "_B_"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 5,
+      "pivot": [0.5, 0.45]
+    },
+    {
+      "id": "lava_rock_13",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [2, 16, 2, 1],
+          "traversable": "_B_"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 5,
+      "pivot": [0.5, 0.5],
+      "shadowRoot": [0.52, 0.78],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_14",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [4, 16, 2, 1],
+          "traversable": "_A_"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 5,
+      "pivot": [0.5, 0.5],
+      "spriteShadow": [4, 0.35]
+    },
+    {
+      "id": "lava_rock_15",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [0, 17, 2, 2],
+          "traversable": "___|_B_"
+        }
+      ],
+      "defaultState": "default",
+      "pivot": [0.5, 0.65],
+      "shadowRoot": [0.52, 0.86],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_16",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [2, 17, 1, 2],
+          "traversable": "_|B"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 5,
+      "pivot": [0.5, 0.7],
+      "shadowRoot": [0.54, 0.83],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_17",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [3, 17, 3, 2],
+          "traversable": "___|BBB"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 5,
+      "pivot": [0.5, 0.65],
+      "shadowRoot": [0.45, 0.84],
+      "skewShadow": 0.35
     },
     {
       "id": "downed_trees_1",
@@ -4357,12 +4586,13 @@
         {
           "id": "default",
           "region": [0, 0, 3, 3],
-          "traversable": "BBB|BBB|BBB"
+          "traversable": "___|BBB|BBB"
         }
       ],
       "defaultState": "default",
       "surface": ["ground"],
       "pivot": [0.5, 0.75],
+      "shadowRoot": [0.45, 0.75],
       "skewShadow": 0.35
     },
     {
@@ -4492,7 +4722,8 @@
       ],
       "defaultState": "default",
       "surface": ["ground"],
-      "pivot": [0.5, 0.82],
+      "pivot": [0.5, 0.75],
+      "shadowRoot": [0.51, 0.81],
       "skewShadow": 0.35
     },
     {
@@ -5241,7 +5472,7 @@
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.5, 1],
+      "pivot": [0.5, 0.55],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -5256,7 +5487,7 @@
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.5, 1],
+      "pivot": [0.5, 0.6],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -5271,7 +5502,7 @@
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.5, 1],
+      "pivot": [0.5, 0.6],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -5286,7 +5517,7 @@
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.5, 1],
+      "pivot": [0.5, 0.58],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -5301,7 +5532,7 @@
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.5, 1],
+      "pivot": [0.5, 0.58],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -5316,7 +5547,7 @@
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.5, 1],
+      "pivot": [0.5, 0.58],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -5331,7 +5562,7 @@
       "defaultState": "default",
       "surface": ["ground"],
       "jitter": 10,
-      "pivot": [0.5, 1],
+      "pivot": [0.5, 0.58],
       "spriteShadow": [2, 0.35]
     },
     {

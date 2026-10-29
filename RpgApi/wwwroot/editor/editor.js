@@ -11,6 +11,26 @@ import { createScriptNestedActionEditor } from './scripts/scriptNestedActionEdit
 import { scriptState, PANEL_MODE } from './scripts/scriptState.js'
 import { preloadMonsterImages, getMonsterPreviewSprite, getCharacterSprite, drawMonsterPreview, drawCompositeEnemy, getMonsterNameMap, loadEnemiesData, MONSTER_FRAME_W, MONSTER_FRAME_H } from './scripts/monsterSprites.js'
 import { getAllItemsWithData } from './scripts/actionSchemas.js'
+// Shadow functions from window.ShadowModule (loaded via classic script before this module)
+const {
+  SKEW_SHADOW_SKEW,
+  SKEW_SHADOW_SCALE,
+  getShadowAnchor,
+  getShadowGeometry,
+  applySkewTransform,
+  applySkewFlip,
+  makeSilhouette,
+  getCachedSilhouette,
+  getCachedRayTracedShadow,
+  getWindSilhouetteFrame,
+  computeWindRayTracedFrame,
+  getWindFrame,
+  drawOvalShadow,
+  drawSpriteShadow,
+  drawSkewShadow,
+  drawRayTracedShadow,
+  drawShadow
+} = window.ShadowModule
 
 const canvas = document.getElementById('mapCanvas')
 let ctx = canvas.getContext('2d', { alpha: false })
@@ -56,8 +76,6 @@ const WAVE_NFRAMES   = 16                          // animation frame count (10 
 const WATER_BASE_CLR = 'rgb(21,108,153)'
 const SHIMMER_RGB    = [[0,152,178],[0,207,223]]   // dim / bright shimmer colours as [r,g,b]
 const SHIMMER_CLR    = ['rgb(0,152,178)','rgb(0,207,223)']
-const SKEW_SHADOW_SKEW  = 0.7;  // default horizontal skew factor
-const SKEW_SHADOW_SCALE = 0.5;  // default vertical scale factor
 
 // Fence shadow parameters (mirrors ShadowDef.html tuning)
 const FENCE_SHADOW_GX    = 15    // ground-point X within 32×32 tile
@@ -238,82 +256,7 @@ function getWindSpriteSheet(asset, stateId, wind) {
 const windSilhouetteFrameCache = new Map()
 const windRayTracedFrameCache  = new Map()
 
-function getWindSilhouetteCanvas(asset, stateId, wind, fi) {
-    const key = `${asset.id}:${stateId ?? asset.defaultState}:${wind[0]}:${wind[1]}:${wind[2]}:${fi}`
-    if (windSilhouetteFrameCache.has(key)) return windSilhouetteFrameCache.get(key)
-    const sheet = getWindSpriteSheet(asset, stateId, wind)
-    const ts = asset.tileset
-    const state = asset.states.find(s => s.id === (stateId ?? asset.defaultState)) ?? asset.states[0]
-    const [,, tw, th] = state.region
-    const W = tw * ts.size[0], H = th * ts.size[1]
-    const sil = document.createElement('canvas')
-    sil.width = W; sil.height = H
-    const sc = sil.getContext('2d')
-    sc.drawImage(sheet, fi * W, 0, W, H, 0, 0, W, H)
-    sc.globalCompositeOperation = 'source-in'
-    sc.fillStyle = '#000'
-    sc.fillRect(0, 0, W, H)
-    windSilhouetteFrameCache.set(key, sil)
-    return sil
-}
-
-function computeWindRayTracedShadow(asset, stateId, wind, fi) {
-    const s = asset.shadow
-    const ts = asset.tileset
-    const state = asset.states.find(st => st.id === (stateId ?? asset.defaultState)) ?? asset.states[0]
-    const [,, tw, th] = state.region
-    const sw = tw * ts.size[0], sh = th * ts.size[1]
-    const sheet = getWindSpriteSheet(asset, stateId, wind)
-    const src = document.createElement('canvas')
-    src.width = sw; src.height = sh
-    const srcCtx = src.getContext('2d')
-    srcCtx.drawImage(sheet, fi * sw, 0, sw, sh, 0, 0, sw, sh)
-    const angleRad = s.angle * Math.PI / 180
-    const cos = Math.cos(angleRad), sin = Math.sin(angleRad)
-    const length = s.length
-    const extraR = cos > 0 ? Math.ceil(cos * length) : 0
-    const extraL = cos < 0 ? Math.ceil(-cos * length) : 0
-    const extraB = sin > 0 ? Math.ceil(sin * length) : 0
-    const extraT = sin < 0 ? Math.ceil(-sin * length) : 0
-    const data = srcCtx.getImageData(0, 0, sw, sh).data
-    const isSolid = (x, y) => x >= 0 && x < sw && y >= 0 && y < sh && data[(y * sw + x) * 4 + 3] > 10
-    const out = document.createElement('canvas')
-    out.width = sw + extraL + extraR
-    out.height = sh + extraT + extraB
-    const ctx = out.getContext('2d')
-    ctx.fillStyle = 'rgb(0,0,0)'
-    for (let py = 0; py < sh; py++) {
-        for (let px = 0; px < sw; px++) {
-            if (!isSolid(px, py)) continue
-            let isEdge = false
-            outer: for (let ny = -1; ny <= 1; ny++) {
-                for (let nx = -1; nx <= 1; nx++) {
-                    if (nx === 0 && ny === 0) continue
-                    if (!isSolid(px + nx, py + ny)) { isEdge = true; break outer }
-                }
-            }
-            if (!isEdge) continue
-            for (let step = 0.5; step <= length; step += 0.5)
-                ctx.fillRect(Math.round(extraL + px + cos * step), Math.round(extraT + py + sin * step), 1, 1)
-        }
-    }
-    return { canvas: out, ox: -extraL, oy: -extraT }
-}
-
-function getWindRayTracedFrameCanvas(asset, stateId, wind, fi) {
-    const key = `${asset.id}:${stateId ?? asset.defaultState}:${wind[0]}:${wind[1]}:${wind[2]}:${fi}`
-    if (windRayTracedFrameCache.has(key)) return windRayTracedFrameCache.get(key)
-    const result = computeWindRayTracedShadow(asset, stateId, wind, fi)
-    windRayTracedFrameCache.set(key, result)
-    return result
-}
-
-function getWindFrame(frames, phaseMs = 0, fps = 6) {
-    const cycleLen = (frames - 1) * 2
-    if (cycleLen <= 0) return 0
-    const t = Math.floor((performance.now() + phaseMs) / (1000 / fps)) % cycleLen
-    return t < frames ? t : cycleLen - t
-}
+// Wind shadow functions now use shared module with local caches and getWindSpriteSheet
 
 // --- Boot ---
 
@@ -2351,35 +2294,13 @@ function drawGrid() {
 }
 
 const silhouetteCache = new Map()
+const rayTracedShadowCache = new Map()
 const fenceShadowMaskCache = new Map()  // fenceId:tileIdx  → T×T black silhouette canvas
 const fenceShadowTileCache = new Map()  // fenceId:bits     → 3T×3T pre-rendered shadow canvas
 
 function getDecorationState(d, asset) {
     const stateId = d.stateId ?? asset.defaultState
     return asset.states.find(s => s.id === stateId) ?? asset.states[0]
-}
-
-function getSilhouetteCanvas(asset, stateId) {
-  const key = asset.id + ':' + (stateId ?? asset.defaultState)
-  if (silhouetteCache.has(key)) return silhouetteCache.get(key)
-
-  const ts = asset.tileset
-  const state = asset.states.find(s => s.id === (stateId ?? asset.defaultState)) ?? asset.states[0]
-  const [tx, ty, tw, th] = state.region
-  const srcW = tw * ts.size[0]
-  const srcH = th * ts.size[1]
-
-  const sil  = document.createElement('canvas')
-  sil.width  = srcW
-  sil.height = srcH
-  const sctx = sil.getContext('2d')
-  sctx.drawImage(ts.img, tx * ts.size[0], ty * ts.size[1], srcW, srcH, 0, 0, srcW, srcH)
-  sctx.globalCompositeOperation = 'source-in'
-  sctx.fillStyle = '#000'
-  sctx.fillRect(0, 0, srcW, srcH)
-
-  silhouetteCache.set(key, sil)
-  return sil
 }
 
 // ── Fence shadow helpers ─────────────────────────────────────────────────────
@@ -2453,160 +2374,9 @@ function getFenceShadowCanvas(fenceDef, fenceId, bits) {
     return sc
 }
 
-function drawShadow(targetCtx, d, asset, fi = 0) {
-  const s = asset.shadow
-  if (s.type === 'oval')        drawOvalShadow(targetCtx, d, asset)
-  else if (s.type === 'sprite') drawSpriteShadow(targetCtx, d, asset, fi)
-  else if (s.type === 'skew')   drawSkewShadow(targetCtx, d, asset, fi)
-  else if (s.type === 'ray')    drawRayTracedShadow(targetCtx, d, asset, fi)
-}
-
-function drawOvalShadow(targetCtx, d, asset) {
-  const cx = d.x * TILE + TILE / 2 + d.dx
-  const cy = d.y * TILE + TILE / 2 + d.dy
-  targetCtx.fillStyle = '#000'
-  targetCtx.beginPath()
-  targetCtx.ellipse(cx, cy, asset.shadow.rx, asset.shadow.ry, 0, 0, Math.PI * 2)
-  targetCtx.fill()
-}
-
-function drawSpriteShadow(targetCtx, d, asset, fi = 0) {
-  const sil = (asset.wind && asset.wind[0] >= 2 && asset.wind[1] > 0)
-    ? getWindSilhouetteCanvas(asset, d.stateId, asset.wind, fi)
-    : getSilhouetteCanvas(asset, d.stateId)
-  const [px, py] = asset.pivot
-  const ts = asset.tileset
-  const state = getDecorationState(d, asset)
-  const [,, tw, th] = state.region
-  const dstW = tw * ts.size[0]
-  const dstH = th * ts.size[1]
-  const worldX = d.x * TILE + TILE / 2 + d.dx
-  const worldY = d.y * TILE + TILE / 2 + d.dy
-  targetCtx.save()
-  targetCtx.translate(worldX + asset.shadow.d, worldY + asset.shadow.d)
-  if (d.flipX) targetCtx.scale(-1, 1)
-  targetCtx.drawImage(sil, -px * dstW, -py * dstH)
-  targetCtx.restore()
-}
-
-function drawSkewShadow(targetCtx, d, asset, fi = 0) {
-  const windActive = asset.wind && asset.wind[0] >= 2 && asset.wind[1] > 0
-  const sil = windActive
-    ? getWindSilhouetteCanvas(asset, d.stateId, asset.wind, fi)
-    : getSilhouetteCanvas(asset, d.stateId)
-  const [px, py] = asset.pivot
-  const ts = asset.tileset
-  const state = getDecorationState(d, asset)
-  const [,, tw, th] = state.region
-  const dstW = tw * ts.size[0]
-  const dstH = th * ts.size[1]
-  const worldX = d.x * TILE + TILE / 2 + d.dx
-  const worldY = d.y * TILE + TILE / 2 + d.dy
-  const dstX = worldX - px * dstW
-  const dstY = worldY - py * dstH
-  targetCtx.save()
-  targetCtx.translate(dstX, dstY)
-  targetCtx.transform(1, 0, -SKEW_SHADOW_SKEW, -SKEW_SHADOW_SCALE,
-    py * dstH * SKEW_SHADOW_SKEW,
-    py * dstH * (1 + SKEW_SHADOW_SCALE))
-  if (d.flipX) {
-    // Flip silhouette around the pivot X before skewing — works correctly even with biased wind
-    targetCtx.translate(px * dstW, 0)
-    targetCtx.scale(-1, 1)
-    targetCtx.translate(-px * dstW, 0)
-  }
-  targetCtx.drawImage(sil, 0, 0)
-  targetCtx.restore()
-}
-
-// ── RAY TRACED SHADOW ────────────────────────────
-const rayTracedShadowCache = new Map()
-
-function computeRayTracedShadow(asset, stateId) {
-  const s = asset.shadow
-  const ts = asset.tileset
-  const state = asset.states.find(st => st.id === (stateId ?? asset.defaultState)) ?? asset.states[0]
-  const [tx, ty, tw, th] = state.region
-  const sw = tw * ts.size[0]
-  const sh = th * ts.size[1]
-  const angleRad = s.angle * Math.PI / 180
-  const cos = Math.cos(angleRad), sin = Math.sin(angleRad)
-  const length = s.length
-
-  const extraR = cos > 0 ? Math.ceil(cos * length) : 0
-  const extraL = cos < 0 ? Math.ceil(-cos * length) : 0
-  const extraB = sin > 0 ? Math.ceil(sin * length) : 0
-  const extraT = sin < 0 ? Math.ceil(-sin * length) : 0
-
-  const src = document.createElement('canvas')
-  src.width = sw; src.height = sh
-  const srcCtx = src.getContext('2d')
-  srcCtx.drawImage(ts.img, tx * ts.size[0], ty * ts.size[1], sw, sh, 0, 0, sw, sh)
-  const data = srcCtx.getImageData(0, 0, sw, sh).data
-
-  const isSolid = (x, y) => x >= 0 && x < sw && y >= 0 && y < sh && data[(y * sw + x) * 4 + 3] > 10
-
-  const out = document.createElement('canvas')
-  out.width  = sw + extraL + extraR
-  out.height = sh + extraT + extraB
-  const ctx = out.getContext('2d')
-  ctx.fillStyle = 'rgb(0,0,0)'
-
-  for (let py = 0; py < sh; py++) {
-    for (let px = 0; px < sw; px++) {
-      if (!isSolid(px, py)) continue
-      let isEdge = false
-      outer: for (let ny = -1; ny <= 1; ny++) {
-        for (let nx = -1; nx <= 1; nx++) {
-          if (nx === 0 && ny === 0) continue
-          if (!isSolid(px + nx, py + ny)) { isEdge = true; break outer }
-        }
-      }
-      if (!isEdge) continue
-      for (let step = 0.5; step <= length; step += 0.5) {
-        ctx.fillRect(Math.round(extraL + px + cos * step), Math.round(extraT + py + sin * step), 1, 1)
-      }
-    }
-  }
-
-  return { canvas: out, ox: -extraL, oy: -extraT }
-}
-
-function getRayTracedShadowCanvas(asset, stateId) {
-  const key = asset.id + ':' + (stateId ?? asset.defaultState)
-  if (rayTracedShadowCache.has(key)) return rayTracedShadowCache.get(key)
-  const result = computeRayTracedShadow(asset, stateId)
-  rayTracedShadowCache.set(key, result)
-  return result
-}
-
-function drawRayTracedShadow(targetCtx, d, asset, fi = 0) {
-  const [px, py] = asset.pivot
-  const ts = asset.tileset
-  const state = getDecorationState(d, asset)
-  const [,, tw, th] = state.region
-  const dstW = tw * ts.size[0]
-  const dstH = th * ts.size[1]
-  const worldX = d.x * TILE + TILE / 2 + d.dx
-  const worldY = d.y * TILE + TILE / 2 + d.dy
-  const windActive = asset.wind && asset.wind[0] >= 2 && asset.wind[1] > 0
-  const dstX = worldX - px * dstW
-  const dstY = worldY - py * dstH
-  const shadow = windActive
-    ? getWindRayTracedFrameCanvas(asset, d.stateId, asset.wind, fi)
-    : getRayTracedShadowCanvas(asset, d.stateId)
-  if (d.flipX) {
-    // Mirror the shadow around the tree's world X — correct for any wind shape, including biased
-    targetCtx.save()
-    targetCtx.translate(worldX, 0)
-    targetCtx.scale(-1, 1)
-    targetCtx.translate(-worldX, 0)
-    targetCtx.drawImage(shadow.canvas, dstX + shadow.ox, dstY + shadow.oy)
-    targetCtx.restore()
-  } else {
-    targetCtx.drawImage(shadow.canvas, dstX + shadow.ox, dstY + shadow.oy)
-  }
-}
+// Shadow drawing functions are now imported from ./shadow.js
+// Use drawShadow, drawOvalShadow, drawSpriteShadow, drawSkewShadow, drawRayTracedShadow
+// And getCachedSilhouette, getCachedRayTracedShadow, getWindSilhouetteFrame, computeWindRayTracedFrame
 
 // --- Render ---
 
@@ -3517,6 +3287,69 @@ function drawSelectedDecoration() {
     ctx.restore()
 }
 
+/**
+ * Calculate traversability grid bounds from pivot + dimensions.
+ * Pivot is at (0,0) in tile coordinates (center of pivot tile).
+ * Traversability tiles are centered on integer coords: tile (tx,ty) covers [tx-0.5, tx+0.5) × [ty-0.5, ty+0.5).
+ * Returns grid dimensions and pivot position within grid.
+ * Includes tiles with ≥35% coverage by the sprite rectangle.
+ * Always includes the pivot tile (0,0).
+ */
+function calculateTraversabilityGrid(pivotXn, pivotYn, w, h) {
+  // Sprite rectangle in tile units, pivot at (0,0)
+  const left   = -pivotXn * w;
+  const right  = (1 - pivotXn) * w;
+  const top    = -pivotYn * h;
+  const bottom = (1 - pivotYn) * h;
+
+  // Find all tiles with ≥35% coverage
+  // Tiles are centered on integers: tile (tx,ty) covers [tx-0.5, tx+0.5) × [ty-0.5, ty+0.5)
+  // Tile overlaps if: tx - 0.5 < right AND tx + 0.5 > left
+  // → tx < right + 0.5 AND tx > left - 0.5
+  const minTx = Math.floor(left - 0.5) + 1;  // ceil(left - 0.5)
+  const maxTx = Math.ceil(right + 0.5) - 1;  // floor(right + 0.5)
+  const minTy = Math.floor(top - 0.5) + 1;   // ceil(top - 0.5)
+  const maxTy = Math.ceil(bottom + 0.5) - 1; // floor(bottom + 0.5)
+
+  const covered = new Set();
+  for (let ty = minTy; ty <= maxTy; ty++) {
+    for (let tx = minTx; tx <= maxTx; tx++) {
+      // Tile bounds in pivot-centered coords
+      const tileLeft   = tx - 0.5;
+      const tileRight  = tx + 0.5;
+      const tileTop    = ty - 0.5;
+      const tileBottom = ty + 0.5;
+
+      const overlapX = Math.max(0, Math.min(right, tileRight) - Math.max(left, tileLeft));
+      const overlapY = Math.max(0, Math.min(bottom, tileBottom) - Math.max(top, tileTop));
+      if (overlapX * overlapY >= 0.35) {
+        covered.add(`${tx},${ty}`);
+      }
+    }
+  }
+
+  // ALWAYS include pivot tile (0,0) — source of truth
+  covered.add('0,0');
+
+  // Bounding rect of covered tiles
+  let gMinTx = Infinity, gMaxTx = -Infinity;
+  let gMinTy = Infinity, gMaxTy = -Infinity;
+  for (const key of covered) {
+    const [tx, ty] = key.split(',').map(Number);
+    gMinTx = Math.min(gMinTx, tx);
+    gMaxTx = Math.max(gMaxTx, tx);
+    gMinTy = Math.min(gMinTy, ty);
+    gMaxTy = Math.max(gMaxTy, ty);
+  }
+
+  const gridW = gMaxTx - gMinTx + 1;
+  const gridH = gMaxTy - gMinTy + 1;
+  const pivotGridX = 0 - gMinTx;  // pivot tile's column in grid
+  const pivotGridY = 0 - gMinTy;  // pivot tile's row in grid
+
+  return { gridW, gridH, pivotGridX, pivotGridY, gMinTx, gMinTy, covered };
+}
+
 function renderTraversable() {
     const { startX, startY, endX, endY } = getVisibleRange()
 
@@ -3554,7 +3387,7 @@ function renderTraversable() {
         }
     }
 
-    // --- overlay decoration traversable masks ---
+    // --- overlay decoration traversable masks (new logic matching asset editor) ---
     // 'A' = passable, 'B' = blocked
     for (let dy = 0; dy < map.height; dy++) {
         for (let dx = 0; dx < map.width; dx++) {
@@ -3566,15 +3399,24 @@ function renderTraversable() {
             if (!state.traversable) continue
             const [pivX, pivY] = asset.pivot
             const [,, tw, th] = state.region
-            const startCellX = d.x - Math.floor(pivX * tw)
-            const startCellY = d.y - Math.floor(pivY * th)
+            // Calculate traversability grid from pivot + dimensions
+            const { gridW, gridH, pivotGridX, pivotGridY, gMinTx, gMinTy } =
+                calculateTraversabilityGrid(pivX, pivY, tw, th)
             const rows = state.traversable.split('|')
-            for (let row = 0; row < rows.length; row++) {
-                for (let col = 0; col < rows[row].length; col++) {
-                    const cx = startCellX + col
-                    const cy = startCellY + row
+            // Traversable grid row 0 = top (gMinTy), col 0 = left (gMinTx)
+            // Pivot tile is at grid[pivotGridY][pivotGridX] (tile 0,0 in pivot coords)
+            // Grid cell (col, row) = tile (gMinTx + col, gMinTy + row) in pivot coords
+            // Decoration at (d.x, d.y) = pivot tile (0,0)
+            // So grid cell (col, row) maps to world: (d.x + gMinTx + col, d.y + gMinTy + row)
+            const worldBaseX = d.x + gMinTx
+            const worldBaseY = d.y + gMinTy
+            for (let row = 0; row < rows.length && row < gridH; row++) {
+                const rowStr = rows[row] || ''
+                for (let col = 0; col < rowStr.length && col < gridW; col++) {
+                    const cx = worldBaseX + col
+                    const cy = worldBaseY + row
                     if (cx < 0 || cy < 0 || cx >= map.width || cy >= map.height) continue
-                    const mark = rows[row][col]
+                    const mark = rowStr[col]
                     if (mark === 'B') blocked[cy][cx] = true
                     else if (mark === 'A') blocked[cy][cx] = false
                 }
@@ -3785,7 +3627,8 @@ function renderElevation() {
                     if (!d) continue
                     const asset = assetMap[d.assetId]
                     if (!asset?.shadow) continue
-                    const windFi = (asset.wind && asset.wind[0] >= 2 && asset.wind[1] > 0)
+                    const windActive = asset.wind && asset.wind[0] >= 2 && asset.wind[1] > 0
+                    const windFi = windActive
                         ? getWindFrame(asset.wind[0], d._windPhase ?? (d._windPhase = Math.random() * 100000))
                         : 0
                     const worldX = d.x * TILE + TILE / 2 + d.dx
@@ -3794,7 +3637,14 @@ function renderElevation() {
                     sctx.translate(worldX, worldY)
                     if (d.scale && d.scale !== 1) sctx.scale(d.scale, d.scale)
                     sctx.translate(-worldX, -worldY)
-                    drawShadow(sctx, d, asset, windFi)
+                    // Get silhouette and ray-traced shadow using shared module with local caches
+                    const sil = windActive
+                        ? getWindSilhouetteFrame(asset, d.stateId, asset.wind, windFi, windSilhouetteFrameCache, getWindSpriteSheet)
+                        : getCachedSilhouette(asset, d.stateId, silhouetteCache)
+                    const shadow = windActive
+                        ? computeWindRayTracedFrame(asset, d.stateId, asset.wind, windFi, windRayTracedFrameCache, getWindSpriteSheet)
+                        : getCachedRayTracedShadow(asset, d.stateId, rayTracedShadowCache)
+                    drawShadow(sctx, d, asset, sil, shadow, TILE)
                     sctx.restore()
                     drew = true
                 }

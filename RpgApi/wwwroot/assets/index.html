@@ -420,6 +420,7 @@
   .trav-_:hover { background: var(--border2); color: var(--text2); }
   .trav-B { background: var(--red-dim); color: var(--red); border-color: rgba(247,95,95,0.3); }
   .trav-A { background: var(--green-dim); color: var(--green); border-color: rgba(62,207,116,0.3); }
+  .trav-pivot { box-shadow: inset 0 0 0 2px var(--yellow), 0 0 8px var(--yellow); z-index: 1; }
 
   /* State items */
   .states-section { display: flex; flex-direction: column; gap: 8px; }
@@ -887,6 +888,9 @@
 <!-- TOAST -->
 <div id="toast"></div>
 
+<!-- Shared Shadow Module -->
+<script src="../editor/shadow.js"></script>
+
 <script>
 // ═══════════════════════════════════════════════════
 //  STATE
@@ -908,6 +912,7 @@ let dragStart = null;
 let isUnsaved = false;
 let currentTilesetId = null;
 let showPivot = false;
+let showShadowRoot = false;
 let tsBg = 'checker';
 let previewBg = 'checker';
 let previewZoom = 1;
@@ -1013,6 +1018,7 @@ function buildJson() {
   // Canonical property order for assets and states
   const ASSET_KEYS  = ['id', 'tileset_id', 'states', 'defaultState', 'tags', 'surface',
                        'jitter', 'weight', 'flip', 'scaleMin', 'scaleMax', 'pivot',
+                       'shadowRoot',
                        'ovalShadow', 'spriteShadow', 'skewShadow', 'rayTracedShadow', 'wind'];
   const STATE_KEYS  = ['id', 'region', 'traversable'];
 
@@ -1033,9 +1039,20 @@ function buildJson() {
   });
 
   const orderedAssets = sortedAssets.map(asset => {
-    const a = reorder(asset, ASSET_KEYS);
-    if (a.states) a.states = a.states.map(s => reorder(s, STATE_KEYS));
-    return a;
+    // Only include shadowRoot if it's explicitly set and different from pivot
+    const a = { ...asset };
+    if (a.shadowRoot && a.pivot) {
+      const [sx, sy] = a.shadowRoot;
+      const [px, py] = a.pivot;
+      if (sx === px && sy === py) {
+        delete a.shadowRoot; // same as pivot, don't save
+      }
+    } else if (!a.shadowRoot || (Array.isArray(a.shadowRoot) && (isNaN(a.shadowRoot[0]) || isNaN(a.shadowRoot[1])))) {
+      delete a.shadowRoot; // empty or invalid, don't save
+    }
+    const reordered = reorder(a, ASSET_KEYS);
+    if (reordered.states) reordered.states = reordered.states.map(s => reorder(s, STATE_KEYS));
+    return reordered;
   });
 
   let json = JSON.stringify({ tilesets: state.tilesets, assets: orderedAssets }, null, 2);
@@ -1073,8 +1090,7 @@ function copyJson() {
 //  TILESET VIEWER
 // ═══════════════════════════════════════════════════
 const ZOOM = 1;
-const SKEW_SHADOW_SKEW  = 0.7;  // default horizontal skew factor
-const SKEW_SHADOW_SCALE = 0.5;  // default vertical scale factor
+const { SKEW_SHADOW_SKEW, SKEW_SHADOW_SCALE, getShadowAnchor, applySkewTransform, makeSilhouette, computeRayTracedShadow } = window.ShadowModule;
 const DEFAULT_OPACITY   = 0.35;
 const DEFAULT_SPRITE_D  = 2;
 const RAY_SHADOW_ANGLE  = 45;   // default angle degrees (light from top-left → shadow to bottom-right)
@@ -1310,7 +1326,11 @@ function renderTilesetViewer() {
         ctx.save();
         ctx.globalAlpha = opacity;
         ctx.translate(r.x * tw * ZOOM, r.y * th * ZOOM);
-        ctx.transform(1, 0, -skew, -sscale, pvy * dh * skew, pvy * dh * (1 + sscale));
+        // Use shadowRoot for skew shadow if set, otherwise fall back to pivot
+        const srx = parseFloat(document.getElementById('ed-shadow-root-x')?.value);
+        const sry = parseFloat(document.getElementById('ed-shadow-root-y')?.value);
+        const shadowRootYn = isNaN(sry) ? pvy : sry;
+        applySkewTransform(ctx, shadowRootYn, dh, skew, sscale);
         ctx.drawImage(sil, 0, 0);
         ctx.restore();
       }
@@ -1345,6 +1365,25 @@ function renderTilesetViewer() {
     ctx.strokeStyle = '#fff';
     ctx.lineWidth = 1.5;
     ctx.stroke();
+  }
+
+  // shadowRoot dot
+  if (showShadowRoot && selectedRegion && editingStateIdx === null) {
+    const r = selectedRegion;
+    const srx = parseFloat(document.getElementById('ed-shadow-root-x')?.value);
+    const sry = parseFloat(document.getElementById('ed-shadow-root-y')?.value);
+    // If shadowRoot is not set, don't draw it (it falls back to pivot)
+    if (!isNaN(srx) && !isNaN(sry)) {
+      const dotX = (r.x + srx * r.w) * tw * ZOOM;
+      const dotY = (r.y + sry * r.h) * th * ZOOM;
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#4f8ef7'; // blue for shadowRoot
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
   }
 
   info.textContent = `${cols}×${rows} tiles · ${tw}×${th}px · zoom ${ZOOM}x`;
@@ -1591,13 +1630,47 @@ function renderEditor(asset) {
       </div>
 
       <div class="field-group">
-        <div class="field-label">Tags <span class="optional">optional</span></div>
-        ${buildTagsInput('ed-tags', asset.tags || [], allTags)}
-      </div>
-
-      <div class="field-group">
-        <div class="field-label">Surface <span class="optional">omit = anywhere</span></div>
-        ${buildTagsInput('ed-surface', asset.surface || [], allSurfaces, 'surface')}
+        <div class="field-label">Shadow <span class="optional">omit to disable</span></div>
+        <select id="ed-shadow-type" onchange="onShadowTypeChange()">
+          <option value="none" ${shadowType==='none'?'selected':''}>none</option>
+          <option value="ovalShadow" ${shadowType==='ovalShadow'?'selected':''}>ovalShadow</option>
+          <option value="spriteShadow" ${shadowType==='spriteShadow'?'selected':''}>spriteShadow</option>
+          <option value="skewShadow" ${shadowType==='skewShadow'?'selected':''}>skewShadow</option>
+          <option value="rayTracedShadow" ${shadowType==='rayTracedShadow'?'selected':''}>rayTracedShadow</option>
+        </select>
+        <div id="ed-shadow-oval" style="${shadowType==='ovalShadow'?'':'display:none'}">
+          <div class="input-row" style="margin-top:4px">
+            <input type="number" id="ed-oval-rx" value="${asset.ovalShadow ? asset.ovalShadow[0] : ''}" min="0" placeholder="rx" oninput="renderPreview();renderTilesetViewer();" />
+            <input type="number" id="ed-oval-ry" value="${asset.ovalShadow ? asset.ovalShadow[1] : ''}" min="0" placeholder="ry" oninput="renderPreview();renderTilesetViewer();" />
+            <input type="number" id="ed-oval-a" value="${asset.ovalShadow ? asset.ovalShadow[2] : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
+          </div>
+          <div class="field-hint">rx · ry · opacity (def 0.35)</div>
+        </div>
+        <div id="ed-shadow-sprite" style="${shadowType==='spriteShadow'?'':'display:none'}">
+          <div class="input-row" style="margin-top:4px">
+            <input type="number" id="ed-sprite-d" value="${asset.spriteShadow ? asset.spriteShadow[0] : ''}" placeholder="2" oninput="renderPreview();renderTilesetViewer();" />
+            <input type="number" id="ed-sprite-a" value="${asset.spriteShadow ? asset.spriteShadow[1] : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
+          </div>
+          <div class="field-hint">d (def 2) · opacity (def 0.35)</div>
+        </div>
+        <div id="ed-shadow-skew" style="${shadowType==='skewShadow'?'':'display:none'}">
+          <div class="input-row" style="margin-top:4px">
+            <input type="number" id="ed-skew-a" value="${typeof asset.skewShadow === 'number' ? asset.skewShadow : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
+          </div>
+          <div class="input-row" style="margin-top:4px">
+            <input type="number" id="ed-shadow-root-x" value="${asset.shadowRoot ? asset.shadowRoot[0] : ''}" min="0" max="1" step="0.05" placeholder="shadow pivot x" />
+            <input type="number" id="ed-shadow-root-y" value="${asset.shadowRoot ? asset.shadowRoot[1] : ''}" min="0" max="1" step="0.05" placeholder="shadow pivot y" />
+          </div>
+          <div class="field-hint">opacity (def 0.35) · shadow pivot (defaults to pivot)</div>
+        </div>
+        <div id="ed-shadow-raytrace" style="${shadowType==='rayTracedShadow'?'':'display:none'}">
+          <div class="input-row" style="margin-top:4px">
+            <input type="number" id="ed-ray-angle" value="${asset.rayTracedShadow ? asset.rayTracedShadow[0] : RAY_SHADOW_ANGLE}" min="0" max="360" placeholder="45" oninput="rayTracedCache.clear();renderPreview();renderTilesetViewer();" />
+            <input type="number" id="ed-ray-length" value="${asset.rayTracedShadow ? asset.rayTracedShadow[1] : RAY_SHADOW_LENGTH}" min="1" placeholder="20" oninput="rayTracedCache.clear();renderPreview();renderTilesetViewer();" />
+            <input type="number" id="ed-ray-a" value="${asset.rayTracedShadow ? asset.rayTracedShadow[2] : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
+          </div>
+          <div class="field-hint">angle° (45=top-left) · length · opacity (def 0.35)</div>
+        </div>
       </div>
 
       <div class="field-group">
@@ -1642,46 +1715,6 @@ function renderEditor(asset) {
       </div>
 
       <div class="field-group">
-        <div class="field-label">Shadow <span class="optional">omit to disable</span></div>
-        <select id="ed-shadow-type" onchange="onShadowTypeChange()">
-          <option value="none" ${shadowType==='none'?'selected':''}>none</option>
-          <option value="ovalShadow" ${shadowType==='ovalShadow'?'selected':''}>ovalShadow</option>
-          <option value="spriteShadow" ${shadowType==='spriteShadow'?'selected':''}>spriteShadow</option>
-          <option value="skewShadow" ${shadowType==='skewShadow'?'selected':''}>skewShadow</option>
-          <option value="rayTracedShadow" ${shadowType==='rayTracedShadow'?'selected':''}>rayTracedShadow</option>
-        </select>
-        <div id="ed-shadow-oval" style="${shadowType==='ovalShadow'?'':'display:none'}">
-          <div class="input-row" style="margin-top:4px">
-            <input type="number" id="ed-oval-rx" value="${asset.ovalShadow ? asset.ovalShadow[0] : ''}" min="0" placeholder="rx" oninput="renderPreview();renderTilesetViewer();" />
-            <input type="number" id="ed-oval-ry" value="${asset.ovalShadow ? asset.ovalShadow[1] : ''}" min="0" placeholder="ry" oninput="renderPreview();renderTilesetViewer();" />
-            <input type="number" id="ed-oval-a" value="${asset.ovalShadow ? asset.ovalShadow[2] : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
-          </div>
-          <div class="field-hint">rx · ry · opacity (def 0.35)</div>
-        </div>
-        <div id="ed-shadow-sprite" style="${shadowType==='spriteShadow'?'':'display:none'}">
-          <div class="input-row" style="margin-top:4px">
-            <input type="number" id="ed-sprite-d" value="${asset.spriteShadow ? asset.spriteShadow[0] : ''}" placeholder="2" oninput="renderPreview();renderTilesetViewer();" />
-            <input type="number" id="ed-sprite-a" value="${asset.spriteShadow ? asset.spriteShadow[1] : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
-          </div>
-          <div class="field-hint">d (def 2) · opacity (def 0.35)</div>
-        </div>
-        <div id="ed-shadow-skew" style="${shadowType==='skewShadow'?'':'display:none'}">
-          <div class="input-row" style="margin-top:4px">
-            <input type="number" id="ed-skew-a" value="${typeof asset.skewShadow === 'number' ? asset.skewShadow : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
-          </div>
-          <div class="field-hint">opacity (def 0.35)</div>
-        </div>
-        <div id="ed-shadow-raytrace" style="${shadowType==='rayTracedShadow'?'':'display:none'}">
-          <div class="input-row" style="margin-top:4px">
-            <input type="number" id="ed-ray-angle" value="${asset.rayTracedShadow ? asset.rayTracedShadow[0] : RAY_SHADOW_ANGLE}" min="0" max="360" placeholder="45" oninput="rayTracedCache.clear();renderPreview();renderTilesetViewer();" />
-            <input type="number" id="ed-ray-length" value="${asset.rayTracedShadow ? asset.rayTracedShadow[1] : RAY_SHADOW_LENGTH}" min="1" placeholder="20" oninput="rayTracedCache.clear();renderPreview();renderTilesetViewer();" />
-            <input type="number" id="ed-ray-a" value="${asset.rayTracedShadow ? asset.rayTracedShadow[2] : ''}" min="0" max="1" step="0.05" placeholder="0.35" oninput="renderPreview();renderTilesetViewer();" />
-          </div>
-          <div class="field-hint">angle° (45=top-left) · length · opacity (def 0.35)</div>
-        </div>
-      </div>
-
-      <div class="field-group">
         <div class="field-label">Wind <span class="optional">leave blank to disable</span></div>
         <div class="input-row">
           <input type="number" id="ed-wind-frames" value="${asset.wind ? asset.wind[0] : ''}" min="2" max="30" step="1" placeholder="frames" oninput="scheduleWindPreview()" />
@@ -1689,6 +1722,16 @@ function renderEditor(asset) {
           <input type="number" id="ed-wind-rigidity" value="${asset.wind ? asset.wind[2] : ''}" min="0.1" max="10" step="0.1" placeholder="rigid" oninput="scheduleWindPreview()" />
         </div>
         <div class="field-hint">frames · amplitude px · rigidity — e.g. 9 · 4 · 2.5</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Surface <span class="optional">omit = anywhere</span></div>
+        ${buildTagsInput('ed-surface', asset.surface || [], allSurfaces, 'surface')}
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Tags <span class="optional">optional</span></div>
+        ${buildTagsInput('ed-tags', asset.tags || [], allTags)}
       </div>
     </div>`;
 
@@ -1710,19 +1753,29 @@ function renderEditor(asset) {
   const pivotYInput = document.getElementById('ed-pivot-y');
   if (pivotXInput && pivotYInput) {
     [pivotXInput, pivotYInput].forEach(input => {
-      input.addEventListener('focus', () => { showPivot = true; renderTilesetViewer(); renderPreview(); if (previewCanvas) previewCanvas.style.cursor = 'crosshair'; });
-      input.addEventListener('blur', () => { showPivot = false; renderTilesetViewer(); renderPreview(); if (previewCanvas) previewCanvas.style.cursor = 'default'; });
-      input.addEventListener('input', () => { if (showPivot) { renderTilesetViewer(); renderPreview(); } });
+      input.addEventListener('focus', () => { showPivot = true; renderTilesetViewer(); rebuildAllStateTraversableGrids(); renderPreview(); if (previewCanvas) previewCanvas.style.cursor = 'crosshair'; });
+      input.addEventListener('blur', () => { showPivot = false; renderTilesetViewer(); rebuildAllStateTraversableGrids(); renderPreview(); if (previewCanvas) previewCanvas.style.cursor = 'default'; });
+      input.addEventListener('input', () => { renderTilesetViewer(); rebuildAllStateTraversableGrids(); renderPreview(); });
+    });
+  }
+
+  const shadowRootXInput = document.getElementById('ed-shadow-root-x');
+  const shadowRootYInput = document.getElementById('ed-shadow-root-y');
+  if (shadowRootXInput && shadowRootYInput) {
+    [shadowRootXInput, shadowRootYInput].forEach(input => {
+      input.addEventListener('focus', () => { showShadowRoot = true; renderTilesetViewer(); renderPreview(); if (previewCanvas) previewCanvas.style.cursor = 'crosshair'; });
+      input.addEventListener('blur', () => { showShadowRoot = false; renderTilesetViewer(); renderPreview(); if (previewCanvas) previewCanvas.style.cursor = 'default'; });
+      input.addEventListener('input', () => { renderTilesetViewer(); renderPreview(); });
     });
   }
 
   const previewCanvas = document.getElementById('preview-canvas');
   if (previewCanvas) {
     previewCanvas.style.cursor = 'default';
-    // Use mousedown so it fires BEFORE blur on the pivot inputs (blur would set showPivot=false first).
-    // preventDefault() keeps focus on the pivot input so showPivot stays true.
+    // Use mousedown so it fires BEFORE blur on the pivot/shadowRoot inputs (blur would set showPivot/showShadowRoot=false first).
+    // preventDefault() keeps focus on the input so showPivot/showShadowRoot stays true.
     previewCanvas.addEventListener('mousedown', e => {
-      if (!showPivot) return;
+      if (!showPivot && !showShadowRoot) return;
       e.preventDefault();
       const rect = previewCanvas.getBoundingClientRect();
       const cx = e.clientX - rect.left;
@@ -1738,8 +1791,14 @@ function renderEditor(asset) {
       const canvasY = cy * scaleY;
       const nx = Math.max(0, Math.min(1, (canvasX - padL) / sprW));
       const ny = Math.max(0, Math.min(1, (canvasY - padT) / sprH));
-      pivotXInput.value = Math.round(nx * 100) / 100;
-      pivotYInput.value = Math.round(ny * 100) / 100;
+      if (showPivot) {
+        pivotXInput.value = Math.round(nx * 100) / 100;
+        pivotYInput.value = Math.round(ny * 100) / 100;
+      }
+      if (showShadowRoot) {
+        shadowRootXInput.value = Math.round(nx * 100) / 100;
+        shadowRootYInput.value = Math.round(ny * 100) / 100;
+      }
       renderTilesetViewer();
       renderPreview();
     });
@@ -1753,7 +1812,7 @@ function onEditorTilesetChange() {
 
 function onPreviewZoomChange() {
   previewZoom = parseInt(document.getElementById('preview-zoom').value) || 1;
-  scheduleWindPreview();
+  renderPreview();
 }
 
 function onPreviewBgChange() {
@@ -1821,61 +1880,10 @@ function readShadowFromEditor() {
   return { type: 'none', v: [] };
 }
 
-function makeSilhouette(img, sx, sy, sw, sh, dw, dh) {
-  const tmp = document.createElement('canvas');
-  tmp.width = dw; tmp.height = dh;
-  const tc = tmp.getContext('2d');
-  tc.imageSmoothingEnabled = false;
-  tc.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
-  tc.globalCompositeOperation = 'source-in';
-  tc.fillStyle = '#000';
-  tc.fillRect(0, 0, dw, dh);
-  return tmp;
-}
-
 // ── RAY TRACED SHADOW ───────────────────────────────
 const rayTracedCache = new Map();
 
-function computeRayTracedShadow(img, sx, sy, sw, sh, angleRad, length) {
-  const cos = Math.cos(angleRad), sin = Math.sin(angleRad);
-  const extraR = cos > 0 ? Math.ceil(cos * length) : 0;
-  const extraL = cos < 0 ? Math.ceil(-cos * length) : 0;
-  const extraB = sin > 0 ? Math.ceil(sin * length) : 0;
-  const extraT = sin < 0 ? Math.ceil(-sin * length) : 0;
-
-  const src = document.createElement('canvas');
-  src.width = sw; src.height = sh;
-  const srcCtx = src.getContext('2d');
-  srcCtx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-  const data = srcCtx.getImageData(0, 0, sw, sh).data;
-
-  const isSolid = (x, y) => x >= 0 && x < sw && y >= 0 && y < sh && data[(y * sw + x) * 4 + 3] > 10;
-
-  const out = document.createElement('canvas');
-  out.width = sw + extraL + extraR;
-  out.height = sh + extraT + extraB;
-  const ctx = out.getContext('2d');
-  ctx.fillStyle = 'rgb(0,0,0)';
-
-  for (let py = 0; py < sh; py++) {
-    for (let px = 0; px < sw; px++) {
-      if (!isSolid(px, py)) continue;
-      let isEdge = false;
-      outer: for (let ny = -1; ny <= 1; ny++) {
-        for (let nx = -1; nx <= 1; nx++) {
-          if (nx === 0 && ny === 0) continue;
-          if (!isSolid(px + nx, py + ny)) { isEdge = true; break outer; }
-        }
-      }
-      if (!isEdge) continue;
-      for (let s = 0.5; s <= length; s += 0.5) {
-        ctx.fillRect(Math.round(extraL + px + cos * s), Math.round(extraT + py + sin * s), 1, 1);
-      }
-    }
-  }
-
-  return { canvas: out, ox: -extraL, oy: -extraT };
-}
+// Uses shared module's computeRayTracedShadow
 
 function getRayTracedShadow(img, sx, sy, sw, sh, angleRad, length) {
   const key = `${img.src}:${sx}:${sy}:${sw}:${sh}:${angleRad.toFixed(5)}:${length}`;
@@ -1953,6 +1961,12 @@ function renderPreview() {
   const pivotXn = isNaN(px0) ? 0.5 : px0;
   const pivotYn = isNaN(py0) ? 1.0 : py0;
 
+  // shadowRoot for skew shadow (falls back to pivot if not set)
+  const srx0 = parseFloat(document.getElementById('ed-shadow-root-x')?.value);
+  const sry0 = parseFloat(document.getElementById('ed-shadow-root-y')?.value);
+  const shadowRootXn = isNaN(srx0) ? pivotXn : srx0;
+  const shadowRootYn = isNaN(sry0) ? pivotYn : sry0;
+
   // compute per-side padding from actual shadow geometry
   const MIN = 8;
   let padT = MIN, padB = MIN, padL = MIN, padR = MIN;
@@ -1972,11 +1986,11 @@ function renderPreview() {
     padT = Math.max(padT, Math.ceil(Math.max(0, -ds)) + MIN);
   } else if (sdw.type === 'skewShadow' && !sdw.v.some(isNaN)) {
     const [skew, sscale] = sdw.v;
-    // transform: canvas_x = px - skew*(py - pivotYn*sprH)
-    //            canvas_y = pivotYn*sprH + sscale*(pivotYn*sprH - py)
+    // transform: canvas_x = px - skew*(py - shadowRootYn*sprH)
+    //            canvas_y = shadowRootYn*sprH + sscale*(shadowRootYn*sprH - py)
     const corners = [[0,0],[sprW,0],[0,sprH],[sprW,sprH]];
-    const xs = corners.map(([px,py]) => px - skew * (py - pivotYn * sprH));
-    const ys = corners.map(([px,py]) => pivotYn * sprH + sscale * (pivotYn * sprH - py));
+    const xs = corners.map(([px,py]) => px - skew * (py - shadowRootYn * sprH));
+    const ys = corners.map(([px,py]) => shadowRootYn * sprH + sscale * (shadowRootYn * sprH - py));
     padL = Math.max(padL, Math.ceil(Math.max(0, -Math.min(...xs))) + MIN);
     padR = Math.max(padR, Math.ceil(Math.max(0,  Math.max(...xs) - sprW)) + MIN);
     padT = Math.max(padT, Math.ceil(Math.max(0, -Math.min(...ys))) + MIN);
@@ -2051,7 +2065,7 @@ function renderPreview() {
       ctx.save();
       ctx.globalAlpha = opacity;
       ctx.translate(padL, padT);
-      ctx.transform(1, 0, -skew, -sscale, pivotYn * sprH * skew, pivotYn * sprH * (1 + sscale));
+      applySkewTransform(ctx, shadowRootYn, sprH, skew, sscale);
       ctx.drawImage(sil, 0, 0);
       ctx.restore();
     }
@@ -2075,6 +2089,119 @@ function renderPreview() {
     ctx.drawImage(wsheet, wfi * sw, 0, sw, sh, padL, padT, sprW, sprH);
   } else {
     ctx.drawImage(img, x * tw, y * th, sw, sh, padL, padT, sprW, sprH);
+  }
+
+  // --- Game grid overlay ---
+  // The game uses 32x32 tiles. The pivot is the base/foot position.
+  // In the editor, the pivot is placed at the center of a tile.
+  // So the grid lines should be drawn every 32px (world), offset so that the pivot is at the center of a tile.
+  // Canvas coordinates are already scaled by 'scale', so grid spacing = TILE_SIZE * scale.
+  const TILE_SIZE = 32;
+  const scaledTileSize = TILE_SIZE * scale;
+  // Grid lines every scaledTileSize pixels. The pivot (cx, cy) should be at the center of a tile.
+  // So grid lines are at: cx + k*scaledTileSize + scaledTileSize/2 (for vertical)
+  // and cy + k*scaledTileSize + scaledTileSize/2 (for horizontal)
+  // But we want to cover the whole canvas, so we find the first line left/above the canvas.
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  // Vertical lines
+  const firstV = Math.floor((-padL - cx) / scaledTileSize) * scaledTileSize + cx + scaledTileSize / 2;
+  for (let gx = firstV; gx < canvas.width; gx += scaledTileSize) {
+    if (gx >= 0) {
+      ctx.moveTo(gx + 0.5, 0);
+      ctx.lineTo(gx + 0.5, canvas.height);
+    }
+  }
+  // Horizontal lines
+  const firstH = Math.floor((-padT - cy) / scaledTileSize) * scaledTileSize + cy + scaledTileSize / 2;
+  for (let gy = firstH; gy < canvas.height; gy += scaledTileSize) {
+    if (gy >= 0) {
+      ctx.moveTo(0, gy + 0.5);
+      ctx.lineTo(canvas.width, gy + 0.5);
+    }
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // --- Traversability overlay ---
+  // Read traversability from the currently previewed state
+  const idx = Math.min(previewStateIdx, editorStates.length - 1);
+  const stateEl = document.querySelector(`.state-item[data-state-idx="${idx}"]`);
+  if (stateEl) {
+    const travWrap = stateEl.querySelector('.state-trav-wrap');
+    if (travWrap) {
+      const travGrid = travWrap.querySelector('.traversable-grid');
+      if (travGrid) {
+        const cells = Array.from(travGrid.querySelectorAll('.trav-cell'));
+        if (cells.length > 0) {
+          const match = travGrid.style.gridTemplateColumns.match(/repeat\((\d+)/);
+          const w = match ? parseInt(match[1]) : 1;
+          const h = cells.length / w;
+          // Build traversable grid data
+          const travData = [];
+          for (let r = 0; r < h; r++) {
+            travData[r] = [];
+            for (let c = 0; c < w; c++) {
+              travData[r][c] = cells[r * w + c].dataset.val || '_';
+            }
+          }
+          // Draw red crossed lines for blocked cells (B)
+          // Use the calculated grid's pivot position stored in the traversable-grid element
+          const pivotGridX = parseInt(travGrid.dataset.pivotGridX || '0');
+          const pivotGridY = parseInt(travGrid.dataset.pivotGridY || '0');
+          const gridMinTx = parseInt(travGrid.dataset.gridMinTx || '0');
+          const gridMinTy = parseInt(travGrid.dataset.gridMinTy || '0');
+
+          // The grid's top-left corresponds to tile (gridMinTx, gridMinTy) relative to pivot tile (0,0)
+          // Pivot tile is at (pivotGridX, pivotGridY) in grid coordinates
+          // So grid cell (c, r) corresponds to tile (gridMinTx + c, gridMinTy + r)
+          // The pivot tile (0,0) is at grid cell (pivotGridX, pivotGridY)
+          // In canvas coords: pivot is at (cx, cy) = center of pivot tile
+          // Tile (tx, ty) has its center at: pivot + (tx * scaledTileSize, ty * scaledTileSize)
+          // Tile (tx, ty) top-left: pivot + ((tx - 0.5) * scaledTileSize, (ty - 0.5) * scaledTileSize)
+          // For grid cell (c, r): tx = gridMinTx + c, ty = gridMinTy + r
+          // Top-left in canvas: cx + (gridMinTx + c - 0.5) * scaledTileSize, cy + (gridMinTy + r - 0.5) * scaledTileSize
+          ctx.save();
+          // Ultra-thin diagonal crosshatch (like ▨) — clipped to each tile
+          const dashWidth = Math.max(0.5, 1 / scale);
+          ctx.lineWidth = dashWidth;
+          const spacing = Math.max(12, 24 / scale); // distance between parallel lines (sparser)
+          for (let r = 0; r < h; r++) {
+            for (let c = 0; c < w; c++) {
+              const val = travData[r][c];
+              if (val === 'B' || val === 'A') {
+                const tx = cx + (gridMinTx + c - 0.5) * scaledTileSize;
+                const ty = cy + (gridMinTy + r - 0.5) * scaledTileSize;
+                const x0 = tx, y0 = ty;
+                const x1 = tx + scaledTileSize, y1 = ty + scaledTileSize;
+                // Clip to tile bounds
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(x0, y0, scaledTileSize, scaledTileSize);
+                ctx.clip();
+                ctx.beginPath();
+                ctx.strokeStyle = val === 'B' ? 'rgba(247,95,95,0.25)' : 'rgba(62,207,116,0.25)';
+                // Diagonal \ lines (bottom-left to top-right)
+                for (let d = -scaledTileSize; d <= scaledTileSize; d += spacing) {
+                  ctx.moveTo(x0 + d, y1);
+                  ctx.lineTo(x1 + d, y0);
+                }
+                // Diagonal / lines (top-left to bottom-right)
+                for (let d = -scaledTileSize; d <= scaledTileSize; d += spacing) {
+                  ctx.moveTo(x0 + d, y0);
+                  ctx.lineTo(x1 + d, y1);
+                }
+                ctx.stroke();
+                ctx.restore();
+              }
+            }
+          }
+          ctx.restore();
+        }
+      }
+    }
   }
 
   // pivot dot
@@ -2114,6 +2241,8 @@ function applyAsset() {
   const scaleMax = parseInt(document.getElementById('ed-scale-max')?.value ?? 100) / 100;
   const pivotX = parseFloat(document.getElementById('ed-pivot-x')?.value);
   const pivotY = parseFloat(document.getElementById('ed-pivot-y')?.value);
+  const shadowRootX = parseFloat(document.getElementById('ed-shadow-root-x')?.value);
+  const shadowRootY = parseFloat(document.getElementById('ed-shadow-root-y')?.value);
   const sdwInfo = readShadowFromEditor();
 
   targets.forEach(idx => {
@@ -2135,6 +2264,17 @@ function applyAsset() {
     if (scaleMin !== 1.0 || scaleMax !== 1.0) { updated.scaleMin = scaleMin; updated.scaleMax = Math.max(scaleMin, scaleMax); }
     else { delete updated.scaleMin; delete updated.scaleMax; }
     if (!isNaN(pivotX) && !isNaN(pivotY)) updated.pivot = [pivotX, pivotY]; else delete updated.pivot;
+    // Save shadowRoot only if explicitly set and different from pivot
+    if (!isNaN(shadowRootX) && !isNaN(shadowRootY)) {
+      const [px, py] = updated.pivot || [0.5, 1.0];
+      if (shadowRootX !== px || shadowRootY !== py) {
+        updated.shadowRoot = [shadowRootX, shadowRootY];
+      } else {
+        delete updated.shadowRoot;
+      }
+    } else {
+      delete updated.shadowRoot;
+    }
     delete updated.ovalShadow; delete updated.spriteShadow; delete updated.skewShadow; delete updated.rayTracedShadow;
     if (sdwInfo.type === 'ovalShadow' && sdwInfo.v[0] > 0 && sdwInfo.v[1] > 0) updated.ovalShadow = sdwInfo.v;
     else if (sdwInfo.type === 'spriteShadow') updated.spriteShadow = sdwInfo.v;
@@ -2262,6 +2402,70 @@ function getAllSurfaces() {
 // ═══════════════════════════════════════════════════
 //  TRAVERSABLE MAP
 // ═══════════════════════════════════════════════════
+
+/**
+ * Calculate traversability grid bounds from pivot + dimensions.
+ * Pivot is at (0,0) in tile coordinates (center of pivot tile).
+ * Traversability tiles are centered on integer coords: tile (tx,ty) covers [tx-0.5, tx+0.5) × [ty-0.5, ty+0.5).
+ * Returns grid dimensions and pivot position within grid.
+ * Includes tiles with ≥25% coverage by the sprite rectangle.
+ * Always includes the pivot tile (0,0).
+ */
+function calculateTraversabilityGrid(pivotXn, pivotYn, w, h) {
+  // Sprite rectangle in tile units, pivot at (0,0)
+  const left   = -pivotXn * w;
+  const right  = (1 - pivotXn) * w;
+  const top    = -pivotYn * h;
+  const bottom = (1 - pivotYn) * h;
+
+  // Find all tiles with ≥25% coverage
+  // Tiles are centered on integers: tile (tx,ty) covers [tx-0.5, tx+0.5) × [ty-0.5, ty+0.5)
+  // Tile overlaps if: tx - 0.5 < right AND tx + 0.5 > left
+  // → tx < right + 0.5 AND tx > left - 0.5
+  const minTx = Math.floor(left - 0.5) + 1;  // ceil(left - 0.5)
+  const maxTx = Math.ceil(right + 0.5) - 1;  // floor(right + 0.5)
+  const minTy = Math.floor(top - 0.5) + 1;   // ceil(top - 0.5)
+  const maxTy = Math.ceil(bottom + 0.5) - 1; // floor(bottom + 0.5)
+
+  const covered = new Set();
+  for (let ty = minTy; ty <= maxTy; ty++) {
+    for (let tx = minTx; tx <= maxTx; tx++) {
+      // Tile bounds in pivot-centered coords
+      const tileLeft   = tx - 0.5;
+      const tileRight  = tx + 0.5;
+      const tileTop    = ty - 0.5;
+      const tileBottom = ty + 0.5;
+
+      const overlapX = Math.max(0, Math.min(right, tileRight) - Math.max(left, tileLeft));
+      const overlapY = Math.max(0, Math.min(bottom, tileBottom) - Math.max(top, tileTop));
+      if (overlapX * overlapY >= 0.35) {
+        covered.add(`${tx},${ty}`);
+      }
+    }
+  }
+
+  // ALWAYS include pivot tile (0,0) — source of truth
+  covered.add('0,0');
+
+  // Bounding rect of covered tiles
+  let gMinTx = Infinity, gMaxTx = -Infinity;
+  let gMinTy = Infinity, gMaxTy = -Infinity;
+  for (const key of covered) {
+    const [tx, ty] = key.split(',').map(Number);
+    gMinTx = Math.min(gMinTx, tx);
+    gMaxTx = Math.max(gMaxTx, tx);
+    gMinTy = Math.min(gMinTy, ty);
+    gMaxTy = Math.max(gMaxTy, ty);
+  }
+
+  const gridW = gMaxTx - gMinTx + 1;
+  const gridH = gMaxTy - gMinTy + 1;
+  const pivotGridX = 0 - gMinTx;  // pivot tile's column in grid
+  const pivotGridY = 0 - gMinTy;  // pivot tile's row in grid
+
+  return { gridW, gridH, pivotGridX, pivotGridY, gMinTx, gMinTy, covered };
+}
+
 function parseTraversable(str, w, h) {
   const grid = [];
   const rows = (typeof str === 'string' && str.length) ? str.split('|') : [];
@@ -2279,29 +2483,75 @@ function parseTraversable(str, w, h) {
 
 function buildTraversableGrid(container, travStr, w, h) {
   if (!container) return;
-  const grid = parseTraversable(travStr, w, h);
+
+  // Read pivot from global inputs (asset-level pivot)
+  const pivotXn = parseFloat(document.getElementById('ed-pivot-x')?.value) ?? 0.5;
+  const pivotYn = parseFloat(document.getElementById('ed-pivot-y')?.value) ?? 1.0;
+
+  // Calculate traversability grid from pivot + dimensions
+  const { gridW, gridH, pivotGridX, pivotGridY } = calculateTraversabilityGrid(pivotXn, pivotYn, w, h);
+
+  // Parse existing traversable string into the calculated grid dimensions
+  const grid = parseTraversable(travStr, gridW, gridH);
+
   const wrapper = document.createElement('div');
   wrapper.className = 'traversable-grid';
-  wrapper.style.gridTemplateColumns = `repeat(${w}, 28px)`;
-  for (let r = 0; r < h; r++) {
-    for (let c = 0; c < w; c++) {
+  wrapper.style.gridTemplateColumns = `repeat(${gridW}, 28px)`;
+  // Store pivot cell position for rendering
+  wrapper.dataset.pivotGridX = pivotGridX;
+  wrapper.dataset.pivotGridY = pivotGridY;
+  wrapper.dataset.gridMinTx = -pivotGridX; // gMinTx
+  wrapper.dataset.gridMinTy = -pivotGridY; // gMinTy
+
+  for (let r = 0; r < gridH; r++) {
+    for (let c = 0; c < gridW; c++) {
       const val = grid[r][c];
       const cell = document.createElement('div');
       cell.dataset.val = val;
       cell.className = `trav-cell trav-${val}`;
       cell.textContent = val;
+      // Highlight pivot cell
+      if (r === pivotGridY && c === pivotGridX) {
+        cell.classList.add('trav-pivot');
+        cell.title = 'Pivot tile (0,0)';
+      }
       cell.addEventListener('click', () => {
         const cycle = { '_': 'B', 'B': 'A', 'A': '_' };
         const next = cycle[cell.dataset.val] || 'B';
         cell.dataset.val = next;
         cell.textContent = next;
         cell.className = `trav-cell trav-${next}`;
+        if (r === pivotGridY && c === pivotGridX) cell.classList.add('trav-pivot');
+        renderPreview();
       });
       wrapper.appendChild(cell);
     }
   }
   container.innerHTML = '';
   container.appendChild(wrapper);
+}
+
+function rebuildActiveStateTraversableGrid() {
+  if (editingStateIdx === null) return;
+  const el = document.querySelector(`.state-item[data-state-idx="${editingStateIdx}"]`);
+  if (!el) return;
+  const travWrap = el.querySelector('.state-trav-wrap');
+  if (!travWrap) return;
+  const existingTrav = getTraversableStringFromEl(travWrap);
+  const w = Math.max(1, parseInt(el.querySelector('.state-rw').value) || 1);
+  const h = Math.max(1, parseInt(el.querySelector('.state-rh').value) || 1);
+  buildTraversableGrid(travWrap, existingTrav, w, h);
+}
+
+function rebuildAllStateTraversableGrids() {
+  document.querySelectorAll('.state-item').forEach((el, i) => {
+    const travWrap = el.querySelector('.state-trav-wrap');
+    if (!travWrap) return;
+    const existingTrav = getTraversableStringFromEl(travWrap);
+    const w = Math.max(1, parseInt(el.querySelector('.state-rw').value) || 1);
+    const h = Math.max(1, parseInt(el.querySelector('.state-rh').value) || 1);
+    buildTraversableGrid(travWrap, existingTrav, w, h);
+  });
 }
 
 function refreshTraversableGrid() { /* no-op: traversability lives in states */ }
@@ -2439,6 +2689,7 @@ function startStateRegionEdit(idx) {
   editingStateIdx = idx;
   document.querySelectorAll('.state-item').forEach((el, i) => el.classList.toggle('state-active', i === idx));
   renderTilesetViewer();
+  renderPreview();
 }
 
 function onStateRegionEdit(idx) {
@@ -2452,6 +2703,7 @@ function onStateRegionEdit(idx) {
     buildTraversableGrid(el.querySelector('.state-trav-wrap'), existingTrav, w, h);
   }
   renderTilesetViewer();
+  renderPreview();
 }
 
 function collectStates() {

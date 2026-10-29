@@ -25,6 +25,7 @@ export async function loadAssets(basePath) {
       region:      activeState.region,      // [x, y, w, h] from default state
       traversable: activeState.traversable ?? null,
       pivot:       a.pivot   ?? [0.5, 0.5],
+      shadowRoot:  a.shadowRoot ?? null,
       jitter:      a.jitter  ?? 0,
       surface:     a.surface ?? [],
       tags:        a.tags    ?? [],
