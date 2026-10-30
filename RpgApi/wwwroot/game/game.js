@@ -3,18 +3,9 @@ import { loadAssets } from '../editor/assets.js'
 import { deserializeMap, getRaw, placeDecoration, removeDecoration as removeMapDecoration, setCell, serializeMap } from '../editor/map.js'
 import { loadImage } from '../editor/imaging.js'
 import { tileHash, getVariantIndex, buildTileInto, TileAtlas } from '../editor/tilemath.js'
-import * as engine from './engine.js'
-// Shadow functions from window.ShadowModule (loaded via classic script before this module)
-const {
-  SKEW_SHADOW_SKEW,
-  SKEW_SHADOW_SCALE,
-  getShadowAnchor,
-  getShadowGeometry,
-  applySkewTransform,
-  applySkewFlip,
-  computeRayTracedShadow
-} = window.ShadowModule
+import { drawShadow, SKEW_SHADOW_SKEW, SKEW_SHADOW_SCALE, getShadowGeometry, applySkewTransform } from '../editor/shadow.js'
 import renderMathInElement from 'https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.mjs'
+import * as engine from './engine.js'
 
 const _katexOpts = {
     delimiters: [
@@ -1402,60 +1393,13 @@ function _getDecoShadowGeom(asset, stateId) {
 function drawDecorationShadow(d, asset, tctx) {
     const s = asset.shadow
     if (!s) return
-    const g = _getDecoShadowGeom(asset, d.stateId)
-    const { dstW, dstH, pivX, pivY, sdrX, sdrY } = g
-    const worldX = d.x * TILE + TILE / 2 + (d.dx || 0)
-    const worldY = d.y * TILE + TILE / 2 + (d.dy || 0)
-    const pYdstH = Math.round(pivY * dstH)
-    const sdrYdstH = Math.round(sdrY * dstH)
-
-    tctx.save()
-
-    if (s.type === 'oval') {
-        tctx.fillStyle = '#000'
-        tctx.beginPath()
-        tctx.ellipse(worldX, worldY, s.rx, s.ry, 0, 0, Math.PI * 2)
-        tctx.fill()
-
-    } else if (s.type === 'sprite' || s.type === 'skew') {
-        // Wind silhouette only needed for these types — skip getWindFrame/Math.random
-        // entirely for oval/ray decos, and avoid the _windPhase allocation on non-wind assets.
-        const windActive = asset.wind && asset.wind[0] >= 2 && asset.wind[1] > 0
-        // FlipX mirrors the sprite on screen; bake the silhouette at the mirrored bucket
-        // so the baked wind lean survives the flip and points downwind on screen.
-        const wB = d.flipX ? _mirrorBucket(_windFrameBucket) : _windFrameBucket
-        const sil = windActive
-            ? getWindSilhouette(asset, getWindFrame(asset.wind[0], d._windPhase ?? (d._windPhase = Math.random() * 100000)), wB, _normWindForBucket(wB))
-            : getSilhouette(asset, d.stateId)
-        if (s.type === 'sprite') {
-            tctx.translate(worldX + s.d, worldY + s.d)
-            if (d.flipX) tctx.scale(-1, 1)
-            tctx.drawImage(sil, Math.round(-pivX * dstW), Math.round(-pivY * dstH))
-        } else {
-            // skew shadow uses shadowRoot (sdrX, sdrY) as anchor
-            const dstX = worldX - Math.round(sdrX * dstW)
-            const dstY = worldY - sdrYdstH
-            tctx.translate(dstX, dstY)
-            applySkewTransform(tctx, sdrY, dstH)
-            if (d.flipX) {
-                applySkewFlip(tctx, sdrX, dstW)
-            }
-            tctx.drawImage(sil, 0, 0)
-        }
-
-    } else if (s.type === 'ray') {
-        const shadow = getRayTracedShadow(asset)
-        const dstX   = worldX - pivX * dstW
-        const dstY   = worldY - pivY * dstH
-        if (d.flipX) {
-            tctx.translate(worldX, 0)
-            tctx.scale(-1, 1)
-            tctx.translate(-worldX, 0)
-        }
-        tctx.drawImage(shadow.canvas, dstX + shadow.ox, dstY + shadow.oy)
-    }
-
-    tctx.restore()
+    const windActive = asset.wind && asset.wind[0] >= 2 && asset.wind[1] > 0
+    const wB = d.flipX ? _mirrorBucket(_windFrameBucket) : _windFrameBucket
+    const sil = windActive
+        ? getWindSilhouette(asset, getWindFrame(asset.wind[0], d._windPhase ?? (d._windPhase = Math.random() * 100000)), wB, _normWindForBucket(wB))
+        : getSilhouette(asset, d.stateId)
+    const shadow = getRayTracedShadow(asset)
+    drawShadow(tctx, d, asset, sil, shadow, TILE, false)
 }
 
 // ─── Pre-baked player shadow spritesheet ──────────────────────────────────────────

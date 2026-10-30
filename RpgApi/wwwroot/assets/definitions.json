@@ -3545,6 +3545,7 @@
       "surface": ["ground"],
       "jitter": 10,
       "pivot": [0.5, 0.6],
+      "shadowRoot": [0.49, 0.8],
       "skewShadow": 0.35
     },
     {
@@ -3758,6 +3759,131 @@
       "skewShadow": 0.35
     },
     {
+      "id": "lava_rock_18",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [0, 19, 2, 2],
+          "traversable": "___|_B_"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 5,
+      "pivot": [0.5, 0.65],
+      "shadowRoot": [0.57, 0.82],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_19",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [2, 19, 1, 2]
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.8],
+      "shadowRoot": [0.49, 0.88],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_20",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [3, 19, 2, 2],
+          "traversable": "___|_B_"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.7],
+      "shadowRoot": [0.63, 0.86],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_21",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [5, 19, 1, 2],
+          "traversable": "_|B"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 10,
+      "pivot": [0.5, 0.8],
+      "shadowRoot": [0.58, 0.84],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_22",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [0, 21],
+          "traversable": "B"
+        }
+      ],
+      "defaultState": "default",
+      "pivot": [0.5, 0.5],
+      "shadowRoot": [0.52, 0.84],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_23",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [0, 22],
+          "traversable": "B"
+        }
+      ],
+      "defaultState": "default",
+      "pivot": [0.5, 0.7],
+      "shadowRoot": [0.39, 0.8],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_24",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [1, 21, 2, 2],
+          "traversable": "__|BB"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 5,
+      "pivot": [0.3, 0.75],
+      "shadowRoot": [0.41, 0.88],
+      "skewShadow": 0.35
+    },
+    {
+      "id": "lava_rock_25",
+      "tileset_id": "rocks",
+      "states": [
+        {
+          "id": "default",
+          "region": [3, 21, 3, 2],
+          "traversable": "___|BBB"
+        }
+      ],
+      "defaultState": "default",
+      "jitter": 3,
+      "pivot": [0.5, 0.75],
+      "shadowRoot": [0.51, 0.87],
+      "skewShadow": 0.35
+    },
+    {
       "id": "downed_trees_1",
       "tileset_id": "downed_trees",
       "states": [
@@ -3768,6 +3894,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3781,6 +3908,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3794,6 +3922,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3807,6 +3936,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3820,6 +3950,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3833,6 +3964,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3846,6 +3978,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3859,6 +3992,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3872,6 +4006,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3885,6 +4020,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3898,6 +4034,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3911,6 +4048,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3924,6 +4062,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3937,6 +4076,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3950,6 +4090,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3963,6 +4104,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3976,6 +4118,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3989,6 +4132,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -4002,6 +4146,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -4015,6 +4160,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -4028,6 +4174,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -4041,6 +4188,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -4054,6 +4202,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -4067,6 +4216,7 @@
       ],
       "defaultState": "default",
       "jitter": 5,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {

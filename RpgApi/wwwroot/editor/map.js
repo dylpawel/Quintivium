@@ -543,7 +543,8 @@ function formatChoiceLines(choice) {
     simpleFields.push(`"${key}": ${JSON.stringify(value)}`)
   }
   if (choice.actions && choice.actions.length > 0) {
-    lines.push(`{${simpleFields.join(', ')},"actions":[`)
+    const prefix = simpleFields.length > 0 ? simpleFields.join(', ') + ',' : ''
+    lines.push(`{${prefix}"actions":[`)
     for (let i = 0; i < choice.actions.length; i++) {
       const nestedLines = formatActionRecursive(choice.actions[i])
       for (const line of nestedLines) {
@@ -597,8 +598,11 @@ function cleanActionForJSON(action) {
       }
       break
     case 'set_lighting':
-      if (cleaned.lighting === 'day') { delete cleaned.lighting; delete cleaned.custom; delete cleaned.transition_secs }
-      else {
+      if (cleaned.lighting === 'day') {
+        delete cleaned.lighting
+        delete cleaned.custom
+        if (!cleaned.transition_secs || cleaned.transition_secs === 0) delete cleaned.transition_secs
+      } else {
         if (!cleaned.transition_secs || cleaned.transition_secs === 0) delete cleaned.transition_secs
         if (cleaned.lighting !== 'custom') delete cleaned.custom
       }

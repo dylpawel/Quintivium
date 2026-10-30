@@ -639,7 +639,7 @@ function _normalizeLighting(action) {
     const name = typeof action.lighting === 'string' ? action.lighting.toLowerCase() : null
     const src = name ? PRESETS[name] ?? null
         : (action.lighting && typeof action.lighting === 'object' ? action.lighting : null)
-    const tint = src ?? action.tint ?? PRESETS.night
+    const tint = src ?? action.tint ?? PRESETS.day
     return {
         tint: { mode: tint.mode ?? 'flat', col: tint.col ?? [0, 1, 10], a: tint.a ?? (tint.mode === 'sunset' ? 0.18 : 1.0) },
         t: null,

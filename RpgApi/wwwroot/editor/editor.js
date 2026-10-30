@@ -11,26 +11,7 @@ import { createScriptNestedActionEditor } from './scripts/scriptNestedActionEdit
 import { scriptState, PANEL_MODE } from './scripts/scriptState.js'
 import { preloadMonsterImages, getMonsterPreviewSprite, getCharacterSprite, drawMonsterPreview, drawCompositeEnemy, getMonsterNameMap, loadEnemiesData, MONSTER_FRAME_W, MONSTER_FRAME_H } from './scripts/monsterSprites.js'
 import { getAllItemsWithData } from './scripts/actionSchemas.js'
-// Shadow functions from window.ShadowModule (loaded via classic script before this module)
-const {
-  SKEW_SHADOW_SKEW,
-  SKEW_SHADOW_SCALE,
-  getShadowAnchor,
-  getShadowGeometry,
-  applySkewTransform,
-  applySkewFlip,
-  makeSilhouette,
-  getCachedSilhouette,
-  getCachedRayTracedShadow,
-  getWindSilhouetteFrame,
-  computeWindRayTracedFrame,
-  getWindFrame,
-  drawOvalShadow,
-  drawSpriteShadow,
-  drawSkewShadow,
-  drawRayTracedShadow,
-  drawShadow
-} = window.ShadowModule
+import { getCachedSilhouette, getCachedRayTracedShadow, getWindSilhouetteFrame, computeWindRayTracedFrame, getWindFrame, drawShadow } from './shadow.js'
 
 const canvas = document.getElementById('mapCanvas')
 let ctx = canvas.getContext('2d', { alpha: false })
@@ -3644,7 +3625,7 @@ function renderElevation() {
                     const shadow = windActive
                         ? computeWindRayTracedFrame(asset, d.stateId, asset.wind, windFi, windRayTracedFrameCache, getWindSpriteSheet)
                         : getCachedRayTracedShadow(asset, d.stateId, rayTracedShadowCache)
-                    drawShadow(sctx, d, asset, sil, shadow, TILE)
+                    drawShadow(sctx, d, asset, sil, shadow, TILE, false)
                     sctx.restore()
                     drew = true
                 }

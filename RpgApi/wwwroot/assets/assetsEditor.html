@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asset Library Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f11;
+    --bg2: #13151a;
+    --bg3: #1a1d24;
+    --bg4: #21252f;
+    --border: #2a2f3d;
+    --border2: #353c4e;
+    --text: #e2e6f0;
+    --text2: #8b92a8;
+    --text3: #555d72;
+    --accent: #4f8ef7;
+    --accent2: #2d5fd4;
+    --accent-dim: rgba(79,142,247,0.12);
+    --green: #3ecf74;
+    --green-dim: rgba(62,207,116,0.12);
+    --red: #f75f5f;
+    --red-dim: rgba(247,95,95,0.12);
+    --yellow: #f7c14f;
+    --yellow-dim: rgba(247,193,79,0.12);
+    --radius: 6px;
+    --radius2: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  /* ── HEADER ─────────────────────────────────────── */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    height: 48px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .logo {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+  .logo span { color: var(--accent); }
+
+  .header-sep { flex: 1; }
+
+  .header-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text3);
+    transition: background 0.3s;
+  }
+  .status-dot.saved { background: var(--green); }
+  .status-dot.unsaved { background: var(--yellow); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--bg4); border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+  .btn.danger:hover { border-color: var(--red); color: var(--red); }
+  .btn.sm { padding: 4px 8px; font-size: 11px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── LAYOUT ─────────────────────────────────────── */
+  .workspace {
+    display: grid;
+    grid-template-columns: 280px 4px 1fr 4px 300px;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── SPLITTER ────────────────────────────────────── */
+  .splitter {
+    width: 4px;
+    background: var(--border);
+    cursor: col-resize;
+    flex-shrink: 0;
+    transition: background 0.15s;
+    position: relative;
+    z-index: 5;
+  }
+  .splitter::after {
+    content: '';
+    position: absolute;
+    inset: 0 -3px;
+  }
+  .splitter:hover, .splitter.dragging { background: var(--accent); }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text2);
+    flex: 1;
+  }
+  .panel-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .panel-body::-webkit-scrollbar { width: 4px; }
+  .panel-body::-webkit-scrollbar-track { background: transparent; }
+  .panel-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  /* ── EMPTY STATE ─────────────────────────────────── */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 12px;
+    padding: 32px;
+    text-align: center;
+  }
+  .empty-icon { font-size: 40px; opacity: 0.3; }
+  .empty-title { font-size: 13px; font-weight: 700; color: var(--text2); }
+  .empty-sub { font-size: 12px; color: var(--text3); line-height: 1.6; }
+
+  /* ── OPEN FOLDER OVERLAY ─────────────────────────── */
+  #overlay {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    z-index: 100;
+  }
+  .overlay-logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .overlay-logo span { color: var(--accent); }
+  .overlay-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    padding: 40px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 400px;
+    text-align: center;
+  }
+  .overlay-card h2 { font-size: 18px; font-weight: 700; }
+  .overlay-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .overlay-card .btn { font-size: 14px; padding: 10px 24px; }
+
+  /* ── TILESET PANEL ───────────────────────────────── */
+  .tileset-select-wrap {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  select {
+    flex: 1;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    padding: 5px 8px;
+    outline: none;
+    cursor: pointer;
+  }
+  select:focus { border-color: var(--accent); }
+
+  #tileset-canvas-wrap {
+    flex: 1;
+    overflow: auto;
+    padding: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: repeating-conic-gradient(#1a1d24 0% 25%, #13151a 0% 50%) 0 0 / 16px 16px;
+  }
+  #tileset-canvas-wrap::-webkit-scrollbar { width: 4px; height: 4px; }
+  #tileset-canvas-wrap::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  #tileset-canvas {
+    cursor: crosshair;
+    image-rendering: pixelated;
+    display: block;
+  }
+
+  .tileset-info {
+    padding: 8px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* ── ASSET LIST ──────────────────────────────────── */
+  .asset-search-wrap {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+  }
+  .asset-search-wrap input {
+    flex: 1;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    padding: 5px 8px;
+    outline: none;
+  }
+  .asset-search-wrap input:focus { border-color: var(--accent); }
+  .asset-search-wrap input::placeholder { color: var(--text3); }
+
+  .asset-list {
+    padding: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    align-content: flex-start;
+  }
+
+  .asset-item {
+    width: 64px; height: 64px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.12s;
+    background: repeating-conic-gradient(#1a1d24 0% 25%, #13151a 0% 50%) 0 0 / 8px 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .asset-item:hover { border-color: var(--border2); }
+  .asset-item.selected { border-color: var(--accent); }
+  .asset-item.has-warning { border-color: var(--yellow); }
+  .asset-item canvas { display: block; image-rendering: pixelated; }
+
+  .asset-thumb {
+    width: 64px; height: 64px;
+    image-rendering: pixelated;
+    display: block;
+  }
+  .tag {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(79,142,247,0.2);
+  }
+
+  .warn-badge {
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: var(--yellow-dim);
+    color: var(--yellow);
+    border: 1px solid rgba(247,193,79,0.2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── ASSET EDITOR ────────────────────────────────── */
+  .editor-body { padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+
+  .field-group { display: flex; flex-direction: column; gap: 4px; }
+  .field-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+  .field-label .optional {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-left: 4px;
+    color: var(--text3);
+    opacity: 0.6;
+  }
+
+  input[type=text], input[type=number] {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 6px 8px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s;
+  }
+  input[type=text]:focus, input[type=number]:focus { border-color: var(--accent); }
+  input.error { border-color: var(--red) !important; }
+
+  .input-row { display: flex; gap: 6px; }
+  .input-row input { flex: 1; }
+
+  .field-hint { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .field-error { font-size: 11px; color: var(--red); margin-top: 2px; }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .checkbox-row:hover { border-color: var(--accent); }
+  .checkbox-row input[type=checkbox] { accent-color: var(--accent); cursor: pointer; width: 14px; height: 14px; }
+  .checkbox-label { font-size: 13px; font-family: 'JetBrains Mono', monospace; }
+
+  /* Traversable grid */
+  #ed-traversable-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .traversable-grid {
+    display: grid;
+    gap: 2px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 4px 8px;
+    width: fit-content;
+  }
+  .trav-cell {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s, color 0.1s;
+    border: 1px solid transparent;
+  }
+  .trav-_ { background: var(--bg4); color: var(--text3); }
+  .trav-_:hover { background: var(--border2); color: var(--text2); }
+  .trav-B { background: var(--red-dim); color: var(--red); border-color: rgba(247,95,95,0.3); }
+  .trav-A { background: var(--green-dim); color: var(--green); border-color: rgba(62,207,116,0.3); }
+  .trav-pivot { box-shadow: inset 0 0 0 2px var(--yellow), 0 0 8px var(--yellow); z-index: 1; }
+
+  /* State items */
+  .states-section { display: flex; flex-direction: column; gap: 8px; }
+  .state-item {
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--bg4);
+  }
+  .state-item.state-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-dim); }
+  .state-item-header { display: flex; align-items: center; gap: 6px; }
+  .state-pick-link {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 10px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    margin-left: 6px;
+    opacity: 0.8;
+  }
+  .state-pick-link:hover { opacity: 1; }
+
+  /* Tags input */
+  .tags-input-wrap {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 4px 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    cursor: text;
+    min-height: 36px;
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .tags-input-wrap:focus-within { border-color: var(--accent); }
+  .tags-input-wrap .tag { cursor: default; display: flex; align-items: center; gap: 3px; }
+  .tags-input-wrap .tag-remove { cursor: pointer; opacity: 0.6; font-size: 12px; line-height: 1; }
+  .tags-input-wrap .tag-remove:hover { opacity: 1; }
+  .tags-input-wrap input {
+    border: none;
+    background: transparent;
+    padding: 2px 4px;
+    font-size: 12px;
+    min-width: 80px;
+    flex: 1;
+    width: auto;
+  }
+  .tag-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0; right: 0;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    z-index: 20;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .tag-suggestion-item {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .tag-suggestion-item:hover { background: var(--accent-dim); color: var(--accent); }
+
+  /* Preview */
+  .preview-wrap {
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    min-height: 80px;
+    border: 1px solid var(--border2);
+    position: relative;
+    background: repeating-conic-gradient(#1a1d24 0% 25%, #13151a 0% 50%) 0 0 / 12px 12px;
+  }
+  .preview-state-nav {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+  }
+  .preview-state-nav button {
+    background: none;
+    border: none;
+    color: var(--text2);
+    cursor: pointer;
+    padding: 3px 6px;
+    font-size: 11px;
+    line-height: 1;
+    transition: background 0.1s, color 0.1s;
+  }
+  .preview-state-nav button:hover { background: var(--accent-dim); color: var(--accent); }
+  .preview-state-nav button:disabled { opacity: 0.25; cursor: default; }
+  .preview-state-label {
+    padding: 2px 6px;
+    color: var(--text);
+    font-size: 10px;
+    white-space: nowrap;
+    border-left: 1px solid var(--border2);
+    border-right: 1px solid var(--border2);
+  }
+  #preview-canvas {
+    image-rendering: pixelated;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2px 0;
+  }
+
+  /* Bottom action bar in editor */
+  .editor-actions {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── JSON PREVIEW ────────────────────────────────── */
+  .json-panel {
+    height: 180px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .json-panel .panel-header { padding: 7px 12px; }
+  .json-pre {
+    flex: 1;
+    overflow: auto;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.6;
+    background: var(--bg);
+    white-space: pre;
+  }
+  .json-pre::-webkit-scrollbar { width: 4px; height: 4px; }
+  .json-pre::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  /* ── TILESET MANAGER ─────────────────────────────── */
+  .tileset-list { padding: 6px; }
+  .tileset-entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    margin-bottom: 2px;
+    background: var(--bg3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .tileset-entry .te-id { flex: 1; font-weight: 600; color: var(--text); }
+  .tileset-entry .te-file { color: var(--text3); font-size: 11px; }
+  .tileset-entry .te-loaded { color: var(--green); font-size: 11px; }
+  .tileset-entry .te-missing { color: var(--red); font-size: 11px; }
+
+  .add-tileset-form {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .add-tileset-form .form-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 2px;
+  }
+
+  /* ── MODAL ───────────────────────────────────────── */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200;
+  }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius2);
+    padding: 24px;
+    max-width: 400px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal h3 { font-size: 16px; font-weight: 700; }
+  .modal p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 16px; right: 16px;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text);
+    z-index: 300;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.2s;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+  #toast.success { border-color: var(--green); color: var(--green); }
+  #toast.error { border-color: var(--red); color: var(--red); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    flex-shrink: 0;
+  }
+  .tab {
+    padding: 9px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text3);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text2); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-content { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+  .tab-content.active { display: flex; }
+
+  /* Keyboard hint */
+  kbd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 1px 5px;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    color: var(--text3);
+  }
+
+  /* Scale range slider */
+  .scale-range-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+  }
+  .scale-range-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scale-range-label-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    width: 28px;
+    flex-shrink: 0;
+  }
+  input[type=range] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .scale-range-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text);
+    width: 38px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .scale-range-summary {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div id="overlay">
+  <div class="overlay-logo">Asset <span>Editor</span></div>
+  <div class="overlay-card">
+    <h2>Open Assets Folder</h2>
+    <p>Select your <code>assets/</code> folder. The editor will load all PNG files and detect <code>definitions.json</code> automatically.</p>
+    <button class="btn primary" onclick="openFolder()">📂 Open Folder</button>
+  </div>
+  <div style="font-size:12px;color:var(--text3);">Requires Chrome or Edge for File System Access API</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Asset <span>Editor</span></div>
+  <div class="header-sep"></div>
+  <div class="header-status">
+    <div class="status-dot" id="status-dot"></div>
+    <span id="status-text">No file</span>
+  </div>
+  <button class="btn sm" onclick="saveFile()" id="btn-save" title="Ctrl+S"><kbd>Ctrl+S</kbd> Save</button>
+  <button class="btn sm" onclick="exportFile()">Export JSON</button>
+  <button class="btn sm" onclick="openFolder()">📂 Folder</button>
+</header>
+
+<!-- WORKSPACE -->
+<div class="workspace">
+
+  <!-- LEFT: Tileset Viewer -->
+  <div class="panel" style="display:flex;flex-direction:column;">
+    <div class="tabs" id="left-tabs">
+      <div class="tab active" onclick="switchLeftTab('viewer')">Viewer</div>
+      <div class="tab" onclick="switchLeftTab('tilesets')">Tilesets</div>
+    </div>
+
+    <!-- Viewer tab -->
+    <div class="tab-content active" id="tab-viewer">
+      <div class="tileset-select-wrap">
+        <select id="tileset-select" onchange="onTilesetChange()">
+          <option value="">— select tileset —</option>
+        </select>
+        <select id="ts-viewer-bg" onchange="onTsBgChange()" style="width:90px">
+          <option value="checker">checker</option>
+          <option value="white">white</option>
+          <option value="black">black</option>
+          <option value="grey">grey</option>
+          <option value="green">#205925</option>
+        </select>
+      </div>
+      <div id="tileset-canvas-wrap">
+        <div class="empty-state" id="tileset-empty">
+          <div class="empty-icon">🗂</div>
+          <div class="empty-title">No tileset loaded</div>
+          <div class="empty-sub">Open a folder with PNG files, then select a tileset above.</div>
+        </div>
+        <canvas id="tileset-canvas" style="display:none;"></canvas>
+      </div>
+      <div class="tileset-info" id="tileset-info">No tileset</div>
+    </div>
+
+    <!-- Tilesets tab -->
+    <div class="tab-content" id="tab-tilesets">
+      <div class="panel-body">
+        <div class="tileset-list" id="tileset-list"></div>
+      </div>
+      <div class="add-tileset-form">
+        <div class="form-title">Add Tileset</div>
+        <input type="text" id="new-ts-id" placeholder="id (e.g. stones)" />
+        <input type="text" id="new-ts-file" placeholder="file (e.g. stones.png)" />
+        <div class="input-row">
+          <input type="number" id="new-ts-w" placeholder="tile W" value="16" min="1" />
+          <input type="number" id="new-ts-h" placeholder="tile H" value="16" min="1" />
+        </div>
+        <button class="btn primary sm" onclick="addTileset()">+ Add Tileset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="splitter" id="splitter-left"></div>
+
+  <!-- CENTER: Asset List -->
+  <div class="panel" style="display:flex;flex-direction:column;">
+    <div class="panel-header">
+      <div class="panel-title">Assets <span id="asset-count" style="color:var(--text3);font-weight:400;"></span></div>
+      <button class="btn sm primary" onclick="addAsset()">+ Add</button>
+    </div>
+    <div class="asset-search-wrap">
+      <input type="text" id="asset-search" placeholder="Filter by id or tag…" oninput="renderAssetList()" />
+    </div>
+    <div class="panel-body">
+      <div class="asset-list" id="asset-list">
+        <div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <div class="empty-title">No assets yet</div>
+          <div class="empty-sub">Select a region on the tileset viewer, then click + Add.</div>
+        </div>
+      </div>
+    </div>
+    <!-- JSON preview -->
+    <div class="json-panel">
+      <div class="panel-header">
+        <div class="panel-title">JSON Preview</div>
+        <button class="btn sm" onclick="copyJson()">Copy</button>
+      </div>
+      <div class="json-pre" id="json-preview"></div>
+    </div>
+  </div>
+
+  <div class="splitter" id="splitter-right"></div>
+
+  <!-- RIGHT: Asset Editor -->
+  <div class="panel" style="display:flex;flex-direction:column;">
+    <div class="panel-header">
+      <div class="panel-title">Asset Editor</div>
+      <select id="preview-zoom" onchange="onPreviewZoomChange()" style="font-size:11px;padding:3px 5px;">
+        <option value="1">1x</option>
+        <option value="2">2x</option>
+        <option value="3">3x</option>
+        <option value="4">4x</option>
+      </select>
+      <select id="preview-bg" onchange="onPreviewBgChange()" style="font-size:11px;padding:3px 5px;">
+        <option value="checker">checker</option>
+        <option value="white">white</option>
+        <option value="black">black</option>
+        <option value="grey">grey</option>
+        <option value="green">#205925</option>
+      </select>
+    </div>
+    <div class="panel-body" id="editor-wrap">
+      <div class="empty-state">
+        <div class="empty-icon">✏️</div>
+        <div class="empty-title">No asset selected</div>
+        <div class="empty-sub">Click an asset in the list or add a new one.</div>
+      </div>
+    </div>
+    <div class="editor-actions" id="editor-actions" style="display:none;">
+      <button class="btn primary" style="flex:1" onclick="applyAsset()">Apply Changes</button>
+      <button class="btn danger" onclick="deleteAsset()">Delete</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- Shared Shadow Module (ES module) -->
+<script type="module" src="assetsEditor.js"></script>
+</body>
+</html>

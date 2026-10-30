@@ -295,8 +295,11 @@ export function createMapScriptManager({ map }) {
         }
         break;
       case 'set_lighting':
-        if (cleaned.lighting === 'day') { delete cleaned.lighting; delete cleaned.custom; delete cleaned.transition_secs; }
-        else {
+        if (cleaned.lighting === 'day') {
+          delete cleaned.lighting;
+          delete cleaned.custom;
+          if (!cleaned.transition_secs || cleaned.transition_secs === 0) delete cleaned.transition_secs;
+        } else {
           if (!cleaned.transition_secs || cleaned.transition_secs === 0) delete cleaned.transition_secs;
           if (cleaned.lighting !== 'custom') delete cleaned.custom;
         }
