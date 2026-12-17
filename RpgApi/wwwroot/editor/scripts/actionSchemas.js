@@ -476,7 +476,7 @@ export async function getAllMonsterTypes() {
       'Knight', 'Orc', 'OrcRogue', 'OrcShaman', 'OrcWarrior',
       'Rogue', 'Skeleton', 'SkeletonMage', 'SkeletonRogue', 'SkeletonWarrior', 'Wizard',
       'Skeleton Soldier', 'Skeleton Piercer', 'Skeleton Scholar',
-      'Crab', 'Gorilla'
+      'Crab', 'Gorilla', 'Wolf', 'Hyena'
     ].sort((a, b) => a.localeCompare(b));
   }
 }

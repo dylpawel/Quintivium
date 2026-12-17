@@ -55,8 +55,11 @@
   {"name":"Wizard Battlemage","hp":68,"attack":20,"defense":16,"armor":8,"agility":8,"xp":215,"sprite":{"mode":"composite","base":"Wizard","sheet":"Enemies.png","row":10,"z":1,"handRow":0,"hands":{"left":{"x":-7,"y":6,"z":5},"right":{"x":10,"y":6,"z":5}},"weapons":[{"file":"Weapon-Wood","col":6,"row":1,"rows":3,"x":5,"y":6,"z":4,"rot":90}]}},
   {"name":"Crab","hp":10,"attack":0,"defense":0,"armor":2,"agility":0,"xp":8,"sprite":{"mode":"simple","base":"Crab","file":"Crab.png"}},
   {"name":"Gorilla","hp":48,"attack":9,"defense":4,"armor":2,"agility":3,"xp":50,"sprite":{"mode":"simple","base":"Gorilla","file":"Gorilla.png"}},
+  {"name":"Spider","hp":36,"attack":4,"defense":4,"armor":4,"agility":1,"xp":38,"sprite":{"mode":"simple","base":"Spider","file":"Spider.png","frames":6,"frameW":36,"frameH":36}},
   {"name":"Bat","hp":10,"attack":0,"defense":0,"armor":2,"agility":10,"xp":10,"sprite":{"mode":"simple","base":"Bat","file":"Bat.png"}},
   {"name":"Big Bat","hp":20,"attack":0,"defense":5,"armor":5,"agility":10,"xp":40,"sprite":{"mode":"simple","base":"BatViolet","file":"BatViolet.png","frameW":34,"frameH":45}},
+  {"name":"Wolf","hp":20,"attack":3,"defense":4,"armor":3,"agility":14,"xp":40,"sprite":{"mode":"simple","base":"Wolf","file":"Wolf.png","frames":4}},
+  {"name":"Hyena","hp":26,"attack":7,"defense":6,"armor":4,"agility":9,"xp":50,"sprite":{"mode":"simple","base":"Hyena","file":"Hyena.png","frames":8}},
   {"name":"Lava Golem","hp":40,"attack":2,"defense":8,"armor":8,"agility":0,"xp":60,"sprite":{"mode":"simple","base":"LavaGolem","file":"LavaGolem.png","frames":8}},
   {"name":"Red Dragon","hp":280,"attack":32,"defense":18,"armor":14,"agility":10,"xp":420,"sprite":{"mode":"simple","base":"RedDragon","file":"RedDragon.png","frames":8,"footY":25}}
 ]

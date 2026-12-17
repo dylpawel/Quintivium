@@ -381,7 +381,8 @@
       "on": "tile_approach",
       "tile": "Exit",
       "actions": [
-        {"type":"show_dialog","text":"Nareszcie wyjście!"}
+        {"type":"show_dialog","text":"Nareszcie wyjście!"},
+        {"type": "change_map", "map_id": "lava_1","mark": "Start"}
       ]
     },
     {

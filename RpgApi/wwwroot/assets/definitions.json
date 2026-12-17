@@ -2969,11 +2969,13 @@
       "states": [
         {
           "id": "default",
-          "region": [1, 0]
+          "region": [1, 0],
+          "traversable": "A"
         }
       ],
       "defaultState": "default",
       "jitter": 10,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3101,11 +3103,13 @@
       "states": [
         {
           "id": "default",
-          "region": [5, 1]
+          "region": [5, 1],
+          "traversable": "A"
         }
       ],
       "defaultState": "default",
       "jitter": 10,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3166,11 +3170,13 @@
       "states": [
         {
           "id": "default",
-          "region": [4, 2]
+          "region": [4, 2],
+          "traversable": "A"
         }
       ],
       "defaultState": "default",
       "jitter": 10,
+      "pivot": [0.5, 0.5],
       "spriteShadow": [2, 0.35]
     },
     {
@@ -3780,7 +3786,8 @@
       "states": [
         {
           "id": "default",
-          "region": [2, 19, 1, 2]
+          "region": [2, 19, 1, 2],
+          "traversable": "_|B"
         }
       ],
       "defaultState": "default",
@@ -3802,7 +3809,7 @@
       "defaultState": "default",
       "jitter": 10,
       "pivot": [0.5, 0.7],
-      "shadowRoot": [0.63, 0.86],
+      "shadowRoot": [0.5, 0.85],
       "skewShadow": 0.35
     },
     {

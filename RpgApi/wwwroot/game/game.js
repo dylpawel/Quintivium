@@ -1527,7 +1527,8 @@ function _buildDecoCache(items, playerSortY) {
     const halfW = Math.ceil(canvas.width  / (TILE * ZOOM * 2)) + TERRAIN_MARGIN
     const halfH = Math.ceil(canvas.height / (TILE * ZOOM * 2)) + TERRAIN_MARGIN
     const cx = player.tileX, cy = player.tileY
-    const tw = (halfW * 2 + 1) * TILE, th = (halfH * 2 + 1) * TILE
+    const tw = (halfW * 2 + 1) * TILE * ZOOM
+    const th = (halfH * 2 + 1) * TILE * ZOOM
 
     // Skip the rebuild when the cache is still valid (player idle on same tile,
     // wind/effect ticks unchanged, still inside the cached half-margin window, and
@@ -1566,18 +1567,15 @@ function _buildDecoCache(items, playerSortY) {
     uc.resetTransform(); uc.clearRect(0, 0, tw, th)
     oc.resetTransform(); oc.clearRect(0, 0, tw, th)
 
-    // Translate so world coords map directly to canvas pixels
+    // Translate so world coords map directly to canvas pixels at ZOOM resolution
     const otx = -_decoOriginX, oty = -_decoOriginY
-    uc.setTransform(1, 0, 0, 1, otx, oty)
-    oc.setTransform(1, 0, 0, 1, otx, oty)
+    uc.setTransform(ZOOM, 0, 0, ZOOM, otx * ZOOM, oty * ZOOM)
+    oc.setTransform(ZOOM, 0, 0, ZOOM, otx * ZOOM, oty * ZOOM)
 
-    // Decoration sprites + effects + monsters baked in sorted order (no shadows).
-    // Map items are NOT cached — they're small and any sub-pixel camera misalignment
-    // when blitting the cached canvases makes them visibly pixelated. Render live instead.
+    // Decoration sprites + effects + monsters + map items baked in sorted order (no shadows).
     const _spDrawn = new Set()
     for (const item of items) {
         if (item.kind === 'player') continue
-        if (item.kind === 'mapItem') continue  // rendered live, not cached
         if (item.kind === 'deco' && _spDrawn.has(item.d)) continue
         if (item.kind === 'deco') _spDrawn.add(item.d)
         const tctx = item.sortY <= playerSortY ? uc : oc
@@ -1585,6 +1583,7 @@ function _buildDecoCache(items, playerSortY) {
         if      (item.kind === 'effect')  _renderEffectTo(item.ef, tctx)
         else if (item.kind === 'monster') _renderEntityTo(item.m, tctx)
         else if (item.kind === 'npc')     _renderEntityTo(item.npc, tctx)
+        else if (item.kind === 'mapItem') _renderMapItemTo(item, tctx)
         else                              _renderDecoTo(item.d, tctx)
         tctx.restore()
     }
@@ -1596,7 +1595,7 @@ function _buildDecoCache(items, playerSortY) {
     const sc = _decoShadow.getContext('2d')
     sc.imageSmoothingEnabled = false
     sc.resetTransform(); sc.clearRect(0, 0, tw, th)
-    sc.setTransform(1, 0, 0, 1, otx, oty)
+    sc.setTransform(ZOOM, 0, 0, ZOOM, otx * ZOOM, oty * ZOOM)
     const _sdDrawn = new Set()
     for (const item of items) {
         if      (item.kind === 'player')  renderPlayerShadow(sc)
@@ -2133,17 +2132,22 @@ function renderDecorationsEffectsAndPlayer() {
     if (!player.moving && !cacheValid) { _buildDecoCache(items, playerSortY); cacheValid = true }
 
     // ── Shadow pass: all decorations + player into one offscreen → composite once
-    const sc = (renderDecorationsEffectsAndPlayer._sc ??= document.createElement('canvas'))
-    if (sc.width !== canvas.width || sc.height !== canvas.height) { sc.width = canvas.width; sc.height = canvas.height }
-    const sctx = sc.getContext('2d')
-    sctx.imageSmoothingEnabled = false
-    sctx.resetTransform() // clearRect honors the transform left over from the previous frame
-    sctx.clearRect(0, 0, sc.width, sc.height)
-    sctx.setTransform(ctx.getTransform())
+    // ── Shadow pass: all decorations + player into one offscreen → composite once
     if (_decoShadow && !player.moving) {
         // Idle: always blit pre-baked shadow (rebuilt above if stale) — single consistent path
-        sctx.drawImage(_decoShadow, _decoOriginX, _decoOriginY)
+        ctx.save()
+        ctx.resetTransform()
+        ctx.globalAlpha = 0.35
+        ctx.drawImage(_decoShadow, Math.round((_decoOriginX - _camX) * ZOOM), Math.round((_decoOriginY - _camY) * ZOOM))
+        ctx.restore()
     } else {
+        const sc = (renderDecorationsEffectsAndPlayer._sc ??= document.createElement('canvas'))
+        if (sc.width !== canvas.width || sc.height !== canvas.height) { sc.width = canvas.width; sc.height = canvas.height }
+        const sctx = sc.getContext('2d')
+        sctx.imageSmoothingEnabled = false
+        sctx.resetTransform() // clearRect honors the transform left over from the previous frame
+        sctx.clearRect(0, 0, sc.width, sc.height)
+        sctx.setTransform(ctx.getTransform())
         // Moving (or very first frame): live shadow so player position interpolates smoothly
         const _liveDrawn = new Set()
         for (const item of items) {
@@ -2155,18 +2159,25 @@ function renderDecorationsEffectsAndPlayer() {
             const asset = assetMap[item.d.assetId]
             if (asset?.shadow) drawDecorationShadow(item.d, asset, sctx)
         }
+        ctx.save(); ctx.resetTransform(); ctx.globalAlpha = 0.35; ctx.drawImage(sc, 0, 0); ctx.restore()
     }
-    ctx.save(); ctx.resetTransform(); ctx.globalAlpha = 0.35; ctx.drawImage(sc, 0, 0); ctx.restore()
 
     if (cacheValid) {
         // ── Cached sprite path ──────────────────────────────────────────────
-        // Effects are baked in sorted order — no interleaving issue.
+        // Effects and map items are baked in sorted order — no interleaving issue.
         if (SHOW_PERF) _perfStart('deco:cached')
-        ctx.drawImage(_decoUnder, _decoOriginX, _decoOriginY)
+        ctx.save()
+        ctx.resetTransform()
+        ctx.drawImage(_decoUnder, Math.round((_decoOriginX - _camX) * ZOOM), Math.round((_decoOriginY - _camY) * ZOOM))
+        ctx.restore()
+
         renderPlayer()
-        // Render map items live (not cached) to avoid sub-pixel blur
-        _renderLiveMapItems(ctx)
-        ctx.drawImage(_decoOver, _decoOriginX, _decoOriginY)
+
+        ctx.save()
+        ctx.resetTransform()
+        ctx.drawImage(_decoOver, Math.round((_decoOriginX - _camX) * ZOOM), Math.round((_decoOriginY - _camY) * ZOOM))
+        ctx.restore()
+
         if (SHOW_PERF) _perfEnd('deco:cached')
         return
     }

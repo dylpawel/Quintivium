@@ -478,6 +478,9 @@ function formatActionRecursive(action) {
         }
       }
       lines.push(`  ]`)
+      if (action.elseActions) {
+        lines[lines.length - 1] = lines[lines.length - 1] + ','
+      }
     }
     if (action.elseActions) {
       if (action.actions) {

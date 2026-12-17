@@ -999,7 +999,7 @@ async function _runActions(actions, eventCtx) {
     let blocked = false
     for (const action of actions) {
         // Per-action condition: skip if condition evaluates to false
-        if (action.condition && !evaluateCondition(action.condition, _state, eventCtx)) {
+        if (action.type !== 'condition' && action.condition && !evaluateCondition(action.condition, _state, eventCtx)) {
             continue
         }
         const result = await _runAction(action, eventCtx)
