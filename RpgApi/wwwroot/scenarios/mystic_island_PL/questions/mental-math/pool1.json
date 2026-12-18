@@ -1,0 +1,554 @@
+[
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"110\" viewBox=\"0 0 280 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"100\" rx=\"5\" fill=\"#f4e4bc\" stroke=\"#8b5a2b\" stroke-width=\"3\"/><path d=\"M 30 70 L 105 30 L 180 70 L 245 35\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\" stroke-dasharray=\"5,5\"/><circle cx=\"30\" cy=\"70\" r=\"5\" fill=\"#2c3e50\"/><text x=\"30\" y=\"88\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#2c3e50\">Start</text><circle cx=\"245\" cy=\"35\" r=\"5\" fill=\"#27ae60\"/><text x=\"245\" y=\"23\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#27ae60\">Skarb</text><text x=\"60\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">16 m</text><text x=\"142\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">24 m</text><text x=\"212\" y=\"68\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">15 m</text></svg>\nPiracki zwiadowca idzie zygzakiem przez dżunglę. Trasa składa się z trzech odcinków: $16\\text{ m}$, $24\\text{ m}$ oraz $15\\text{ m}$. Ile metrów ma cała droga?",
+    "choices": [
+      "$45\\text{ m}$",
+      "$53\\text{ m}$",
+      "$55\\text{ m}$",
+      "$65\\text{ m}$"
+    ],
+    "answers": ["$55\\text{ m}$"],
+    "hint": "Dodaj wszystkie trzy odcinki: najpierw $16 + 24 = 40$, a potem $40 + 15 = 55$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"110\" viewBox=\"0 0 280 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"100\" rx=\"5\" fill=\"#f4e4bc\" stroke=\"#8b5a2b\" stroke-width=\"3\"/><path d=\"M 35 65 L 245 65\" fill=\"none\" stroke=\"#2980b9\" stroke-width=\"4\" stroke-dasharray=\"5,5\"/><circle cx=\"35\" cy=\"65\" r=\"6\" fill=\"#2c3e50\"/><text x=\"35\" y=\"84\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#2c3e50\">Wieża</text><circle cx=\"150\" cy=\"65\" r=\"5\" fill=\"#d35400\"/><text x=\"150\" y=\"84\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#d35400\">Most</text><circle cx=\"245\" cy=\"65\" r=\"6\" fill=\"#27ae60\"/><text x=\"245\" y=\"84\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#27ae60\">Zamek</text><text x=\"92\" y=\"55\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2980b9\">? m</text><text x=\"198\" y=\"55\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2980b9\">37 m</text><text x=\"140\" y=\"28\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c3e50\">Od Wieży do Zamku: 92 m</text></svg>\nDroga od Wieży do Zamku ma długość $92\\text{ m}$. Odcinek od Mostu do Zamku wynosi $37\\text{ m}$. Ile metrów jest od Wieży do Mostu?",
+    "choices": [
+      "$45\\text{ m}$",
+      "$55\\text{ m}$",
+      "$57\\text{ m}$",
+      "$65\\text{ m}$"
+    ],
+    "answers": ["$55\\text{ m}$"],
+    "hint": "Odejmij znany odcinek od całej długości drogi: $92 - 37 = 55$ ($92 - 30 = 62$, potem $62 - 7 = 55$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"110\" viewBox=\"0 0 280 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"100\" rx=\"5\" fill=\"#f4e4bc\" stroke=\"#8b5a2b\" stroke-width=\"3\"/><polygon points=\"140,18 205,82 75,82\" fill=\"none\" stroke=\"#8b5a2b\" stroke-width=\"3\" stroke-dasharray=\"5,5\"/><text x=\"95\" y=\"48\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">14 m</text><text x=\"162\" y=\"48\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">14 m</text><text x=\"140\" y=\"96\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">14 m</text><text x=\"140\" y=\"65\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c3e50\">Wyspa Trzech Palm</text></svg>\nWyspa Trzech Palm ma kształt trójkąta o trzech takich samych bokach. Każdy bok ma długość $14\\text{ m}$. Ile metrów ma spacer dookoła całej wyspy?",
+    "choices": [
+      "$28\\text{ m}$",
+      "$38\\text{ m}$",
+      "$42\\text{ m}$",
+      "$44\\text{ m}$"
+    ],
+    "answers": ["$42\\text{ m}$"],
+    "hint": "Dodaj długości wszystkich trzech boków trójkąta: $14 + 14 + 14 = 42$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"110\" viewBox=\"0 0 280 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"100\" rx=\"5\" fill=\"#f4e4bc\" stroke=\"#8b5a2b\" stroke-width=\"3\"/><path d=\"M 40 32 L 210 32\" fill=\"none\" stroke=\"#27ae60\" stroke-width=\"3\" stroke-dasharray=\"5,5\"/><path d=\"M 40 72 L 100 72 L 100 52 L 210 52\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"3\" stroke-dasharray=\"5,5\"/><circle cx=\"40\" cy=\"32\" r=\"5\" fill=\"#2c3e50\"/><circle cx=\"210\" cy=\"32\" r=\"5\" fill=\"#27ae60\"/><text x=\"244\" y=\"36\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#27ae60\">Kładka</text><text x=\"125\" y=\"24\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#27ae60\">32 m</text><circle cx=\"40\" cy=\"72\" r=\"5\" fill=\"#2c3e50\"/><circle cx=\"210\" cy=\"52\" r=\"5\" fill=\"#c0392b\"/><text x=\"244\" y=\"56\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#c0392b\">Błota</text><text x=\"145\" y=\"88\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">51 m</text></svg>\nDroga przez Kładkę ma $32\\text{ m}$, a droga przez Błota ma $51\\text{ m}$. O ile metrów dłuższa jest droga przez Błota?",
+    "choices": [
+      "$17\\text{ m}$",
+      "$19\\text{ m}$",
+      "$21\\text{ m}$",
+      "$29\\text{ m}$"
+    ],
+    "answers": ["$19\\text{ m}$"],
+    "hint": "Odejmij krótszą trasę od dłuższej: $51 - 32 = 19$ ($51 - 30 = 21$, potem $21 - 2 = 19$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"110\" viewBox=\"0 0 280 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"100\" rx=\"5\" fill=\"#f4e4bc\" stroke=\"#8b5a2b\" stroke-width=\"3\"/><path d=\"M 28 80 L 102 80 L 102 35 L 200 35\" fill=\"none\" stroke=\"#c0392b\" stroke-width=\"4\" stroke-dasharray=\"5,5\"/><circle cx=\"28\" cy=\"80\" r=\"6\" fill=\"#2c3e50\"/><text x=\"28\" y=\"96\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#2c3e50\">Start</text><circle cx=\"200\" cy=\"35\" r=\"6\" fill=\"#27ae60\"/><text x=\"236\" y=\"39\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#27ae60\">Jaskinia</text><text x=\"65\" y=\"73\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">18 m</text><text x=\"120\" y=\"62\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c0392b\">14 m</text><text x=\"152\" y=\"28\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">22 m</text></svg>\nŚcieżka do Jaskini Smoka składa się z trzech odcinków zaznaczonych na mapie. Ile metrów ma cała droga od Startu do Jaskini?",
+    "choices": [
+      "$44\\text{ m}$",
+      "$52\\text{ m}$",
+      "$54\\text{ m}$",
+      "$64\\text{ m}$"
+    ],
+    "answers": ["$54\\text{ m}$"],
+    "hint": "Dodaj długości wszystkich trzech odcinków: $18 + 14 + 22$. Możesz najpierw dodać $18 + 22 = 40$, a potem $40 + 14 = 54$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"110\" viewBox=\"0 0 280 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"100\" rx=\"5\" fill=\"#f4e4bc\" stroke=\"#8b5a2b\" stroke-width=\"3\"/><path d=\"M 35 75 L 140 75 L 225 30\" fill=\"none\" stroke=\"#2980b9\" stroke-width=\"4\" stroke-dasharray=\"5,5\"/><circle cx=\"35\" cy=\"75\" r=\"6\" fill=\"#2c3e50\"/><text x=\"35\" y=\"92\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#2c3e50\">Port</text><circle cx=\"140\" cy=\"75\" r=\"5\" fill=\"#d35400\"/><text x=\"140\" y=\"92\" font-family=\"sans-serif\" font-size=\"10\" text-anchor=\"middle\" fill=\"#d35400\">Rafa</text><circle cx=\"225\" cy=\"30\" r=\"6\" fill=\"#27ae60\"/><text x=\"248\" y=\"34\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#27ae60\">Wyspa</text><text x=\"88\" y=\"67\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2980b9\">36 m</text><text x=\"175\" y=\"48\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2980b9\">? m</text><text x=\"140\" y=\"24\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c3e50\">Cała trasa: 80 m</text></svg>\nCała trasa z Portu na Wyspę ma długość $80\\text{ m}$. Odcinek od Portu do Rafy wynosi $36\\text{ m}$. Ile metrów ma drugi odcinek (od Rafy do Wyspy)?",
+    "choices": [
+      "$42\\text{ m}$",
+      "$44\\text{ m}$",
+      "$46\\text{ m}$",
+      "$54\\text{ m}$"
+    ],
+    "answers": ["$44\\text{ m}$"],
+    "hint": "Odejmij długość pierwszego odcinka od długości całej trasy: $80 - 36 = 44$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"110\" viewBox=\"0 0 280 110\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"100\" rx=\"5\" fill=\"#f4e4bc\" stroke=\"#8b5a2b\" stroke-width=\"3\"/><rect x=\"75\" y=\"22\" width=\"130\" height=\"60\" fill=\"none\" stroke=\"#8b5a2b\" stroke-width=\"3\" stroke-dasharray=\"5,5\"/><text x=\"140\" y=\"17\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">12 m</text><text x=\"140\" y=\"95\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">12 m</text><text x=\"55\" y=\"56\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">7 m</text><text x=\"225\" y=\"56\" font-family=\"sans-serif\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c0392b\">7 m</text><text x=\"140\" y=\"56\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2c3e50\">Fort Piratów</text></svg>\nPiraci chcą obejść cały swój prostokątny fort dookoła po przerywanej linii. Ile metrów wynosi długość całego muru dookoła fortu?",
+    "choices": [
+      "$19\\text{ m}$",
+      "$34\\text{ m}$",
+      "$38\\text{ m}$",
+      "$40\\text{ m}$"
+    ],
+    "answers": ["$38\\text{ m}$"],
+    "hint": "Dodaj długości wszystkich czterech boków fortu: $12 + 7 + 12 + 7 = 38$ (lub $24 + 14 = 38$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><circle cx=\"42\" cy=\"58\" r=\"20\" fill=\"#1e293b\" stroke=\"#7dd3fc\" stroke-width=\"2\"/><text x=\"42\" y=\"64\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">13</text><path d=\"M64 58 L80 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"80\" y=\"36\" width=\"46\" height=\"44\" rx=\"6\" fill=\"#065f46\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"103\" y=\"64\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">+ 11</text><path d=\"M126 58 L142 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"142\" y=\"36\" width=\"46\" height=\"44\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"165\" y=\"64\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">: 4</text><path d=\"M188 58 L208 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"208,53 218,58 208,63\" fill=\"#38bdf8\"/><circle cx=\"240\" cy=\"58\" r=\"20\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"240\" y=\"64\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><text x=\"140\" y=\"108\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#7dd3fc\" text-anchor=\"middle\">Podwójna Maszyna Wróżki</text></svg>\nLiczba 13 wpada do dwóch maszyn wróżki. Najpierw wróżka dodaje do niej 11, a potem wynik dzieli na 4 równe części. Jaka liczba wyjdzie na końcu?",
+    "answers": ["6"],
+    "hint": "Wykonaj działania po kolei: najpierw $13 + 11 = 24$, a następnie $24 : 4 = 6$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"140\" viewBox=\"0 0 280 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"130\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><rect x=\"108\" y=\"18\" width=\"64\" height=\"32\" rx=\"5\" fill=\"#312e81\" stroke=\"#e9d5ff\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"140\" y=\"39\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e9d5ff\">?</text><text x=\"140\" y=\"63\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#c084fc\">(suma)</text><rect x=\"58\" y=\"70\" width=\"64\" height=\"32\" rx=\"5\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"90\" y=\"91\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">36 + 14</text><rect x=\"158\" y=\"70\" width=\"64\" height=\"32\" rx=\"5\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"190\" y=\"91\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">27 : 3</text><text x=\"140\" y=\"122\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#c084fc\" text-anchor=\"middle\">Piramida Maga (góra = lewy + prawy)</text></svg>\nW wieży maga oblicz wyniki w obu dolnych kamieniach, a następnie dodaj je do siebie, aby odkryć liczbę na szczycie. Jaka to liczba?",
+    "answers": ["59"],
+    "hint": "Najpierw oblicz dół: lewy kamień to $36 + 14 = 50$, a prawy to $27 : 3 = 9$. Teraz dodaj oba wyniki: $50 + 9 = 59$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><rect x=\"28\" y=\"28\" width=\"92\" height=\"64\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"74\" y=\"66\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">4 · 9</text><text x=\"140\" y=\"67\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">=</text><rect x=\"160\" y=\"28\" width=\"92\" height=\"64\" rx=\"8\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"206\" y=\"66\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">18 + ?</text><text x=\"140\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#6ee7b7\" text-anchor=\"middle\">Waga Skarbca (lewa = prawa)</text></svg>\nObie strony wagi w skarbcu mają dokładnie taką samą wartość. Jaka liczba powinna zastąpić znak zapytania po prawej stronie?",
+    "answers": ["18"],
+    "hint": "Najpierw oblicz lewą stronę: $4 \\cdot 9 = 36$. Teraz znajdź liczbę, którą trzeba dodać do $18$, aby otrzymać $36$: $36 - 18 = 18$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"140\" viewBox=\"0 0 280 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"130\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><rect x=\"108\" y=\"18\" width=\"64\" height=\"32\" rx=\"5\" fill=\"#3f2b14\" stroke=\"#fde047\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"140\" y=\"39\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">?</text><text x=\"140\" y=\"63\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e6c656\">(iloczyn)</text><rect x=\"58\" y=\"70\" width=\"64\" height=\"32\" rx=\"5\" fill=\"#5c3a14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"90\" y=\"91\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">4 + 5</text><rect x=\"158\" y=\"70\" width=\"64\" height=\"32\" rx=\"5\" fill=\"#5c3a14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"190\" y=\"91\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">8 - 3</text><text x=\"140\" y=\"122\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#e6c656\" text-anchor=\"middle\">Piramida Skarbów (góra = lewy · prawy)</text></svg>\nW pirackiej piramidzie najpierw oblicz wyniki w dolnych klockach, a potem je przez siebie pomnóż, aby otrzymać liczbę na szczycie. Jaka to liczba?",
+    "answers": ["45"],
+    "hint": "Najpierw oblicz dół: lewy klocek to $4 + 5 = 9$, a prawy to $8 - 3 = 5$. Teraz pomnóż oba wyniki: $9 \\cdot 5 = 45$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><circle cx=\"42\" cy=\"58\" r=\"20\" fill=\"#1e293b\" stroke=\"#7dd3fc\" stroke-width=\"2\"/><text x=\"42\" y=\"64\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">7</text><path d=\"M64 58 L80 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"80\" y=\"36\" width=\"46\" height=\"44\" rx=\"6\" fill=\"#0c4a6e\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"103\" y=\"64\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">· 6</text><path d=\"M126 58 L142 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"142\" y=\"36\" width=\"46\" height=\"44\" rx=\"6\" fill=\"#7c2d12\" stroke=\"#fb923c\" stroke-width=\"2\"/><text x=\"165\" y=\"64\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fdba74\">- 14</text><path d=\"M188 58 L208 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"208,53 218,58 208,63\" fill=\"#38bdf8\"/><circle cx=\"240\" cy=\"58\" r=\"20\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"240\" y=\"64\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><text x=\"140\" y=\"108\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#7dd3fc\" text-anchor=\"middle\">Kuznia Krasnoluda</text></svg>\nLiczba 7 przechodzi przez dwie maszyny krasnoludzkiego kowala. Najpierw zostaje pomnożona przez 6, a potem zmniejszona o 14. Jaka liczba wyjdzie na końcu?",
+    "answers": ["28"],
+    "hint": "Wykonaj działania po kolei: najpierw $7 \\cdot 6 = 42$, a następnie odejmij: $42 - 14 = 28$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><circle cx=\"140\" cy=\"58\" r=\"42\" fill=\"#312e81\" stroke=\"#c084fc\" stroke-width=\"2\"/><line x1=\"140\" y1=\"16\" x2=\"140\" y2=\"100\" stroke=\"#a855f7\" stroke-width=\"2\"/><line x1=\"98\" y1=\"58\" x2=\"182\" y2=\"58\" stroke=\"#a855f7\" stroke-width=\"2\"/><text x=\"120\" y=\"46\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">18</text><text x=\"160\" y=\"46\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">: 3</text><text x=\"120\" y=\"80\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">24</text><text x=\"160\" y=\"80\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">: ?</text><text x=\"140\" y=\"118\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#c084fc\" text-anchor=\"middle\">Zegar Alchemika (góra = dół)</text></svg>\nW magicznym zegarze działanie w górnej połowie daje taki sam wynik jak działanie w dolnej połowie. Jaka liczba powinna zastąpić znak zapytania?",
+    "answers": ["4"],
+    "hint": "Najpierw oblicz górną połowę: $18 : 3 = 6$. Na dole też musi wyjść $6$, więc znajdź dzielnik: $24 : 6 = 4$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><rect x=\"28\" y=\"28\" width=\"92\" height=\"64\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"74\" y=\"66\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">5 · 8</text><text x=\"140\" y=\"67\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">=</text><rect x=\"160\" y=\"28\" width=\"92\" height=\"64\" rx=\"8\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"206\" y=\"66\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">60 - ?</text><text x=\"140\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#6ee7b7\" text-anchor=\"middle\">Waga Elfów (lewa = prawa)</text></svg>\nObie strony elfickiej wagi mają taką samą wartość. Jaka liczba powinna znaleźć się w miejscu znaku zapytania po prawej stronie?",
+    "answers": ["20"],
+    "hint": "Najpierw oblicz wynik po lewej stronie: $5 \\cdot 8 = 40$. Teraz zastanów się, ile trzeba odjąć od $60$, aby otrzymać $40$: $60 - 40 = 20$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><circle cx=\"42\" cy=\"58\" r=\"20\" fill=\"#1e293b\" stroke=\"#7dd3fc\" stroke-width=\"2\"/><text x=\"42\" y=\"64\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">6</text><path d=\"M64 58 L80 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"80\" y=\"36\" width=\"46\" height=\"44\" rx=\"6\" fill=\"#0c4a6e\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"103\" y=\"64\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">· 4</text><path d=\"M126 58 L142 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"142\" y=\"36\" width=\"46\" height=\"44\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"165\" y=\"64\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">: 3</text><path d=\"M188 58 L208 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"208,53 218,58 208,63\" fill=\"#38bdf8\"/><circle cx=\"240\" cy=\"58\" r=\"20\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"240\" y=\"64\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><text x=\"140\" y=\"108\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#7dd3fc\" text-anchor=\"middle\">Podwójny Młyn Alchemika</text></svg>\nLiczba 6 przechodzi kolejno przez dwa magiczne młyny. Najpierw jest mnożona przez 4, a potem dzielona przez 3. Jaka liczba wyjdzie na końcu?",
+    "answers": ["8"],
+    "hint": "Wykonuj działania po kolei: najpierw $6 \\cdot 4 = 24$, a następnie $24 : 3 = 8$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><polygon points=\"140,22 200,94 80,94\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"22\" r=\"15\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"140\" y=\"27\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">2</text><circle cx=\"80\" cy=\"94\" r=\"15\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"80\" y=\"99\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">4</text><circle cx=\"200\" cy=\"94\" r=\"15\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"200\" y=\"99\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">5</text><circle cx=\"140\" cy=\"68\" r=\"18\" fill=\"#2b1d0c\" stroke=\"#fde047\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"140\" y=\"74\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">?</text><text x=\"140\" y=\"120\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#e6c656\" text-anchor=\"middle\">Trójkąt Mocy (środek = iloczyn rogów)</text></svg>\nW środku pirackiego trójkąta znajduje się liczba, która powstaje przez pomnożenie liczb ze wszystkich trzech rogów. Jaka to liczba?",
+    "answers": ["40"],
+    "hint": "Pomnóż trzy liczby z rogów: najpierw $2 \\cdot 4 = 8$, a następnie $8 \\cdot 5 = 40$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><circle cx=\"46\" cy=\"50\" r=\"20\" fill=\"#312e81\" stroke=\"#c084fc\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"46\" y=\"56\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e9d5ff\">?</text><path d=\"M68 50 L102 50\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"85\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">: 3</text><circle cx=\"124\" cy=\"50\" r=\"20\" fill=\"#312e81\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"124\" y=\"56\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e9d5ff\">...</text><path d=\"M146 50 L180 50\" stroke=\"#38bdf8\" stroke-width=\"3\"/><text x=\"163\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#38bdf8\">· 4</text><circle cx=\"206\" cy=\"50\" r=\"22\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"206\" y=\"56\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">32</text><text x=\"250\" y=\"55\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">✨</text><text x=\"140\" y=\"98\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#c084fc\" text-anchor=\"middle\">Powrotny Szlak Czarodzieja</text></svg>\nCzarodziej dotarł do liczby 32. Cofnij się po strzałkach od końca do początku, aby odkryć liczbę startową. Jaka liczba kryje się pod znakiem zapytania?",
+    "answers": ["24"],
+    "hint": "Idź od tyłu i wykonuj działania odwrotne: najpierw $32 : 4 = 8$, a następnie $8 \\cdot 3 = 24$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><rect x=\"30\" y=\"28\" width=\"88\" height=\"64\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"74\" y=\"67\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">7 · 6</text><text x=\"140\" y=\"67\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">=</text><rect x=\"162\" y=\"28\" width=\"88\" height=\"64\" rx=\"8\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"206\" y=\"67\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">? + 12</text><text x=\"140\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#6ee7b7\" text-anchor=\"middle\">Waga Smoka (lewa = prawa)</text></svg>\nObie strony smoczej wagi muszą dawać ten sam wynik. Jaka liczba powinna zastąpić znak zapytania po prawej stronie?",
+    "answers": ["30"],
+    "hint": "Najpierw oblicz lewą stronę: $7 \\cdot 6 = 42$. Teraz znajdź liczbę, która po dodaniu $12$ da $42$: $42 - 12 = 30$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"58\" r=\"22\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"50\" y=\"64\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><path d=\"M75 58 L98 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"98,53 108,58 98,63\" fill=\"#38bdf8\"/><rect x=\"110\" y=\"32\" width=\"64\" height=\"52\" rx=\"8\" fill=\"#0c4a6e\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"142\" y=\"64\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">· 7</text><path d=\"M176 58 L199 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"199,53 209,58 199,63\" fill=\"#38bdf8\"/><circle cx=\"234\" cy=\"58\" r=\"22\" fill=\"#1e293b\" stroke=\"#7dd3fc\" stroke-width=\"2\"/><text x=\"234\" y=\"64\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">35</text><text x=\"140\" y=\"108\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#7dd3fc\" text-anchor=\"middle\">Odwrócony Portal Mnożenia</text></svg>\nZ magicznego portalu wyszła liczba 35. Wiesz, że portal mnoży każdą wrzuconą liczbę przez 7. Jaka liczba wpadła do portalu na początku?",
+    "answers": ["5"],
+    "hint": "Aby dowiedzieć się, co wpadło do portalu, wykonaj działanie odwrotne (dzielenie): $35 : 7 = 5$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><rect x=\"85\" y=\"18\" width=\"110\" height=\"80\" rx=\"6\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\"/><line x1=\"140\" y1=\"18\" x2=\"140\" y2=\"98\" stroke=\"#d4af37\" stroke-width=\"2\"/><line x1=\"85\" y1=\"58\" x2=\"195\" y2=\"58\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"112\" y=\"44\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">3</text><text x=\"168\" y=\"44\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">8</text><text x=\"112\" y=\"84\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">6</text><text x=\"168\" y=\"84\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">?</text><text x=\"140\" y=\"118\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#e6c656\" text-anchor=\"middle\">Tablica Run (górny rząd · = dolny rząd ·)</text></svg>\nPiraci znaleźli tablicę run. Iloczyn dwóch liczb w górnym rzędzie jest taki sam jak iloczyn dwóch liczb w dolnym rzędzie. Jaka liczba kryje się pod znakiem zapytania?",
+    "answers": ["4"],
+    "hint": "Najpierw pomnóż liczby z górnego rzędu: $3 \\cdot 8 = 24$. Tyle samo musi wyjść na dole: $6 \\cdot ? = 24$, więc $? = 24 : 6 = 4$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><circle cx=\"46\" cy=\"50\" r=\"20\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"46\" y=\"56\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">30</text><path d=\"M68 50 L102 50\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"85\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">: 5</text><circle cx=\"124\" cy=\"50\" r=\"20\" fill=\"#312e81\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"124\" y=\"56\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e9d5ff\">...</text><path d=\"M146 50 L180 50\" stroke=\"#38bdf8\" stroke-width=\"3\"/><text x=\"163\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#38bdf8\">· 8</text><circle cx=\"206\" cy=\"50\" r=\"22\" fill=\"#312e81\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"206\" y=\"56\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><text x=\"250\" y=\"55\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">🏆</text><text x=\"140\" y=\"98\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#c084fc\" text-anchor=\"middle\">Szlak Złotego Pucharu</text></svg>\nWyrusz z liczby 30 i wykonuj działania wskazane nad strzałkami, aby dotrzeć do pucharu. Jaka liczba powinna znaleźć się w ostatnim kółku?",
+    "answers": ["48"],
+    "hint": "Wykonaj działania po kolei: najpierw $30 : 5 = 6$, a potem $6 \\cdot 8 = 48$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><polygon points=\"140,18 178,44 102,44\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"140\" y=\"39\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">24</text><rect x=\"75\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#065f46\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"105\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">8</text><rect x=\"145\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"175\" y=\"73\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">?</text><text x=\"140\" y=\"110\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#6ee7b7\" text-anchor=\"middle\">Brama Kopalni (góra = iloczyn dołu)</text></svg>\nW bramie krasnoludów górna liczba powstaje przez pomnożenie dwóch dolnych liczb. Jaka liczba powinna znaleźć się w prawym dolnym kamieniu?",
+    "answers": ["3"],
+    "hint": "Podziel górną liczbę przez znaną dolną liczbę: $24 : 8 = 3$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"58\" r=\"22\" fill=\"#1e293b\" stroke=\"#7dd3fc\" stroke-width=\"2\"/><text x=\"50\" y=\"64\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">9</text><path d=\"M75 58 L98 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"98,53 108,58 98,63\" fill=\"#38bdf8\"/><rect x=\"110\" y=\"32\" width=\"64\" height=\"52\" rx=\"8\" fill=\"#0c4a6e\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"142\" y=\"64\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">· 5</text><path d=\"M176 58 L199 58\" stroke=\"#38bdf8\" stroke-width=\"3\"/><polygon points=\"199,53 209,58 199,63\" fill=\"#38bdf8\"/><circle cx=\"234\" cy=\"58\" r=\"22\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"234\" y=\"64\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><text x=\"140\" y=\"108\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#7dd3fc\" text-anchor=\"middle\">Magiczny Portal Mnożenia</text></svg>\nKażda liczba, która wpada do portalu, zostaje pomnożona przez 5. Jaka liczba wyjdzie z drugiej strony, jeśli wrzucimy 9?",
+    "answers": ["45"],
+    "hint": "Pomnóż liczbę na wejściu przez $5$: $9 \\cdot 5 = 45$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><circle cx=\"140\" cy=\"58\" r=\"44\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\"/><line x1=\"140\" y1=\"14\" x2=\"140\" y2=\"102\" stroke=\"#8b6508\" stroke-width=\"2\"/><line x1=\"96\" y1=\"58\" x2=\"184\" y2=\"58\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"140\" y=\"34\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">4</text><text x=\"140\" y=\"92\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">9</text><text x=\"112\" y=\"63\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">6</text><text x=\"168\" y=\"63\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fde047\">?</text><text x=\"140\" y=\"118\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#e6c656\" text-anchor=\"middle\">Tarcza Kapitana</text></svg>\nNa tarczy kapitana liczby leżące dokładnie naprzeciwko siebie po pomnożeniu dają ten sam wynik. Jaka liczba kryje się pod znakiem zapytania?",
+    "answers": ["6"],
+    "hint": "Najpierw pomnóż parę pionową: $4 \\cdot 9 = 36$. Taki sam wynik musi dać para pozioma: $6 \\cdot ? = 36$, więc $? = 36 : 6 = 6$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><circle cx=\"46\" cy=\"50\" r=\"20\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"46\" y=\"56\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">28</text><path d=\"M68 50 L102 50\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"85\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">: 4</text><circle cx=\"124\" cy=\"50\" r=\"20\" fill=\"#312e81\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"124\" y=\"56\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e9d5ff\">...</text><path d=\"M146 50 L180 50\" stroke=\"#38bdf8\" stroke-width=\"3\"/><text x=\"163\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#38bdf8\">· 6</text><circle cx=\"206\" cy=\"50\" r=\"22\" fill=\"#312e81\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"206\" y=\"56\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><text x=\"250\" y=\"55\" font-family=\"sans-serif\" font-size=\"18\" text-anchor=\"middle\">💎</text><text x=\"140\" y=\"98\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#c084fc\" text-anchor=\"middle\">Mapa do Kryształu</text></svg>\nPodążaj strzałkami od liczby 28, aby zdobyć kryształ. Jaka liczba powinna znaleźć się w ostatnim kółku?",
+    "answers": ["42"],
+    "hint": "Wykonaj działania po kolei: najpierw $28 : 4 = 7$, a potem $7 \\cdot 6 = 42$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><polygon points=\"140,18 178,44 102,44\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"140\" y=\"39\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">30</text><rect x=\"75\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"105\" y=\"73\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">?</text><rect x=\"145\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#065f46\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"175\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">6</text><text x=\"140\" y=\"110\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#6ee7b7\" text-anchor=\"middle\">Skarbiec Krasnoludów (góra = iloczyn dołu)</text></svg>\nW skarbcu krasnoludów górna liczba powstaje przez pomnożenie dwóch dolnych. Jaka liczba powinna znaleźć się w lewym dolnym kamieniu?",
+    "answers": ["5"],
+    "hint": "Podziel górną liczbę przez znaną dolną liczbę: $30 : 6 = 5$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><circle cx=\"45\" cy=\"48\" r=\"22\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"45\" y=\"54\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">6</text><text x=\"80\" y=\"54\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e6c656\">·</text><circle cx=\"115\" cy=\"48\" r=\"22\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"115\" y=\"54\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">?</text><text x=\"150\" y=\"54\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e6c656\">=</text><circle cx=\"190\" cy=\"48\" r=\"24\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"190\" y=\"54\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">42</text><rect x=\"226\" y=\"28\" width=\"34\" height=\"40\" rx=\"4\" fill=\"#5c3a14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"243\" y=\"54\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fde047\">☠️</text><text x=\"140\" y=\"100\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e6c656\" text-anchor=\"middle\">Pieczęć Czarnego Galeonu</text></svg>\nAby złamać pieczęć na mapie skarbów, musisz wpisać brakującą liczbę. Jaka liczba zastąpi znak zapytania?",
+    "answers": ["7"],
+    "hint": "Zastanów się, przez jaką liczbę należy pomnożyć $6$, aby otrzymać $42$: $42 : 6 = 7$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><polygon points=\"140,20 175,45 105,45\" fill=\"#312e81\" stroke=\"#818cf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"140\" y=\"40\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e0e7ff\">?</text><rect x=\"75\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"105\" y=\"73\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">8</text><rect x=\"145\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"175\" y=\"73\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">6</text><text x=\"140\" y=\"110\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#c084fc\" text-anchor=\"middle\">Piramida Mnożenia (góra = iloczyn dołu)</text></svg>\nW wieży maga stoi piramida mnożenia. Liczba na samej górze powstaje przez pomnożenie dwóch liczb poniżej. Jaka liczba kryje się na szczycie?",
+    "answers": ["48"],
+    "hint": "Pomnóż dwie liczby z dolnego rzędu: $8 \\cdot 6 = 48$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"25\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"49\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">27</text><line x1=\"73\" y1=\"49\" x2=\"100\" y2=\"49\" stroke=\"#f59e0b\" stroke-width=\"3\"/><text x=\"86\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f59e0b\">: 3</text><rect x=\"100\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"124\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">9</text><line x1=\"148\" y1=\"49\" x2=\"175\" y2=\"49\" stroke=\"#f59e0b\" stroke-width=\"3\"/><text x=\"161\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f59e0b\">: 3</text><rect x=\"175\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#0c4a6e\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"199\" y=\"55\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><rect x=\"235\" y=\"30\" width=\"24\" height=\"38\" rx=\"4\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"1\"/><text x=\"247\" y=\"54\" font-family=\"sans-serif\" font-size=\"12\" text-anchor=\"middle\" fill=\"#38bdf8\">💧</text><text x=\"140\" y=\"98\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#7dd3fc\" text-anchor=\"middle\">Podział Eliksiru Mądrości</text></svg>\nW każdym kolejnym kroku czarodziej dzieli eliksir na 3 równe części. Jaka liczba powinna znaleźć się w polu ze znakiem zapytania?",
+    "answers": ["3"],
+    "hint": "Podziel ostatnią znaną liczbę przez $3$: $9 : 3 = 3$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><rect x=\"30\" y=\"28\" width=\"88\" height=\"64\" rx=\"8\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"74\" y=\"67\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">24 : 4</text><text x=\"140\" y=\"67\" font-family=\"sans-serif\" font-size=\"22\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">=</text><rect x=\"162\" y=\"28\" width=\"88\" height=\"64\" rx=\"8\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"206\" y=\"67\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">? : 3</text><text x=\"140\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#6ee7b7\" text-anchor=\"middle\">Waga Krasnoludów (lewa = prawa)</text></svg>\nObie strony krasnoludzkiej wagi muszą mieć taki sam wynik. Jaka liczba powinna zastąpić znak zapytania po prawej stronie?",
+    "answers": ["18"],
+    "hint": "Najpierw oblicz wynik po lewej stronie: $24 : 4 = 6$. Zastanów się, jaką liczbę trzeba podzielić przez $3$, aby otrzymać $6$: $6 \\cdot 3 = 18$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><circle cx=\"45\" cy=\"48\" r=\"22\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"45\" y=\"54\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">86</text><text x=\"80\" y=\"54\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e6c656\">-</text><circle cx=\"115\" cy=\"48\" r=\"22\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"115\" y=\"54\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">?</text><text x=\"150\" y=\"54\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e6c656\">=</text><circle cx=\"190\" cy=\"48\" r=\"24\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"190\" y=\"54\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">49</text><rect x=\"226\" y=\"28\" width=\"34\" height=\"40\" rx=\"4\" fill=\"#5c3a14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"243\" y=\"54\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fde047\">⚓</text><text x=\"140\" y=\"100\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e6c656\" text-anchor=\"middle\">Równanie Kotwicy</text></svg>\nStary bosman zostawił zagadkę na tabliczce obok kotwicy. Jaka liczba powinna znaleźć się w miejscu znaku zapytania?",
+    "answers": ["37"],
+    "hint": "Aby znaleźć brakującą liczbę, odejmij wynik od pierwszej liczby: $86 - 49 = 37$ (odejmij $50$, co daje $36$, a potem dodaj $1$, otrzymując $37$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"35\" y=\"25\" width=\"90\" height=\"70\" rx=\"8\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"80\" y=\"52\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">34</text><line x1=\"45\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"#38bdf8\" stroke-width=\"1\"/><text x=\"80\" y=\"82\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">28</text><text x=\"140\" y=\"65\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f59e0b\">=</text><rect x=\"155\" y=\"25\" width=\"90\" height=\"70\" rx=\"8\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"200\" y=\"52\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">19</text><line x1=\"165\" y1=\"60\" x2=\"235\" y2=\"60\" stroke=\"#38bdf8\" stroke-width=\"1\"/><text x=\"200\" y=\"82\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#38bdf8\">?</text><text x=\"140\" y=\"116\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#7dd3fc\" text-anchor=\"middle\">Waga Kupca (lewa = prawa)</text></svg>\nNa obu szalach wagi leżą worki z monetami o takiej samej łącznej wartości. Jaka liczba powinna zastąpić znak zapytania na prawej szali?",
+    "answers": ["43"],
+    "hint": "Najpierw oblicz sumę na lewej szali: $34 + 28 = 62$. Tyle samo musi być na prawej szali, więc odejmij: $62 - 19 = 43$ ($62 - 20 = 42$, potem dodaj $1$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><rect x=\"25\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"49\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">84</text><line x1=\"73\" y1=\"49\" x2=\"100\" y2=\"49\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"86\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">-14</text><rect x=\"100\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"124\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">70</text><line x1=\"148\" y1=\"49\" x2=\"175\" y2=\"49\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"161\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">-14</text><rect x=\"175\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"199\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">56</text><line x1=\"223\" y1=\"49\" x2=\"240\" y2=\"49\" stroke=\"#f472b6\" stroke-width=\"3\"/><rect x=\"235\" y=\"30\" width=\"32\" height=\"38\" rx=\"6\" fill=\"#312e81\" stroke=\"#c084fc\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"251\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e9d5ff\">?</text><text x=\"140\" y=\"98\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#c084fc\" text-anchor=\"middle\">Znikające Runy Czasu</text></svg>\nZ każdą kolejną chwilą moc run maleje o 14. Jaka liczba powinna znaleźć się w ostatnim polu?",
+    "answers": ["42"],
+    "hint": "Odejmij $14$ od ostatniej znanej liczby: $56 - 14 = 42$ ($56 - 10 = 46$, a potem $46 - 4 = 42$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><polygon points=\"140,20 175,45 105,45\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"140\" y=\"40\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">?</text><rect x=\"75\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#065f46\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"105\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">44</text><rect x=\"145\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#065f46\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"175\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">39</text><text x=\"140\" y=\"110\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#6ee7b7\" text-anchor=\"middle\">Most Krasnoludów (góra = suma dołu)</text></svg>\nW kamiennym moście krasnoludów liczba na szczycie jest sumą dwóch liczb poniżej. Jaka liczba powinna znajdować się na samej górze?",
+    "answers": ["83"],
+    "hint": "Dodaj obie liczby z dolnego rzędu: $44 + 39 = 83$ (możesz dodać $44 + 40 = 84$ i odjąć $1$, otrzymując $83$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><circle cx=\"45\" cy=\"48\" r=\"22\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"45\" y=\"54\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">23</text><text x=\"80\" y=\"54\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e6c656\">+</text><circle cx=\"115\" cy=\"48\" r=\"22\" fill=\"#3f2b14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"115\" y=\"54\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#facc15\">?</text><text x=\"150\" y=\"54\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e6c656\">=</text><circle cx=\"190\" cy=\"48\" r=\"24\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"190\" y=\"54\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">60</text><rect x=\"226\" y=\"28\" width=\"34\" height=\"40\" rx=\"4\" fill=\"#5c3a14\" stroke=\"#d4af37\" stroke-width=\"2\"/><text x=\"243\" y=\"54\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fde047\">🗝️</text><text x=\"140\" y=\"100\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e6c656\" text-anchor=\"middle\">Zamek Skrzyni Kapitana</text></svg>\nAby otworzyć skrzynię kapitana, trzeba ustawić właściwą liczbę na środkowym dysku. Jaka liczba zastąpi znak zapytania?",
+    "answers": ["37"],
+    "hint": "Aby znaleźć brakujący składnik, odejmij znaną liczbę od wyniku: $60 - 23 = 37$ ($60 - 20 = 40$, potem $40 - 3 = 37$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"135\" viewBox=\"0 0 280 135\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"125\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><circle cx=\"140\" cy=\"60\" r=\"42\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><line x1=\"98\" y1=\"60\" x2=\"182\" y2=\"60\" stroke=\"#38bdf8\" stroke-width=\"2\"/><line x1=\"140\" y1=\"18\" x2=\"140\" y2=\"102\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"120\" y=\"48\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">45</text><text x=\"160\" y=\"48\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">19</text><text x=\"120\" y=\"82\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">24</text><text x=\"160\" y=\"82\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#38bdf8\">?</text><text x=\"140\" y=\"118\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#7dd3fc\" text-anchor=\"middle\">Kompas Równowagi (lewa = prawa)</text></svg>\nStary nawigator odnalazł magiczny kompas. Suma liczb w górnej połowie tarczy jest taka sama jak suma liczb w dolnej połowie. Jaka liczba powinna znaleźć się w miejscu znaku zapytania?",
+    "answers": ["40"],
+    "hint": "Najpierw oblicz sumę na górze: $45 + 19 = 64$. Tyle samo musi być na dole, więc odejmij: $64 - 24 = 40$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><rect x=\"25\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"49\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">18</text><line x1=\"73\" y1=\"49\" x2=\"100\" y2=\"49\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"86\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">+12</text><rect x=\"100\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"124\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">30</text><line x1=\"148\" y1=\"49\" x2=\"175\" y2=\"49\" stroke=\"#f472b6\" stroke-width=\"3\"/><text x=\"161\" y=\"40\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f472b6\">+12</text><rect x=\"175\" y=\"30\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"199\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">42</text><line x1=\"223\" y1=\"49\" x2=\"240\" y2=\"49\" stroke=\"#f472b6\" stroke-width=\"3\"/><rect x=\"235\" y=\"30\" width=\"32\" height=\"38\" rx=\"6\" fill=\"#312e81\" stroke=\"#c084fc\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"251\" y=\"55\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e9d5ff\">?</text><text x=\"140\" y=\"98\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#c084fc\" text-anchor=\"middle\">Łańcuch Mocy Czarodzieja</text></svg>\nZ każdym kolejnym ogniwem łańcucha moc czarodzieja rośnie o 12. Jaka liczba powinna znaleźć się w ostatnim ogniwie?",
+    "answers": ["54"],
+    "hint": "Dodaj $12$ do ostatniej znanej liczby: $42 + 12 = 54$ ($40 + 10 = 50$ oraz $2 + 2 = 4$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><polygon points=\"140,20 175,45 105,45\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"140\" y=\"40\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">95</text><rect x=\"75\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"105\" y=\"73\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">?</text><rect x=\"145\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#065f46\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"175\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">48</text><text x=\"140\" y=\"110\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#6ee7b7\" text-anchor=\"middle\">Wieża Elfów (góra = suma dołu)</text></svg>\nW wieży elfów liczba na szczycie jest sumą dwóch liczb poniżej. Jaka liczba powinna znajdować się w lewym dolnym kamieniu?",
+    "answers": ["47"],
+    "hint": "Odejmij znaną dolną liczbę od liczby na szczycie: $95 - 48 = 47$ ($95 - 50 = 45$, potem dodajemy $2$ i otrzymujemy $47$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"120\" viewBox=\"0 0 280 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"110\" rx=\"10\" fill=\"#2b1d0c\" stroke=\"#c99a2e\" stroke-width=\"3\"/><circle cx=\"45\" cy=\"45\" r=\"20\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"45\" y=\"52\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">14</text><circle cx=\"95\" cy=\"45\" r=\"20\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"95\" y=\"52\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">21</text><circle cx=\"145\" cy=\"45\" r=\"20\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"145\" y=\"52\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">28</text><circle cx=\"195\" cy=\"45\" r=\"20\" fill=\"#d4af37\" stroke=\"#8b6508\" stroke-width=\"2\"/><text x=\"195\" y=\"52\" font-family=\"sans-serif\" font-size=\"17\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2b1d0c\">35</text><circle cx=\"240\" cy=\"45\" r=\"20\" fill=\"#e6c656\" stroke=\"#8b6508\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"240\" y=\"52\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#8b6508\">?</text><text x=\"140\" y=\"95\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#e6c656\" text-anchor=\"middle\">Szyfr Zaginionych Dublonów</text></svg>\nW jaskini pod wulkanem piraci znaleźli kolejną kamienną tablicę. Jaka liczba powinna znaleźć się w miejscu znaku zapytania?",
+    "answers": ["42"],
+    "hint": "Spójrz na liczby na monetach: $14, 21, 28, 35$. Każda kolejna liczba jest większa od poprzedniej o $7$. Dodaj $7$ do ostatniej liczby: $35 + 7 = 42$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#1e1b2e\" stroke=\"#a855f7\" stroke-width=\"3\"/><polygon points=\"140,20 175,45 105,45\" fill=\"#312e81\" stroke=\"#818cf8\" stroke-width=\"2\"/><text x=\"140\" y=\"40\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#e0e7ff\">?</text><rect x=\"75\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"105\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">38</text><rect x=\"145\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#4c1d95\" stroke=\"#c084fc\" stroke-width=\"2\"/><text x=\"175\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">27</text><text x=\"140\" y=\"110\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#c084fc\" text-anchor=\"middle\">Piramida Zaklęć (góra = suma dołu)</text></svg>\nW wieży maga stoi magiczna piramida z kamieni. Liczba na samej górze jest sumą dwóch liczb poniżej. Jaka liczba kryje się na szczycie?",
+    "answers": ["65"],
+    "hint": "Dodaj liczby z dolnego rzędu: $38 + 27 = 65$ (najpierw $30 + 20 = 50$, potem $8 + 7 = 15$, a razem $50 + 15 = 65$)."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"125\" viewBox=\"0 0 280 125\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"115\" rx=\"10\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"3\"/><rect x=\"25\" y=\"30\" width=\"50\" height=\"40\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"50\" y=\"56\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">90</text><path d=\"M80 50 L105 50\" stroke=\"#f59e0b\" stroke-width=\"3\" marker-end=\"url(#arrow)\"/><text x=\"92\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f59e0b\">-15</text><rect x=\"110\" y=\"30\" width=\"50\" height=\"40\" rx=\"6\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"135\" y=\"56\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">75</text><path d=\"M165 50 L190 50\" stroke=\"#f59e0b\" stroke-width=\"3\"/><text x=\"178\" y=\"42\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#f59e0b\">-15</text><rect x=\"195\" y=\"30\" width=\"55\" height=\"40\" rx=\"6\" fill=\"#0c4a6e\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"222\" y=\"56\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#7dd3fc\">?</text><text x=\"140\" y=\"100\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#7dd3fc\" text-anchor=\"middle\">Szlak Malejących Fiolek</text></svg>\nAlchemik ma magiczne butelki, w których eliksir paruje według stałej reguły. Ile mililitrów eliksiru będzie w ostatniej butelce?",
+    "answers": ["60"],
+    "hint": "W każdym kroku ubywa $15$. Odejmij $15$ od ostatniej znanej liczby: $75 - 15 = 60$."
+  },
+  {
+    "question": "<svg style=\"display:block;margin:0 auto 15px\" width=\"280\" height=\"130\" viewBox=\"0 0 280 130\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"270\" height=\"120\" rx=\"10\" fill=\"#14281d\" stroke=\"#10b981\" stroke-width=\"3\"/><polygon points=\"140,20 175,45 105,45\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"140\" y=\"40\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">82</text><rect x=\"75\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#065f46\" stroke=\"#34d399\" stroke-width=\"2\"/><text x=\"105\" y=\"73\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#ffffff\">36</text><rect x=\"145\" y=\"50\" width=\"60\" height=\"35\" rx=\"4\" fill=\"#022c22\" stroke=\"#34d399\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"175\" y=\"73\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#6ee7b7\">?</text><text x=\"140\" y=\"110\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#6ee7b7\" text-anchor=\"middle\">Krasnoludzka Brama (góra = suma dołu)</text></svg>\nAby otworzyć bramę do kopalni, trzeba uzupełnić brakującą liczbę na kamieniu. Liczba na górze jest sumą dwóch liczb poniżej. Jaka liczba powinna być w miejscu znaku zapytania?",
+    "answers": ["46"],
+    "hint": "Aby znaleźć brakującą liczbę na dole, odejmij znaną dolną liczbę od górnej: $82 - 36 = 46$."
+  },
+  {
+    "question": "Piracki statek Czarna Perła ma 35 złotych monet w jednej skrzyni i 48 w drugiej. Ile złotych monet znajduje się łącznie w obu skrzyniach?",
+    "answers": ["83"],
+    "hint": "Dodajemy liczby z obu skrzyń: $35 + 48 = 83$ (najpierw $30 + 40 = 70$, potem $5 + 8 = 13$, a na koniec $70 + 13 = 83$)."
+  },
+  {
+    "question": "Czarodziej zebrał na polanie 27 niebieskich grzybów i 64 czerwone. Ile wszystkich grzybów znalazł?",
+    "answers": ["91"],
+    "hint": "Sumujemy oba zbiory: $27 + 64 = 91$ ($20 + 60 = 80$, $7 + 4 = 11$, razem $80 + 11 = 91$)."
+  },
+  {
+    "question": "Krasnoludzki kowal wykuł 4 zestawy pancerza. Każdy zestaw składa się z 9 stalowych płytek. Ile płytek użył łącznie?",
+    "answers": ["36"],
+    "hint": "Mnożymy liczbę zestawów przez liczbę płytek w każdym: $4 \\cdot 9 = 36$."
+  },
+  {
+    "question": "Na pokładzie pirackiego żaglowca znajduje się 6 beczek z wodą. W każdej beczce mieści się 8 litrów wody. Ile litrów wody jest we wszystkich beczkach?",
+    "answers": ["48"],
+    "hint": "Mnożymy liczbę beczek przez pojemność jednej: $6 \\cdot 8 = 48$."
+  },
+  {
+    "question": "Młody elf strzela z łuku do celu. Ma 6 kołczanów, a w każdym z nich jest 7 strzał. Ile wszystkich strzał ma elf?",
+    "answers": ["42"],
+    "hint": "Obliczamy iloczyn w zakresie 50: $6 \\cdot 7 = 42$."
+  },
+  {
+    "question": "W jaskini smoka stoi 5 rzędów skrzyń ze skarbami. W każdym rzędzie znajduje się 9 skrzyń. Ile skrzyń stoi w jaskini?",
+    "answers": ["45"],
+    "hint": "Mnożymy liczbę rzędów przez liczbę skrzyń w rzędzie: $5 \\cdot 9 = 45$."
+  },
+  {
+    "question": "W tawernie Pod Złotym Kotem stoi 4 rzędy stołów. Przy każdym stole siedzi 8 piratów. Ilu piratów siedzi przy wszystkich stołach?",
+    "answers": ["32"],
+    "hint": "Mnożymy: $4 \\cdot 8 = 32$."
+  },
+  {
+    "question": "Kapitan ma 24 złote dublony i chce je podzielić po równo między 6 marynarzy. Ile dublonów otrzyma każdy marynarz?",
+    "answers": ["4"],
+    "hint": "Dzielimy wszystkie monety przez liczbę marynarzy: $24 : 6 = 4$."
+  },
+  {
+    "question": "Magik ma 30 fiolek z eliksirem niewidzialności. Chce je zapakować do pudełek po 5 fiolek w każdym. Ile pudełek będzie potrzebować?",
+    "answers": ["6"],
+    "hint": "Dzielimy liczbę fiolek przez liczbę sztuk w jednym pudełku: $30 : 5 = 6$."
+  },
+  {
+    "question": "Na bezludnej wyspie 28 kokosów rozdzielono po równo między 4 rozbitków. Ile kokosów dostał każdy z nich?",
+    "answers": ["7"],
+    "hint": "Dzielimy liczbę kokosów przez liczbę osób: $28 : 4 = 7$."
+  },
+  {
+    "question": "W pirackiej skrzyni leżało 46 srebrnych monet, a w drugiej 39 złotych. Ile wszystkich monet znajdowało się w obu skrzyniach?",
+    "answers": ["85"],
+    "hint": "Dodajemy: $46 + 39 = 85$ (najpierw $46 + 40 = 86$, potem odejmujemy $1$ i otrzymujemy $85$)."
+  },
+  {
+    "question": "Elfi zwiadowca przebył rano 54 metry przez magiczny las, a po południu jeszcze 28 metrów. Ile metrów przeszedł łącznie?",
+    "answers": ["82"],
+    "hint": "Sumujemy oba odcinki: $54 + 28 = 82$ ($50 + 20 = 70$, $4 + 8 = 12$, razem $70 + 12 = 82$)."
+  },
+  {
+    "question": "W skarbcu krasnoludów stoi 6 regałów. Na każdym regale ułożono 6 sztabek złota. Ile sztabek złota jest na wszystkich regałach?",
+    "answers": ["36"],
+    "hint": "Mnożymy liczbę regałów przez liczbę sztabek na jednym: $6 \\cdot 6 = 36$."
+  },
+  {
+    "question": "Czarodziej ma 7 magicznych ksiąg. W każdej księdze zapisano 7 zaklęć. Ile wszystkich zaklęć znajduje się w tych księgach?",
+    "answers": ["49"],
+    "hint": "Obliczamy iloczyn: $7 \\cdot 7 = 49$."
+  },
+  {
+    "question": "Na pokładzie szkunera leży 5 zwojów liny. Każdy zwój ma długość 8 metrów. Ile metrów liny mają piraci?",
+    "answers": ["40"],
+    "hint": "Mnożymy liczbę zwojów przez długość jednego: $5 \\cdot 8 = 40$."
+  },
+  {
+    "question": "Młoda wróżka posadziła w ogrodzie 3 rzędy świetlistych kwiatów. W każdym rzędzie rośnie 9 kwiatów. Ile wszystkich kwiatów posadziła?",
+    "answers": ["27"],
+    "hint": "Obliczamy iloczyn: $3 \\cdot 9 = 27$."
+  },
+  {
+    "question": "W gnieździe gryfów leży 8 jaj. Na każdej z 4 pobliskich wysp znajduje się takie samo gniazdo z 8 jajami. Ile jaj jest łącznie na tych 4 wyspach?",
+    "answers": ["32"],
+    "hint": "Mnożymy liczbę wysp przez liczbę jaj w gnieździe: $4 \\cdot 8 = 32$."
+  },
+  {
+    "question": "Kapitan ma 27 pereł i chce je rozdać po równo 3 swoim oficerom. Ile pereł otrzyma każdy oficer?",
+    "answers": ["9"],
+    "hint": "Dzielimy wszystkie perły przez liczbę oficerów: $27 : 3 = 9$."
+  },
+  {
+    "question": "Krasnoludzki piekarz upiekł 24 bochenki chleba i zapakował je do 8 koszy, po tyle samo w każdym. Ile bochenków jest w jednym koszu?",
+    "answers": ["3"],
+    "hint": "Dzielimy liczbę bochenków przez liczbę koszy: $24 : 8 = 3$."
+  },
+  {
+    "question": "Na bezludnej wyspie 21 muszelek podzielono po równo między 7 pirackich dzieci. Ile muszelek dostało każde dziecko?",
+    "answers": ["3"],
+    "hint": "Dzielimy liczbę muszelek przez liczbę dzieci: $21 : 7 = 3$."
+  },
+  {
+    "question": "W pierwszej jaskini smok ukrył 58 rubinów, a w drugiej 36 szmaragdów. Ile kamieni szlachetnych ma łącznie?",
+    "answers": ["94"],
+    "hint": "Dodajemy liczby z obu jaskiń: $58 + 36 = 94$ ($50 + 30 = 80$, $8 + 6 = 14$, razem $80 + 14 = 94$)."
+  },
+  {
+    "question": "Piracki majtek w poniedziałek wyczyścił 29 desek na pokładzie, a we wtorek jeszcze 45. Ile desek wyczyścił przez oba dni?",
+    "answers": ["74"],
+    "hint": "Sumujemy oba dni: $29 + 45 = 74$ (możesz dodać $30 + 45 = 75$ i odjąć $1$, co daje $74$)."
+  },
+  {
+    "question": "Na półce w sklepie alchemika stoi 8 szklanych słojów. W każdym słoju pływa 6 magicznych żab. Ile żab jest we wszystkich słojach?",
+    "answers": ["48"],
+    "hint": "Mnożymy liczbę słojów przez liczbę żab w jednym: $8 \\cdot 6 = 48$."
+  },
+  {
+    "question": "W oddziale elfickiej straży służy 4 łuczników. Każdy z nich ma przy pasie 7 srebrnych grotów. Ile srebrnych grotów mają razem?",
+    "answers": ["28"],
+    "hint": "Obliczamy iloczyn: $4 \\cdot 7 = 28$."
+  },
+  {
+    "question": "Kapitan zakopał na wyspie 5 worków. W każdym worku schował 7 złotych pucharów. Ile złotych pucharów ukrył kapitan?",
+    "answers": ["35"],
+    "hint": "Mnożymy liczbę worków przez liczbę pucharów w każdym: $5 \\cdot 7 = 35$."
+  },
+  {
+    "question": "Na drzewie w Zaczarowanym Lesie siedzi 6 sów. Każda sowa przyniosła w dziobie po 5 listów. Ile wszystkich listów mają sowy?",
+    "answers": ["30"],
+    "hint": "Obliczamy iloczyn: $6 \\cdot 5 = 30$."
+  },
+  {
+    "question": "Krasnoludzki kupiec ma 3 wozy. Na każdym wozie wiezie 8 skrzyń z narzędziami. Ile skrzyń wiezie kupiec?",
+    "answers": ["24"],
+    "hint": "Mnożymy liczbę wozów przez liczbę skrzyń na jednym: $3 \\cdot 8 = 24$."
+  },
+  {
+    "question": "Czarodziejka ma 20 magicznych jagód i chce je podzielić po równo między 4 swoje kruki. Ile jagód dostanie każdy kruk?",
+    "answers": ["5"],
+    "hint": "Dzielimy liczbę jagód przez liczbę kruków: $20 : 4 = 5$."
+  },
+  {
+    "question": "W porcie czeka 18 piratów, którzy chcą popłynąć łodziami na wyspę. Do jednej łodzi wsiada 6 piratów. Ile łodzi jest potrzebnych?",
+    "answers": ["3"],
+    "hint": "Dzielimy liczbę piratów przez liczbę miejsc w jednej łodzi: $18 : 6 = 3$."
+  },
+  {
+    "question": "Smok znalazł 25 diamentów i ułożył je w 5 równych stosach. Ile diamentów leży na każdym stosie?",
+    "answers": ["5"],
+    "hint": "Dzielimy wszystkie diamenty przez liczbę stosów: $25 : 5 = 5$."
+  },
+  {
+    "question": "Piracki skarb zawierał 74 złote monety. Kapitan rozdał załodze 28 monet jako żołd. Ile monet zostało w skarbie?",
+    "answers": ["46"],
+    "hint": "Odejmujemy: $74 - 28 = 46$ (możesz najpierw odjąć $20$, co daje $54$, a potem odjąć $8$, otrzymując $46$)."
+  },
+  {
+    "question": "W bibliotece czarodzieja stało 38 starych zwojów. Uczeń przyniósł ze składziku jeszcze 47 nowych. Ile zwojów jest teraz w bibliotece?",
+    "answers": ["85"],
+    "hint": "Dodajemy oba zbiory: $38 + 47 = 85$ ($30 + 40 = 70$, $8 + 7 = 15$, razem $70 + 15 = 85$)."
+  },
+  {
+    "question": "Krasnoludzki rzeźbiarz wykuł 92 kamienne runy. W czasie burzy 35 run pękło. Ile całych run mu zostało?",
+    "answers": ["57"],
+    "hint": "Odejmujemy: $92 - 35 = 57$ ($92 - 30 = 62$, a potem $62 - 5 = 57$)."
+  },
+  {
+    "question": "Na bezludnej wyspie rosły 49 palmy na północy i 36 palm na południu. Ile wszystkich palm rosło na wyspie?",
+    "answers": ["85"],
+    "hint": "Sumujemy: $49 + 36 = 85$ (możesz dodać $50 + 36 = 86$ i odjąć $1$, co daje $85$)."
+  },
+  {
+    "question": "Statek piracki miał na pokładzie 81 beczek z sucharami. Podczas długiego rejsu załoga zjadła 47 beczek. Ile beczek zostało?",
+    "answers": ["34"],
+    "hint": "Odejmujemy: $81 - 47 = 34$ ($81 - 40 = 41$, a potem $41 - 7 = 34$)."
+  },
+  {
+    "question": "Młody elf zebrał w lesie 63 świecące kryształy, ale w drodze do domu zgubił 19 z nich. Ile kryształów doniósł do domu?",
+    "answers": ["44"],
+    "hint": "Odejmujemy: $63 - 19 = 44$ (najpierw odejmij $20$, otrzymując $43$, a potem dodaj $1$, co daje $44$)."
+  },
+  {
+    "question": "Smok pilnował 56 srebrnych kielichów. Rano znalazł i dorzucił do skarbu jeszcze 38 kielichów. Ile kielichów ma teraz?",
+    "answers": ["94"],
+    "hint": "Dodajemy: $56 + 38 = 94$ ($50 + 30 = 80$, $6 + 8 = 14$, razem $80 + 14 = 94$)."
+  },
+  {
+    "question": "W tawernie Pod Złotym Kotem było 65 piratów. Po godzinie 29 z nich wróciło na swój statek. Ilu piratów zostało w tawernie?",
+    "answers": ["36"],
+    "hint": "Odejmujemy: $65 - 29 = 36$ (odejmij $30$, co daje $35$, a potem dodaj $1$, otrzymując $36$)."
+  },
+  {
+    "question": "Czarodziejka uwarzyła rano 24 fiolki eliksiru uzdrawiającego, a wieczorem jeszcze 59. Ile fiolek uwarzyła łącznie?",
+    "answers": ["83"],
+    "hint": "Sumujemy: $24 + 59 = 83$ ($24 + 60 = 84$, a potem odejmujemy $1$, co daje $83$)."
+  },
+  {
+    "question": "Krasnoludy wykopały 100 bryłek rudy żelaza. Do wytopienia nowych tarcz zużyły 43 bryłki. Ile bryłek im zostało?",
+    "answers": ["57"],
+    "hint": "Odejmujemy od stu: $100 - 43 = 57$ ($100 - 40 = 60$, potem $60 - 3 = 57$)."
+  },
+  {
+    "question": "W pirackiej ładowni znajdowało się 37 skrzyń z przyprawami. W porcie załadowano jeszcze 46 skrzyń. Ile skrzyń jest teraz w ładowni?",
+    "answers": ["83"],
+    "hint": "Dodajemy: $37 + 46 = 83$ (najpierw $30 + 40 = 70$, potem $7 + 6 = 13$, a razem $70 + 13 = 83$)."
+  },
+  {
+    "question": "Czarodziej miał w księdze 91 zaklęć. Podczas burzy woda rozmyła 38 z nich. Ile zaklęć nadal można odczytać?",
+    "answers": ["53"],
+    "hint": "Odejmujemy: $91 - 38 = 53$ ($91 - 30 = 61$, a potem $61 - 8 = 53$)."
+  },
+  {
+    "question": "Na północnym brzegu wyspy elfy zasadziły 28 świecących drzew, a na południowym 57. Ile drzew zasadziły łącznie?",
+    "answers": ["85"],
+    "hint": "Sumujemy oba brzegi: $28 + 57 = 85$ ($20 + 50 = 70$, $8 + 7 = 15$, razem $70 + 15 = 85$)."
+  },
+  {
+    "question": "Krasnoludzki kupiec wiózł 84 bochenki chleba. Po drodze sprzedał 47 bochenków. Ile bochenków mu zostało?",
+    "answers": ["37"],
+    "hint": "Odejmujemy: $84 - 47 = 37$ ($84 - 40 = 44$, a potem $44 - 7 = 37$)."
+  },
+  {
+    "question": "Smok zgromadził w pierwszym gnieździe 49 złotych pierścieni, a w drugim 35. Ile pierścieni ma razem?",
+    "answers": ["84"],
+    "hint": "Dodajemy: $49 + 35 = 84$ (możesz dodać $50 + 35 = 85$ i odjąć $1$, co daje $84$)."
+  },
+  {
+    "question": "Na pokładzie żaglowca było 73 metry liny. Bosman odciął 29 metrów do naprawy żagla. Ile metrów liny zostało?",
+    "answers": ["44"],
+    "hint": "Odejmujemy: $73 - 29 = 44$ ($73 - 30 = 43$, a potem dodajemy $1$, otrzymując $44$)."
+  },
+  {
+    "question": "W tawernie stoi 6 stołów. Przy każdym stole leży 7 złotych monet. Ile wszystkich monet leży na stołach?",
+    "answers": ["42"],
+    "hint": "Mnożymy liczbę stołów przez liczbę monet na jednym: $6 \\cdot 7 = 42$."
+  },
+  {
+    "question": "Młody łucznik ma 5 kołczanów. W każdym kołczanie jest 9 strzał z zielonymi piórami. Ile ma wszystkich strzał?",
+    "answers": ["45"],
+    "hint": "Obliczamy iloczyn w zakresie 50: $5 \\cdot 9 = 45$."
+  },
+  {
+    "question": "Kapitan ma 24 srebrne muszle i dzieli je po równo między 6 marynarzy. Ile muszli otrzyma każdy marynarz?",
+    "answers": ["4"],
+    "hint": "Dzielimy wszystkie muszle przez liczbę marynarzy: $24 : 6 = 4$."
+  },
+  {
+    "question": "Wróżka zebrała 28 magicznych jagód i włożyła je po równo do 4 koszyczków. Ile jagód jest w jednym koszyczku?",
+    "answers": ["7"],
+    "hint": "Dzielimy liczbę jagód przez liczbę koszyczków: $28 : 4 = 7$."
+  },
+  {
+    "question": "W jaskini pod wodospadem ukryto 56 szafirów. Piraci znaleźli jeszcze 29 szafirów w zatopionym wraku. Ile szafirów mają łącznie?",
+    "answers": ["85"],
+    "hint": "Dodajemy: $56 + 29 = 85$ (możesz dodać $56 + 30 = 86$ i odjąć $1$, otrzymując $85$)."
+  },
+  {
+    "question": "Krasnoludzki kowal miał 94 gwoździe do podków. Do podkucia kucyków zużył 48 gwoździ. Ile gwoździ mu zostało?",
+    "answers": ["46"],
+    "hint": "Odejmujemy: $94 - 48 = 46$ ($94 - 50 = 44$, a potem dodajemy $2$, otrzymując $46$)."
+  },
+  {
+    "question": "W ogrodzie czarodziejki zakwitło rano 43 błękitne róże, a do wieczora jeszcze 38. Ile róż kwitło w ogrodzie?",
+    "answers": ["81"],
+    "hint": "Sumujemy oba zbiory: $43 + 38 = 81$ ($40 + 30 = 70$, $3 + 8 = 11$, razem $70 + 11 = 81$)."
+  },
+  {
+    "question": "Na statku płynęło 72 beczki z wodą. Podczas długiej podróży załoga wypiła 36 beczek. Ile beczek wody zostało?",
+    "answers": ["36"],
+    "hint": "Odejmujemy: $72 - 36 = 36$ ($72 - 30 = 42$, a potem $42 - 6 = 36$)."
+  },
+  {
+    "question": "Młody smok wykluł się w górach i zebrał 26 błyszczących kamyków. Jego starszy brat dał mu jeszcze 58 kamyków. Ile kamyków ma teraz młody smok?",
+    "answers": ["84"],
+    "hint": "Dodajemy: $26 + 58 = 84$ ($20 + 50 = 70$, $6 + 8 = 14$, razem $70 + 14 = 84$)."
+  },
+  {
+    "question": "Elfi strażnicy mieli 100 pochodni. Podczas nocnego patrolu spalili 37 z nich. Ile pochodni im zostało?",
+    "answers": ["63"],
+    "hint": "Odejmujemy od stu: $100 - 37 = 63$ ($100 - 30 = 70$, a potem $70 - 7 = 63$)."
+  },
+  {
+    "question": "Na wyspie stoi 4 wysokie palmy. Na każdej palmie wisi 8 kokosów. Ile wszystkich kokosów wisi na tych palmach?",
+    "answers": ["32"],
+    "hint": "Mnożymy liczbę palm przez liczbę kokosów na jednej: $4 \\cdot 8 = 32$."
+  },
+  {
+    "question": "Alchemik ma 7 skrzyneczek. W każdej skrzyneczce trzyma 6 magicznych kryształów. Ile kryształów ma razem?",
+    "answers": ["42"],
+    "hint": "Obliczamy iloczyn w zakresie 50: $7 \\cdot 6 = 42$."
+  },
+  {
+    "question": "Na bezludnej wyspie 30 bananów rozdzielono po równo między 5 głodnych małpek. Ile bananów dostała każda małpka?",
+    "answers": ["6"],
+    "hint": "Dzielimy liczbę bananów przez liczbę małpek: $30 : 5 = 6$."
+  },
+  {
+    "question": "Krasnolud znalazł 21 złotych bryłek i schował je po równo do 3 sakiewek. Ile bryłek jest w jednej sakiewce?",
+    "answers": ["7"],
+    "hint": "Dzielimy liczbę bryłek przez liczbę sakiewek: $21 : 3 = 7$."
+  }
+]

@@ -10,6 +10,10 @@
       "name": "Domyślny",
       "pools": 2
     },
+    "mental-math": {
+      "name": "4 działania",
+      "pools": 2
+    },
     "math": {
       "name": "Matematyka",
       "pools": 2
